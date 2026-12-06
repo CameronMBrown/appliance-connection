@@ -9,6 +9,8 @@
   "textdomain": "ac-blocks",
   "attributes": {
     "eyebrow": { "type": "string", "default": "" },
+    "backLabel": { "type": "string", "default": "" },
+    "backUrl": { "type": "string", "default": "" },
     "heading": { "type": "string", "default": "" },
     "intro": { "type": "string", "default": "" },
     "videoSources": { "type": "array", "default": [] },

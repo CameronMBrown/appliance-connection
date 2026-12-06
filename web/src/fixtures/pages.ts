@@ -500,7 +500,7 @@ const servicesIndex: PageData = {
     STATS,
     {
       name: 'ac/service-grid',
-      attributes: { eyebrow: 'What we do', heading: 'Every install, one crew', numbered: true, background: 'paper' },
+      attributes: { heading: 'Every install, one crew', numbered: true, background: 'paper' },
       innerBlocks: serviceCards(),
     },
     { name: 'ac/image-carousel', attributes: { heading: 'Recent appliance installations', images: CAROUSEL_IMAGES } },
@@ -616,7 +616,8 @@ const servicePage = (s: (typeof SERVICES)[number]): PageData => ({
       ? {
           name: 'ac/flipbook-header',
           attributes: {
-            eyebrow: 'Service',
+            backLabel: 'All services',
+            backUrl: '/services/',
             heading: s.title,
             intro: s.subheading,
             primaryLabel: 'Contact Us',
@@ -627,7 +628,8 @@ const servicePage = (s: (typeof SERVICES)[number]): PageData => ({
       ? {
           name: 'ac/video-header',
           attributes: {
-            eyebrow: 'Service',
+            backLabel: 'All services',
+            backUrl: '/services/',
             heading: s.title,
             intro: s.subheading,
             ...SERVICE_VIDEOS[s.slug],
@@ -638,7 +640,8 @@ const servicePage = (s: (typeof SERVICES)[number]): PageData => ({
       : {
           name: 'ac/page-header',
           attributes: {
-            eyebrow: 'Service',
+            backLabel: 'All services',
+            backUrl: '/services/',
             heading: s.title,
             intro: s.subheading,
             ...(SERVICE_ILLUSTRATIONS[s.slug] ?? {
@@ -790,7 +793,6 @@ const regionHub = (r: RegionContent): PageData => {
     {
       name: 'ac/page-header',
       attributes: {
-        eyebrow: 'Service area',
         heading: `Appliance installation in ${r.name}`,
         intro: r.intro,
         illustrationId: r.art.id,
@@ -805,7 +807,6 @@ const regionHub = (r: RegionContent): PageData => {
     {
       name: 'ac/service-grid',
       attributes: {
-        eyebrow: 'What we do here',
         heading: 'Every install, one crew',
         text: 'The same work across the whole region — no job too big or too small.',
         linkLabel: 'All services',
@@ -888,7 +889,6 @@ const cityPage = (region: RegionSlug, town: string): PageData => ({
     {
       name: 'ac/service-grid',
       attributes: {
-        eyebrow: `What we do in ${town}`,
         heading: 'Every install, one crew',
         linkLabel: 'All services',
         linkUrl: '/services/',

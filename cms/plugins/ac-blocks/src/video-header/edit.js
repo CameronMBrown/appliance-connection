@@ -38,13 +38,17 @@ function posterAttributes( m ) {
 
 /** Editor approximation — real design: web/src/components/blocks/VideoHeader.astro. */
 export default function Edit( { attributes, setAttributes } ) {
-	const { eyebrow, heading, intro, videoSources = [], posterUrl, primaryLabel, primaryUrl, showPhone } = attributes;
+	const { eyebrow, backLabel, backUrl, heading, intro, videoSources = [], posterUrl, primaryLabel, primaryUrl, showPhone } = attributes;
 	const blockProps = useBlockProps( { className: 'ac-edit ac-edit--video-header' } );
 	const text = ( key ) => ( v ) => setAttributes( { [ key ]: v } );
 
 	return (
 		<div { ...blockProps }>
 			<InspectorControls>
+				<PanelBody title={ __( 'Back button', 'ac-blocks' ) } initialOpen={ !! backLabel }>
+					<TextControl label={ __( 'Label', 'ac-blocks' ) } help={ __( 'Shown above the headline instead of the eyebrow, e.g. “All services”. Leave empty for none.', 'ac-blocks' ) } value={ backLabel } onChange={ text( 'backLabel' ) } />
+					<TextControl label={ __( 'URL', 'ac-blocks' ) } value={ backUrl } onChange={ text( 'backUrl' ) } />
+				</PanelBody>
 				<PanelBody title={ __( 'Video', 'ac-blocks' ) }>
 					<MediaUploadCheck>
 						<MediaUpload

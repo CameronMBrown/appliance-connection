@@ -40,7 +40,7 @@ const isSquare = ( f ) => ! f.width || ! f.height || Math.abs( f.width / f.heigh
 
 /** Editor approximation — real design: web/src/components/blocks/FlipbookHeader.astro. */
 export default function Edit( { attributes, setAttributes } ) {
-	const { eyebrow, heading, intro, frames = [], primaryLabel, primaryUrl, showPhone } = attributes;
+	const { eyebrow, backLabel, backUrl, heading, intro, frames = [], primaryLabel, primaryUrl, showPhone } = attributes;
 	const blockProps = useBlockProps( { className: 'ac-edit ac-edit--flipbook-header' } );
 	const text = ( key ) => ( v ) => setAttributes( { [ key ]: v } );
 
@@ -59,6 +59,10 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<div { ...blockProps }>
 			<InspectorControls>
+				<PanelBody title={ __( 'Back button', 'ac-blocks' ) } initialOpen={ !! backLabel }>
+					<TextControl label={ __( 'Label', 'ac-blocks' ) } help={ __( 'Shown above the headline instead of the eyebrow, e.g. “All services”. Leave empty for none.', 'ac-blocks' ) } value={ backLabel } onChange={ text( 'backLabel' ) } />
+					<TextControl label={ __( 'URL', 'ac-blocks' ) } value={ backUrl } onChange={ text( 'backUrl' ) } />
+				</PanelBody>
 				<PanelBody title={ __( 'Flipbook frames', 'ac-blocks' ) }>
 					<p className="components-base-control__help">
 						{ sprintf(
