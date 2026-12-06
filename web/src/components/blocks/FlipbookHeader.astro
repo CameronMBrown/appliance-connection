@@ -18,6 +18,7 @@
 // 2G / reduced-motion visitors get frame 1 until they press play.
 import type { BlockContext, EditorBlock, FlipbookHeaderAttrs } from '../../lib/blocks/types';
 import CtaButtons from '../CtaButtons.astro';
+import BackLink from '../BackLink.astro';
 
 interface Props extends FlipbookHeaderAttrs {
   innerBlocks?: EditorBlock[];
@@ -26,6 +27,8 @@ interface Props extends FlipbookHeaderAttrs {
 
 const {
   eyebrow,
+  backLabel,
+  backUrl,
   heading,
   intro,
   frames: allFrames = [],
@@ -48,6 +51,7 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
   <div class="fb__in">
     <div class="fb__content">
     <div class="fb__text">
+      {backLabel && <BackLink label={backLabel} url={backUrl || '/'} />}
       {eyebrow && <p class="fb__eyebrow">{eyebrow}</p>}
       {heading && <h1 class="fb__h">{heading}</h1>}
       {intro && <p class="fb__intro">{intro}</p>}
@@ -403,6 +407,10 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       grid-area: stack;
       position: relative;
       z-index: 1;
+      --back-color: var(--color-inverse-text);
+      --back-border: var(--color-inverse-text);
+      --back-bg: transparent;
+      --back-bg-hover: rgba(255, 255, 255, 0.16);
       display: flex;
       flex-direction: column;
       align-items: center;

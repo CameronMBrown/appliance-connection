@@ -253,7 +253,6 @@
         {
           "name": "ac/service-grid",
           "attributes": {
-            "eyebrow": "What we do",
             "heading": "Every install, one crew",
             "numbered": true,
             "background": "paper"
@@ -517,7 +516,8 @@
         {
           "name": "ac/page-header",
           "attributes": {
-            "eyebrow": "Service",
+            "backLabel": "All services",
+            "backUrl": "/services/",
             "heading": "Appliance installation",
             "intro": "Freestanding and built-in — ranges, cooktops, wall ovens, dishwashers, OTR microwaves, laundry, and custom panels.",
             "illustrationId": 882,
@@ -621,7 +621,8 @@
         {
           "name": "ac/page-header",
           "attributes": {
-            "eyebrow": "Service",
+            "backLabel": "All services",
+            "backUrl": "/services/",
             "heading": "Gas piping",
             "intro": "Licensed gas fitting for ranges, dryers, BBQs, garage & shop heaters, pool and water heaters — above and below grade.",
             "illustrationUrl": "/illustrations/craig-harley-water-heater.avif",
@@ -685,7 +686,8 @@
         {
           "name": "ac/flipbook-header",
           "attributes": {
-            "eyebrow": "Service",
+            "backLabel": "All services",
+            "backUrl": "/services/",
             "heading": "Kitchens",
             "intro": "Full kitchen work, from rough-in through to the finished install — every appliance installed to code.",
             "primaryLabel": "Contact Us",
@@ -787,7 +789,8 @@
         {
           "name": "ac/video-header",
           "attributes": {
-            "eyebrow": "Service",
+            "backLabel": "All services",
+            "backUrl": "/services/",
             "heading": "Laundry rooms",
             "intro": "Washers, dryers, venting and relocations, including upstairs moves.",
             "videoSources": [
@@ -923,7 +926,8 @@
         {
           "name": "ac/flipbook-header",
           "attributes": {
-            "eyebrow": "Service",
+            "backLabel": "All services",
+            "backUrl": "/services/",
             "heading": "Plumbing fixtures",
             "intro": "Sinks, taps, water lines and shut-offs, done to code.",
             "primaryLabel": "Contact Us",
@@ -985,7 +989,8 @@
         {
           "name": "ac/page-header",
           "attributes": {
-            "eyebrow": "Service",
+            "backLabel": "All services",
+            "backUrl": "/services/",
             "heading": "Heaters",
             "intro": "Shop and garage heaters, pool heaters and water heaters.",
             "illustrationUrl": "/illustrations/craig-harley-water-heater.avif",
@@ -1090,7 +1095,6 @@
         {
           "name": "ac/page-header",
           "attributes": {
-            "eyebrow": "Service area",
             "heading": "Appliance installation in Durham Region",
             "intro": "Licensed, insured and warrantied — over 30 years installing built-in appliances, gas lines and laundry rooms across Durham Region.",
             "illustrationId": 167,
@@ -1133,7 +1137,6 @@
         {
           "name": "ac/service-grid",
           "attributes": {
-            "eyebrow": "What we do here",
             "heading": "Every install, one crew",
             "text": "The same work across the whole region — no job too big or too small.",
             "linkLabel": "All services",
@@ -1302,7 +1305,6 @@
         {
           "name": "ac/page-header",
           "attributes": {
-            "eyebrow": "Service area",
             "heading": "Appliance installation in Peterborough",
             "intro": "Licensed, insured and warrantied — over 30 years installing built-in appliances, gas lines and laundry rooms across Peterborough and the Kawarthas.",
             "illustrationId": 168,
@@ -1345,7 +1347,6 @@
         {
           "name": "ac/service-grid",
           "attributes": {
-            "eyebrow": "What we do here",
             "heading": "Every install, one crew",
             "text": "The same work across the whole region — no job too big or too small.",
             "linkLabel": "All services",
@@ -1512,7 +1513,6 @@
         {
           "name": "ac/page-header",
           "attributes": {
-            "eyebrow": "Service area",
             "heading": "Appliance installation in Kawartha Lakes",
             "intro": "Licensed, insured and warrantied — over 30 years installing built-in appliances, gas lines and laundry rooms across the City of Kawartha Lakes.",
             "illustrationId": 178,
@@ -1555,7 +1555,6 @@
         {
           "name": "ac/service-grid",
           "attributes": {
-            "eyebrow": "What we do here",
             "heading": "Every install, one crew",
             "text": "The same work across the whole region — no job too big or too small.",
             "linkLabel": "All services",
@@ -1721,7 +1720,6 @@
         {
           "name": "ac/page-header",
           "attributes": {
-            "eyebrow": "Service area",
             "heading": "Appliance installation in Northumberland",
             "intro": "Licensed, insured and warrantied — over 30 years installing built-in appliances, gas lines and laundry rooms across Northumberland County.",
             "illustrationId": 181,
@@ -1764,7 +1762,6 @@
         {
           "name": "ac/service-grid",
           "attributes": {
-            "eyebrow": "What we do here",
             "heading": "Every install, one crew",
             "text": "The same work across the whole region — no job too big or too small.",
             "linkLabel": "All services",

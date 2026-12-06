@@ -12,6 +12,14 @@
       "type": "string",
       "default": ""
     },
+    "backLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "backUrl": {
+      "type": "string",
+      "default": ""
+    },
     "heading": {
       "type": "string",
       "default": ""

@@ -21,6 +21,7 @@
 // control; reduced-motion visitors get the still poster until they press play.
 import type { BlockContext, EditorBlock, VideoHeaderAttrs } from '../../lib/blocks/types';
 import CtaButtons from '../CtaButtons.astro';
+import BackLink from '../BackLink.astro';
 
 interface Props extends VideoHeaderAttrs {
   innerBlocks?: EditorBlock[];
@@ -29,6 +30,8 @@ interface Props extends VideoHeaderAttrs {
 
 const {
   eyebrow,
+  backLabel,
+  backUrl,
   heading,
   intro,
   videoSources = [],
@@ -50,6 +53,7 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
   <div class="vh__in">
     <div class="vh__content">
     <div class="vh__text">
+      {backLabel && <BackLink label={backLabel} url={backUrl || '/'} />}
       {eyebrow && <p class="vh__eyebrow">{eyebrow}</p>}
       {heading && <h1 class="vh__h">{heading}</h1>}
       {intro && <p class="vh__intro">{intro}</p>}
@@ -392,6 +396,10 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       grid-area: stack;
       position: relative;
       z-index: 1;
+      --back-color: var(--color-inverse-text);
+      --back-border: var(--color-inverse-text);
+      --back-bg: transparent;
+      --back-bg-hover: rgba(255, 255, 255, 0.16);
       display: flex;
       flex-direction: column;
       align-items: center;

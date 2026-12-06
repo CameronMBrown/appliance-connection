@@ -1,0 +1,60 @@
+---
+// "‹ All services" — the small back button that sits above a page header's
+// headline in place of the eyebrow. Shared by ac/page-header, ac/video-header and
+// ac/flipbook-header. A parent on a dark ground (the overlay layouts) re-inks it
+// by setting --back-color / --back-border / --back-bg-hover on a wrapper.
+interface Props {
+  label: string;
+  url: string;
+}
+
+const { label, url } = Astro.props;
+---
+
+<a class="back" href={url}>
+  <svg class="back__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">
+    <path d="M10 2.5 4.5 8 10 13.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+  </svg>
+  <span>{label}</span>
+</a>
+
+<style>
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0 0 var(--space-lg);
+    padding: 0.85em 1.4em 0.85em 1.15em;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--back-color, var(--color-text));
+    background: var(--back-bg, var(--color-surface));
+    border: 1px solid var(--back-border, var(--color-border-strong));
+    transition:
+      background var(--dur) var(--ease-standard),
+      color var(--dur) var(--ease-standard);
+  }
+  .back:hover {
+    background: var(--back-bg-hover, var(--color-bg-alt));
+    color: var(--back-color, var(--color-text));
+  }
+  .back__chevron {
+    flex: none;
+    transition: transform var(--dur) var(--ease-standard);
+  }
+  .back:hover .back__chevron {
+    transform: translateX(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .back__chevron {
+      transition: none;
+    }
+    .back:hover .back__chevron {
+      transform: none;
+    }
+  }
+</style>

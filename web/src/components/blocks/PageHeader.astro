@@ -4,6 +4,7 @@
 // phone), and a Craig & Harley illustration on the right.
 import type { BlockContext, EditorBlock, PageHeaderAttrs } from '../../lib/blocks/types';
 import CtaButtons from '../CtaButtons.astro';
+import BackLink from '../BackLink.astro';
 
 interface Props extends PageHeaderAttrs {
   innerBlocks?: EditorBlock[];
@@ -12,6 +13,8 @@ interface Props extends PageHeaderAttrs {
 
 const {
   eyebrow,
+  backLabel,
+  backUrl,
   heading,
   intro,
   illustrationUrl,
@@ -28,6 +31,7 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
 <section class="ph">
   <div class="ph__in">
     <div class="ph__text">
+      {backLabel && <BackLink label={backLabel} url={backUrl || '/'} />}
       {eyebrow && <p class="ph__eyebrow">{eyebrow}</p>}
       {heading && <h1 class="ph__h">{heading}</h1>}
       {intro && <p class="ph__intro">{intro}</p>}

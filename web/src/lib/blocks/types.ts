@@ -76,6 +76,9 @@ export interface HeroAttrs {
 
 export interface PageHeaderAttrs {
   eyebrow?: string;
+  /** Back button above the headline (replaces the eyebrow), e.g. "All services". */
+  backLabel?: string;
+  backUrl?: string;
   heading?: string;
   intro?: string;
   /** Media Library attachment ID, set when the image is picked in the editor. */
@@ -91,6 +94,9 @@ export interface PageHeaderAttrs {
 /** ac/video-header: the page header with a square looping video instead of the illustration. */
 export interface VideoHeaderAttrs {
   eyebrow?: string;
+  /** Back button above the headline (replaces the eyebrow), e.g. "All services". */
+  backLabel?: string;
+  backUrl?: string;
   heading?: string;
   intro?: string;
   /** Square (1:1) renditions, one per codec per width (web/scripts/encode-hero-video.mjs). */
@@ -119,6 +125,9 @@ export interface FlipbookFrame {
 /** ac/flipbook-header: the page header with a square, play-once image flipbook (1 to 15 frames, 1s each). */
 export interface FlipbookHeaderAttrs {
   eyebrow?: string;
+  /** Back button above the headline (replaces the eyebrow), e.g. "All services". */
+  backLabel?: string;
+  backUrl?: string;
   heading?: string;
   intro?: string;
   frames?: FlipbookFrame[];
