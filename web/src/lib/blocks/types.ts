@@ -25,6 +25,8 @@ export interface BlockContext {
   serviceIcons?: Record<string, string>;
   /** Every published testimonial (the ac_testimonial CPT). Blocks pick from it. */
   testimonials?: Testimonial[];
+  /** Every published FAQ (the ac_faq CPT). The ac/faq block picks from it. */
+  faqs?: Faq[];
   /** Tags this page matches testimonials on (region term, appliance terms). */
   match?: PageMatch;
 }
@@ -340,6 +342,8 @@ export interface Testimonial {
 export interface PageMatch {
   region?: string;
   appliances: string[];
+  /** What this page is for FAQs: "home", "contact" or a service slug ("gas-piping"). */
+  topic?: string;
 }
 
 export interface TestimonialsAttrs {
@@ -365,13 +369,37 @@ export interface TestimonialsAttrs {
   isDark?: boolean;
 }
 
-export interface FaqItem {
+/** One ac_faq post: title = question, body = answer. */
+export interface Faq {
+  slug: string;
   question: string;
+  /** Plain text (the editor stores paragraph blocks; content.ts flattens them). */
   answer: string;
+  /** ac_faq_topic term slugs: "global", "home", "contact" or a service slug. */
+  topics: string[];
+  /** ac_region term slugs. */
+  regions: string[];
+  /** Lower shows first (ac_faq_priority meta). Default 100. */
+  priority?: number;
+  /** Variants of one question (one per region) share a group; a page shows only the first. */
+  group?: string;
+  /** Only "publish" is ever shown. Absent = published. */
+  status?: string;
 }
 
 export interface FaqAttrs extends SectionHeaderAttrs {
-  items?: FaqItem[];
+  /**
+   * auto = FAQs tagged for this page (region / topic), then global ones, by
+   * priority · manual = exactly `pinned`, in order.
+   */
+  mode?: 'auto' | 'manual';
+  /** Max shown in auto mode. */
+  limit?: number;
+  /** FAQ slugs, in display order (manual mode). */
+  pinned?: string[];
+  /** Override the page's region / topic (term slugs). */
+  filterRegion?: string;
+  filterTopic?: string;
   footnote?: string;
   background?: Background;
 }

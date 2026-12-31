@@ -1,19 +1,44 @@
 ---
-// ac/faq — SectionHeader + the design system's Accordion as a React island.
-// client:visible: the FAQ sits low on the page, so its JS loads only when it
-// scrolls into view. The server-rendered HTML is already complete (first row
-// open), so it reads fine before hydration.
-// Later: emit FAQPage schema from the same items.
-import { Accordion } from '@ds/components/blocks/Accordion.jsx';
+// ac/faq — SectionHeader + an accordion of questions and answers. The FAQs
+// themselves live in the ac_faq CPT (WP admin > FAQs); the block only chooses
+// which — see lib/faqs.ts (tag-based suggestions, or specific ones pinned).
+//
+// Why <details> and not the design system's React Accordion: that one only puts
+// the OPEN answer in the DOM, so a closed answer is invisible to crawlers and to
+// LLMs until JS runs. Native <details> keeps every answer in the server-rendered
+// HTML, needs no JS (so no island), and is keyboard/screen-reader accessible.
+// The CSS is a verbatim port of design-system/components/blocks/Accordion.jsx.
+// `name` groups the rows so opening one closes the others, like the original.
+//
+// FAQPage JSON-LD is generated from the same items that are on screen
+// (Google requires marked-up Q&A to be visible on the page).
 import SectionHeader from '../SectionHeader.astro';
 import type { BlockContext, EditorBlock, FaqAttrs } from '../../lib/blocks/types';
+import { faqJsonLd, jsonLdString, selectFaqs } from '../../lib/faqs';
 
 interface Props extends FaqAttrs {
   innerBlocks?: EditorBlock[];
   context?: BlockContext;
 }
 
-const { eyebrow, heading, text, linkLabel, linkUrl, items = [], footnote, background = 'paper', divider = false } = Astro.props;
+const {
+  eyebrow,
+  heading,
+  text,
+  linkLabel,
+  linkUrl,
+  mode,
+  limit,
+  pinned,
+  filterRegion,
+  filterTopic,
+  footnote,
+  background = 'paper',
+  divider = false,
+  context,
+} = Astro.props;
+
+const items = selectFaqs(context?.faqs ?? [], { mode, limit, pinned, filterRegion, filterTopic }, context?.match);
 ---
 
 {
@@ -21,10 +46,21 @@ const { eyebrow, heading, text, linkLabel, linkUrl, items = [], footnote, backgr
     <section class:list={['band', { 'band--alt': background === 'alt', 'has-divider': divider }]}>
       <div class="container container--narrow">
         <SectionHeader eyebrow={eyebrow} heading={heading} text={text} linkLabel={linkLabel} linkUrl={linkUrl} />
-        <div class="faq__list">
-          <Accordion client:visible items={items} defaultOpen={[0]} />
+        <div class="ac-ac faq__list">
+          {items.map((item, i) => (
+            <details class="ac-ac__item" name="faq" open={i === 0}>
+              <summary class="ac-ac__q">
+                <span>{item.question}</span>
+                <span class="ac-ac__tick" aria-hidden="true" />
+              </summary>
+              <div class="ac-ac__a">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))}
         </div>
         {footnote && <p class="faq__note">{footnote}</p>}
+        <script is:inline type="application/ld+json" set:html={jsonLdString(faqJsonLd(items))} />
       </div>
     </section>
   )
@@ -38,5 +74,92 @@ const { eyebrow, heading, text, linkLabel, linkUrl, items = [], footnote, backgr
     margin: var(--space-lg) 0 0;
     font-size: var(--text-sm);
     color: var(--color-text-muted);
+  }
+
+  /* Port of design-system/components/blocks/Accordion.jsx, adapted from buttons to <details>. */
+  .ac-ac {
+    border: 1px solid var(--color-border-strong);
+    box-shadow: var(--shadow-sm);
+    background: var(--color-surface);
+  }
+  .ac-ac__item + .ac-ac__item {
+    border-top: 1px solid var(--color-border);
+  }
+  .ac-ac__q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    text-align: left;
+    font: inherit;
+    font-size: var(--text-md);
+    font-weight: 600;
+    color: var(--color-text);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: var(--space-lg) var(--space-xl);
+    min-height: 44px;
+    list-style: none;
+  }
+  .ac-ac__q::-webkit-details-marker {
+    display: none;
+  }
+  .ac-ac__q:hover {
+    background: var(--color-bg-alt);
+  }
+  .ac-ac__q:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: -2px;
+  }
+  .ac-ac__tick {
+    flex: none;
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+  }
+  .ac-ac__tick::before,
+  .ac-ac__tick::after {
+    content: '';
+    position: absolute;
+    background: var(--color-text);
+    transition: opacity var(--dur-fast) var(--ease-standard);
+  }
+  .ac-ac__tick::before {
+    left: 20%;
+    right: 20%;
+    top: calc(50% - 0.5px);
+    height: 1px;
+  }
+  .ac-ac__tick::after {
+    top: 20%;
+    bottom: 20%;
+    left: calc(50% - 0.5px);
+    width: 1px;
+  }
+  .ac-ac__item[open] .ac-ac__tick {
+    background: var(--color-accent);
+  }
+  .ac-ac__item[open] .ac-ac__tick::after {
+    opacity: 0;
+  }
+  .ac-ac__a {
+    padding: 0 var(--space-xl) var(--space-xl);
+    color: var(--color-text-soft);
+  }
+  .ac-ac__a p {
+    margin: 0;
+    max-width: var(--measure);
+  }
+  @media (max-width: 600px) {
+    .ac-ac__q {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .ac-ac__a {
+      padding: 0 var(--space-lg) var(--space-lg);
+    }
   }
 </style>

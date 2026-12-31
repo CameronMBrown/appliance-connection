@@ -97,6 +97,27 @@ Unlike pages, the seed never overwrites an existing testimonial. With no `WPGRAP
 WP `home` and `siteurl` must both be the URL WordPress actually answers on (Settings → General).
 If they differ, the editor's REST calls go to the wrong host and fail.
 
+### FAQs (also WP-owned, same pattern)
+
+FAQs live in the `ac_faq` CPT (WP admin → FAQs): title = question, body = answer. **Draft = stored but never
+shown** (an FAQ still waiting on an answer; its *Internal note* says what it needs). Tags suggest where an FAQ
+belongs: **Region** and **Pages & services** (`global`, `home`, `contact`, or a service slug); **Priority** orders
+them (lower first) and **Group** keeps region variants of one question from appearing together. Each `ac/faq`
+block chooses **Show**: *Suggested for this page* (from the tags, then global ones, capped by *Max FAQs*) or
+*Pick specific ones* (any published FAQ, any order). Home, the six services, the four regions and Contact all
+carry one. Matching logic and its tests: `web/src/lib/faqs.ts`. The page plan, wording rules and the 77 starting
+FAQs: `docs/faq-plan.md`. Facts every answer must agree with: `docs/businessinfo.md`.
+
+```bash
+wp eval-file cms/scripts/seed/export-faqs.php          # WP → faqs.json (incl. drafts). Run after adding/editing, then commit.
+wp eval-file cms/scripts/seed/seed-faqs.php            # JSON → WP, create-only (also runs at the end of seed.php)
+wp eval-file cms/scripts/seed/seed-faqs.php force-faqs # overwrite existing ones from the JSON
+node --test web/src/lib/faqs.test.ts                   # selection rules + "every page has 4 to 8" guarantees
+```
+
+Answers render as plain text and also feed FAQPage JSON-LD, so write them as plain sentences. Nothing is cached
+at build: rebuild Astro after changing FAQs (no webhook yet). With no `WPGRAPHQL_URL`, Astro reads `faqs.json`.
+
 ## Everyday loops
 
 **Blocks (WP side)**

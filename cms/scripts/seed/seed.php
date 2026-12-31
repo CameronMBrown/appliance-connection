@@ -321,5 +321,8 @@ ac_seed_menu(
 // Testimonials: create-only (WP owns them), so this never clobbers client edits.
 require __DIR__ . '/seed-testimonials.php';
 
+// FAQs: create-only too (WP owns them). Drafts are FAQs still waiting on an answer.
+require __DIR__ . '/seed-faqs.php';
+
 flush_rewrite_rules();
 WP_CLI::success( 'Seeded.' );

@@ -142,6 +142,26 @@ add_action(
 			)
 		);
 
+		// FAQ — title = question, body = answer. WP is the source of truth (like
+		// testimonials). Draft = stored but not shown. Where it appears is decided by
+		// tags: Region (ac_region) and Pages & services (ac_faq_topic); see
+		// web/src/lib/faqs.ts. The owner can still pin any FAQ onto any page.
+		register_post_type(
+			'ac_faq',
+			array_merge(
+				$common,
+				array(
+					'label'               => __( 'FAQs', 'ac-core' ),
+					'labels'              => ac_core_cpt_labels( __( 'FAQ', 'ac-core' ), __( 'FAQs', 'ac-core' ) ),
+					'menu_icon'           => 'dashicons-editor-help',
+					'supports'            => array( 'title', 'editor', 'custom-fields' ),
+					'has_archive'         => false,
+					'graphql_single_name' => 'Faq',
+					'graphql_plural_name' => 'Faqs',
+				)
+			)
+		);
+
 		// Brand — "brands we install" (title + logo + custom fields).
 		register_post_type(
 			'ac_brand',
@@ -171,7 +191,7 @@ add_action(
 	function (): void {
 		register_taxonomy(
 			'ac_region',
-			array( 'ac_location', 'ac_service', 'ac_project', 'ac_testimonial' ),
+			array( 'ac_location', 'ac_service', 'ac_project', 'ac_testimonial', 'ac_faq' ),
 			array(
 				'label'               => __( 'Regions', 'ac-core' ),
 				'hierarchical'        => true, // category-style: a fixed, small set
@@ -207,6 +227,34 @@ add_action(
 				'show_in_graphql'     => true,
 				'graphql_single_name' => 'Appliance',
 				'graphql_plural_name' => 'Appliances',
+			)
+		);
+	}
+);
+
+/* -------------------------------------------------------------------------
+ * Taxonomy — FAQ topic ("Pages & services"): where an FAQ belongs. Terms are the
+ * service slugs plus `home`, `contact` and `global` (every page). Together with
+ * the Region taxonomy these only SUGGEST placement; the ac/faq block can pin any
+ * FAQ anywhere. Checkbox-style: a small fixed set (seeded by seed-faqs.php).
+ * ---------------------------------------------------------------------- */
+
+add_action(
+	'init',
+	function (): void {
+		register_taxonomy(
+			'ac_faq_topic',
+			array( 'ac_faq' ),
+			array(
+				'label'               => __( 'Pages & services', 'ac-core' ),
+				'hierarchical'        => true,
+				'public'              => false,
+				'show_ui'             => true,
+				'show_admin_column'   => true,
+				'show_in_rest'        => true,
+				'show_in_graphql'     => true,
+				'graphql_single_name' => 'FaqTopic',
+				'graphql_plural_name' => 'FaqTopics',
 			)
 		);
 	}
@@ -249,6 +297,15 @@ function ac_core_meta_config(): array {
 			// Quote under 100 characters: lets layouts treat one-liners differently from full reviews.
 			'ac_short_review' => array( 'type' => 'boolean', 'graphql' => 'shortReview', 'gqlType' => 'Boolean' ),
 		),
+		// FAQ — title = question, body = answer.
+		'ac_faq' => array(
+			// Lower shows first among FAQs tagged for the same page. Unset = 100.
+			'ac_faq_priority' => array( 'type' => 'integer', 'graphql' => 'priority', 'gqlType' => 'Int' ),
+			// Variants of one question (e.g. the four region versions) share a key; a page shows only one.
+			'ac_faq_group'    => array( 'type' => 'string',  'graphql' => 'faqGroup', 'gqlType' => 'String' ),
+			// Internal reminder for the owner (what a draft is waiting on). NOT exposed to GraphQL.
+			'ac_faq_note'     => array( 'type' => 'string' ),
+		),
 	);
 }
 
@@ -287,6 +344,7 @@ function ac_core_register_graphql_meta(): void {
 		'ac_service'  => 'Service',
 		'ac_location' => 'Location',
 		'ac_testimonial' => 'Testimonial',
+		'ac_faq'         => 'Faq',
 	);
 	foreach ( ac_core_meta_config() as $post_type => $metas ) {
 		$gql_type = $graphql_type_for[ $post_type ] ?? null;
@@ -294,6 +352,9 @@ function ac_core_register_graphql_meta(): void {
 			continue;
 		}
 		foreach ( $metas as $key => $def ) {
+			if ( empty( $def['graphql'] ) ) {
+				continue; // editor-only meta (REST, not GraphQL)
+			}
 			register_graphql_field(
 				$gql_type,
 				$def['graphql'],

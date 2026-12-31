@@ -5,7 +5,7 @@
   "title": "FAQ",
   "category": "ac",
   "icon": "editor-help",
-  "description": "Section header + accordion of questions and answers.",
+  "description": "Section header + accordion of questions and answers. FAQs come from the FAQs post type: suggested from the page's region / service tags, or pin specific ones.",
   "textdomain": "ac-blocks",
   "attributes": {
     "divider": {
@@ -32,9 +32,29 @@
       "type": "string",
       "default": ""
     },
-    "items": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "manual"
+      ],
+      "default": "auto"
+    },
+    "limit": {
+      "type": "number",
+      "default": 8
+    },
+    "pinned": {
       "type": "array",
       "default": []
+    },
+    "filterRegion": {
+      "type": "string",
+      "default": ""
+    },
+    "filterTopic": {
+      "type": "string",
+      "default": ""
     },
     "footnote": {
       "type": "string",

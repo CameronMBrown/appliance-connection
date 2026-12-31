@@ -1,6 +1,7 @@
-import type { PageData, PageMatch, Testimonial } from './blocks/types';
+import type { Faq, PageData, PageMatch, Testimonial } from './blocks/types';
 import { pages as fixturePages } from '../fixtures/pages';
 import seedTestimonials from '../../../cms/scripts/seed/testimonials.json';
+import seedFaqs from '../../../cms/scripts/seed/faqs.json';
 import { gqlQuery } from './graphql/client';
 import { quoteText } from './testimonials';
 import { EDITOR_BLOCKS, normaliseBlocks } from './graphql/blocks';
@@ -39,6 +40,8 @@ export interface SiteData {
   serviceIcons: Record<string, string>;
   /** Published testimonials (ac_testimonial CPT; the committed seed JSON offline). */
   testimonials: Testimonial[];
+  /** Published FAQs (ac_faq CPT; the committed seed JSON offline). Drafts never get here. */
+  faqs: Faq[];
 }
 
 const useWordPress = Boolean(import.meta.env.WPGRAPHQL_URL);
@@ -62,6 +65,13 @@ const ALL_CONTENT = /* GraphQL */ `
         slug title content date town source sourceUrl reviewDate featured shortReview
         regions { nodes { slug } }
         appliances { nodes { slug } }
+      }
+    }
+    faqs(first: 300) {
+      nodes {
+        slug title content priority faqGroup
+        regions { nodes { slug } }
+        faqTopics { nodes { slug } }
       }
     }
     locations(first: 100) {
@@ -110,6 +120,17 @@ interface AllContent {
       shortReview?: boolean | null;
       regions: { nodes: { slug: string }[] };
       appliances: { nodes: { slug: string }[] };
+    }[];
+  };
+  faqs: {
+    nodes: {
+      slug: string;
+      title: string;
+      content: string | null;
+      priority?: number | null;
+      faqGroup?: string | null;
+      regions: { nodes: { slug: string }[] };
+      faqTopics: { nodes: { slug: string }[] };
     }[];
   };
   locations: {
@@ -201,6 +222,16 @@ async function loadFromWordPress(): Promise<{ pages: Record<string, PageData>; s
     legalLinks: data.legal.nodes.length ? toNav(data.legal.nodes) : LEGAL_LINKS,
     phones,
     serviceIcons,
+    faqs: data.faqs.nodes.map((f) => ({
+      slug: f.slug,
+      question: f.title,
+      // The editor stores the answer as paragraph blocks: render (and mark up) as plain text.
+      answer: quoteText(f.content ?? ''),
+      topics: f.faqTopics.nodes.map((t) => t.slug),
+      regions: f.regions.nodes.map((r) => r.slug),
+      priority: f.priority ?? 100,
+      group: f.faqGroup || undefined,
+    })),
     testimonials: data.testimonials.nodes.map((t) => ({
       slug: t.slug,
       author: t.title,
@@ -240,6 +271,17 @@ function load() {
           phones: PHONES,
           serviceIcons: SERVICE_ICONS,
           testimonials: seedTestimonials.testimonials as Testimonial[],
+          faqs: seedFaqs.faqs
+            .filter((f) => f.status === 'publish')
+            .map(({ slug, question, answer, topics, regions, priority, group }) => ({
+              slug,
+              question,
+              answer,
+              topics,
+              regions,
+              priority,
+              group: group || undefined,
+            })),
         },
       });
   return cache;

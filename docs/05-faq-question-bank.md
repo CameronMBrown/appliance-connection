@@ -1,5 +1,8 @@
 # FAQ for the new website: please review
 
+> **Snapshot.** This is the questionnaire sent to Craig on 2026-11-08, kept for the IDs (H1, A6, RC3...) and his
+> reply. The live FAQs are in WordPress and `cms/scripts/seed/faqs.json`; the working plan is `docs/faq-plan.md`.
+
 Craig, we are adding a "Frequently asked questions" section to each page of the new site. I have already
 drafted answers wherever your current website tells me enough. **Most of this is a skim and confirm.**
 
