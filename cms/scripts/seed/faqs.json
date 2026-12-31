@@ -1,0 +1,1017 @@
+{
+  "faqs": [
+    {
+      "slug": "after-you-submit-the-form",
+      "status": "publish",
+      "question": "What happens after I submit the quote form?",
+      "answer": "We respond within 24 hours, then give you a free quote and book a date that suits you.",
+      "topics": [
+        "contact"
+      ],
+      "regions": [],
+      "priority": 2,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "appliance-arrives-damaged",
+      "status": "publish",
+      "question": "What happens if my new appliance arrives damaged?",
+      "answer": "We inspect each piece for damage before we arrive. If there is damage, we work with our retailers to get it remedied for you.",
+      "topics": [
+        "appliance-installation"
+      ],
+      "regions": [],
+      "priority": 45,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "appliance-does-not-fit",
+      "status": "draft",
+      "question": "What happens if my new appliance does not fit the space?",
+      "answer": "",
+      "topics": [
+        "appliance-installation"
+      ],
+      "regions": [],
+      "priority": 51,
+      "group": "",
+      "note": "Needs an answer from the owner: what you do about cutouts and clearances, and who is responsible. Write the answer, then publish."
+    },
+    {
+      "slug": "areas-served-and-phone-numbers",
+      "status": "publish",
+      "question": "Which areas do you serve, and what number do I call?",
+      "answer": "We serve Durham Region, Peterborough, Kawartha Lakes and Northumberland. Call 905.259.6545 for Durham Region or 705.742.0306 for Peterborough. Kawartha Lakes calls go to our Peterborough line and Northumberland calls to our Durham line.",
+      "topics": [
+        "contact"
+      ],
+      "regions": [],
+      "priority": 40,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "bathroom-renovations",
+      "status": "publish",
+      "question": "Do you do full bathroom renovations?",
+      "answer": "Yes. We do full bathroom renovations.",
+      "topics": [
+        "plumbing-fixtures"
+      ],
+      "regions": [],
+      "priority": 4,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "bbq-fire-pit-gas-line",
+      "status": "publish",
+      "question": "Can you run a gas line for a BBQ or fire pit?",
+      "answer": "Yes. We install gas BBQ and fire pit lines, above or below grade.",
+      "topics": [
+        "gas-piping",
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 50,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "book-pool-heater-lead-time",
+      "status": "draft",
+      "question": "How far ahead should I book a pool heater installation?",
+      "answer": "",
+      "topics": [
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 17,
+      "group": "",
+      "note": "Needs an answer from the owner: how far ahead of the season people should book. Write the answer, then publish."
+    },
+    {
+      "slug": "brands-and-appliance-types",
+      "status": "publish",
+      "question": "Which brands and types of appliances do you install?",
+      "answer": "We install all makes and models, gas and electric, freestanding and built-in. We are factory trained Jenn Air and Thermador installers.",
+      "topics": [
+        "appliance-installation"
+      ],
+      "regions": [],
+      "priority": 10,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "built-in-appliances-installed",
+      "status": "publish",
+      "question": "Which built-in appliances do you install?",
+      "answer": "We install cooktops, wall ovens, dishwashers and over-the-range microwaves, plus ranges and laundry. We also complete the venting, including range hoods and microwaves vented outdoors.",
+      "topics": [
+        "appliance-installation",
+        "kitchens"
+      ],
+      "regions": [],
+      "priority": 20,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "convert-electric-to-gas",
+      "status": "publish",
+      "question": "Can you convert an electric range or dryer to gas?",
+      "answer": "Yes. If you are switching from electric to gas, we provide the gas line rough-in.",
+      "topics": [
+        "gas-piping",
+        "laundry-rooms"
+      ],
+      "regions": [],
+      "priority": 30,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "cottages-and-propane-kawartha-lakes",
+      "status": "draft",
+      "question": "Can you install appliances in cottages and seasonal homes in Kawartha Lakes, including propane appliances?",
+      "answer": "",
+      "topics": [],
+      "regions": [
+        "kawartha-lakes"
+      ],
+      "priority": 10,
+      "group": "",
+      "note": "Needs an answer from the owner: cottages, seasonal homes and propane appliances. Write the answer, then publish."
+    },
+    {
+      "slug": "custom-panel-appliances",
+      "status": "publish",
+      "question": "Can you install custom-panel (panel-ready) appliances?",
+      "answer": "Yes. We install custom-panel, also called panel-ready, appliances, and we install your custom panels too.",
+      "topics": [
+        "appliance-installation",
+        "kitchens"
+      ],
+      "regions": [],
+      "priority": 25,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "disconnect-sink-for-new-countertop",
+      "status": "draft",
+      "question": "Can you disconnect and reconnect my sink when I get a new countertop?",
+      "answer": "",
+      "topics": [
+        "plumbing-fixtures"
+      ],
+      "regions": [],
+      "priority": 5,
+      "group": "",
+      "note": "Needs an answer from the owner: yes or no, and any limits. Write the answer, then publish."
+    },
+    {
+      "slug": "do-i-need-to-be-home",
+      "status": "draft",
+      "question": "Do I need to be home during the appliance installation?",
+      "answer": "",
+      "topics": [
+        "appliance-installation"
+      ],
+      "regions": [],
+      "priority": 50,
+      "group": "",
+      "note": "Needs an answer from the owner: whether the customer must be home. Write the answer, then publish."
+    },
+    {
+      "slug": "do-you-repair-appliances",
+      "status": "publish",
+      "question": "Do you repair appliances, or only install them?",
+      "answer": "No. We do not do repairs. We focus on proper installation.",
+      "topics": [
+        "appliance-installation"
+      ],
+      "regions": [],
+      "priority": 40,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "do-you-sell-appliances",
+      "status": "publish",
+      "question": "Do you sell appliances, or just install them?",
+      "answer": "We install. Our selling partners are Paddy's Market in Durham Region and Peterborough Appliances in Peterborough. We can pick up your new appliances from them, deliver and install.",
+      "topics": [
+        "contact",
+        "home"
+      ],
+      "regions": [],
+      "priority": 30,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "dryer-vent-install-and-cleaning",
+      "status": "publish",
+      "question": "Can you install a new dryer vent or clean my existing one?",
+      "answer": "Yes. We install new dryer venting or clean your existing vent.",
+      "topics": [
+        "laundry-rooms"
+      ],
+      "regions": [],
+      "priority": 3,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "evening-weekend-same-day-appointments",
+      "status": "draft",
+      "question": "Do you offer evening, weekend or same-day installation appointments?",
+      "answer": "",
+      "topics": [
+        "contact"
+      ],
+      "regions": [],
+      "priority": 11,
+      "group": "",
+      "note": "Needs an answer from the owner: your availability, and confirm the business hours on the Contact page. Write the answer, then publish."
+    },
+    {
+      "slug": "first-call-to-finished-install",
+      "status": "publish",
+      "question": "What happens from first call to finished installation?",
+      "answer": "You call or send the form. We reply within 24 hours, give you a free quote, book a date that suits you, and do the installation. We also take away your old appliance.",
+      "topics": [
+        "contact"
+      ],
+      "regions": [],
+      "priority": 45,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "full-kitchen-renovations",
+      "status": "publish",
+      "question": "Do you handle full kitchen renovations?",
+      "answer": "Yes. We do full kitchen general contracting, from flooring and tile to paint and appliance installation.",
+      "topics": [
+        "kitchens"
+      ],
+      "regions": [],
+      "priority": 6,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "garage-and-shop-heaters",
+      "status": "publish",
+      "question": "Can you install a garage or shop heater?",
+      "answer": "Yes. We install garage and shop heaters, including the gas line for gas models.",
+      "topics": [
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 13,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "garage-heater-gas-or-electric",
+      "status": "draft",
+      "question": "Should I choose a gas or electric garage heater, and what size do I need?",
+      "answer": "",
+      "topics": [
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 15,
+      "group": "",
+      "note": "Needs an answer from the owner: your usual recommendation and how you size one. Write the answer, then publish."
+    },
+    {
+      "slug": "gas-line-cost",
+      "status": "publish",
+      "question": "How much does it cost to run a new gas line?",
+      "answer": "The cost depends on the distance from the meter, whether the line runs above or below ground, access through finished walls or floors, and how many appliances it feeds. We can usually give you an estimate over the phone by asking a few simple questions.",
+      "topics": [
+        "gas-piping",
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 40,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "gas-lines-we-install",
+      "status": "publish",
+      "question": "What gas lines can you install?",
+      "answer": "We run above- and below-grade gas lines for your gas stove, dryer, BBQ, pool heater, garage heater, or any other appliance.",
+      "topics": [
+        "gas-piping",
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 20,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "heaters-we-install",
+      "status": "publish",
+      "question": "What kinds of heaters do you install?",
+      "answer": "We install garage and shop heaters, pool heaters, and gas and electric water heaters. We also install gas BBQ and fire pit lines.",
+      "topics": [
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 11,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "how-long-does-installation-take",
+      "status": "publish",
+      "question": "How long does it take to install an appliance?",
+      "answer": "We need about 1 hour per appliance on average.",
+      "topics": [
+        "appliance-installation"
+      ],
+      "regions": [],
+      "priority": 35,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "install-appliance-bought-elsewhere",
+      "status": "publish",
+      "question": "Can you install an appliance I bought online or from another store?",
+      "answer": "Yes. We install appliances bought from any retailer. Include the make and model in your quote request if you have it.",
+      "topics": [
+        "appliance-installation",
+        "home"
+      ],
+      "regions": [],
+      "priority": 15,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "install-timing-durham",
+      "status": "publish",
+      "question": "How soon can you install an appliance in Durham Region?",
+      "answer": "In Durham Region, we respond to quote requests within 24 hours and can usually book within the week.",
+      "topics": [],
+      "regions": [
+        "durham"
+      ],
+      "priority": 2,
+      "group": "timing",
+      "note": ""
+    },
+    {
+      "slug": "install-timing-kawartha-lakes",
+      "status": "publish",
+      "question": "How soon can you install an appliance in Kawartha Lakes?",
+      "answer": "In Kawartha Lakes, we respond to quote requests within 24 hours and can usually book within the week.",
+      "topics": [],
+      "regions": [
+        "kawartha-lakes"
+      ],
+      "priority": 2,
+      "group": "timing",
+      "note": ""
+    },
+    {
+      "slug": "install-timing-northumberland",
+      "status": "publish",
+      "question": "How soon can you install an appliance in Northumberland?",
+      "answer": "In Northumberland, we respond to quote requests within 24 hours and can usually book within the week.",
+      "topics": [],
+      "regions": [
+        "northumberland"
+      ],
+      "priority": 2,
+      "group": "timing",
+      "note": ""
+    },
+    {
+      "slug": "install-timing-peterborough",
+      "status": "publish",
+      "question": "How soon can you install an appliance in Peterborough?",
+      "answer": "In Peterborough, we respond to quote requests within 24 hours and can usually book within the week.",
+      "topics": [],
+      "regions": [
+        "peterborough"
+      ],
+      "priority": 2,
+      "group": "timing",
+      "note": ""
+    },
+    {
+      "slug": "installation-cost-and-quotes",
+      "status": "publish",
+      "question": "How much does appliance installation cost, and is the quote free?",
+      "answer": "Quotes are free, and we aim to give you a fair price before the work starts. Tell us what you need installed and we will quote it.",
+      "topics": [
+        "contact",
+        "home"
+      ],
+      "regions": [],
+      "priority": 20,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "installation-warranty",
+      "status": "publish",
+      "question": "Do you warranty your installation work?",
+      "answer": "Yes. We warranty all of our work, with 1 year on parts and labour.",
+      "topics": [
+        "global"
+      ],
+      "regions": [],
+      "priority": 95,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "jenn-air-extra-warranty",
+      "status": "draft",
+      "question": "Do Jenn Air customers get an extra warranty when you install?",
+      "answer": "",
+      "topics": [
+        "appliance-installation"
+      ],
+      "regions": [],
+      "priority": 52,
+      "group": "",
+      "note": "Needs an answer from the owner: whether the extra 1-year Jenn Air warranty is still offered. Write the answer, then publish."
+    },
+    {
+      "slug": "kitchen-renovation-timing",
+      "status": "draft",
+      "question": "When should I book an appliance installer during a kitchen renovation?",
+      "answer": "",
+      "topics": [
+        "kitchens"
+      ],
+      "regions": [],
+      "priority": 8,
+      "group": "",
+      "note": "Needs an answer from the owner: the ideal timing, for example before cabinets or before countertops. Write the answer, then publish."
+    },
+    {
+      "slug": "licensed-and-insured",
+      "status": "publish",
+      "question": "Are you licensed and insured, and what credentials do you hold?",
+      "answer": "Yes. We are fully licensed and insured. Our team includes licensed plumbers and G2 gas technicians, with factory training from Jenn Air and Thermador.",
+      "topics": [
+        "global"
+      ],
+      "regions": [],
+      "priority": 90,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "licensed-gas-fitter",
+      "status": "publish",
+      "question": "Do I need a licensed gas fitter to install a gas appliance or gas line?",
+      "answer": "Yes. Gas work should be done by a licensed professional. Our team includes G2 gas technicians, and we are fully registered and insured.",
+      "topics": [
+        "gas-piping"
+      ],
+      "regions": [],
+      "priority": 10,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "move-laundry-room",
+      "status": "publish",
+      "question": "Can you move my laundry room to a more convenient spot?",
+      "answer": "Yes. We can move it somewhere more convenient, such as a spare bedroom or an unused closet, so you are not carrying laundry up and down stairs.",
+      "topics": [
+        "laundry-rooms"
+      ],
+      "regions": [],
+      "priority": 1,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "new-builds-condos-townhouses-durham",
+      "status": "draft",
+      "question": "Do you install appliances in new builds, condos and townhouses in Durham Region?",
+      "answer": "",
+      "topics": [],
+      "regions": [
+        "durham"
+      ],
+      "priority": 10,
+      "group": "",
+      "note": "Needs an answer from the owner: yes or no, and anything special such as condo approvals. Write the answer, then publish."
+    },
+    {
+      "slug": "old-appliance-removal",
+      "status": "publish",
+      "question": "Will you remove and dispose of my old appliance?",
+      "answer": "Yes. We remove and dispose of your old appliance at no additional cost.",
+      "topics": [
+        "appliance-installation",
+        "kitchens",
+        "laundry-rooms"
+      ],
+      "regions": [],
+      "priority": 30,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "old-heater-removal",
+      "status": "draft",
+      "question": "Do you remove my old heater when you install a new one?",
+      "answer": "",
+      "topics": [
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 18,
+      "group": "",
+      "note": "Needs an answer from the owner: whether you remove the old heater and whether that is included. Write the answer, then publish."
+    },
+    {
+      "slug": "older-and-heritage-homes-peterborough",
+      "status": "draft",
+      "question": "Can you install appliances in older and heritage homes in Peterborough?",
+      "answer": "",
+      "topics": [],
+      "regions": [
+        "peterborough"
+      ],
+      "priority": 10,
+      "group": "",
+      "note": "Needs an answer from the owner: a sentence on older and heritage homes. Write the answer, then publish."
+    },
+    {
+      "slug": "older-homes-durham",
+      "status": "draft",
+      "question": "Can you install appliances in older homes in Oshawa, Whitby and Ajax?",
+      "answer": "",
+      "topics": [],
+      "regions": [
+        "durham"
+      ],
+      "priority": 11,
+      "group": "",
+      "note": "Needs an answer from the owner: a sentence on older homes. Write the answer, then publish."
+    },
+    {
+      "slug": "payment-and-deposit",
+      "status": "draft",
+      "question": "How and when do I pay for installation, and is there a deposit?",
+      "answer": "",
+      "topics": [
+        "contact"
+      ],
+      "regions": [],
+      "priority": 12,
+      "group": "",
+      "note": "Needs an answer from the owner: accepted payment methods, when payment is due, and any deposit. Write the answer, then publish."
+    },
+    {
+      "slug": "phone-number-durham",
+      "status": "publish",
+      "question": "What number do I call for appliance installation in Durham Region?",
+      "answer": "Call 905.259.6545, or send the quote form and we will reply within 24 hours.",
+      "topics": [],
+      "regions": [
+        "durham"
+      ],
+      "priority": 3,
+      "group": "phone",
+      "note": ""
+    },
+    {
+      "slug": "phone-number-kawartha-lakes",
+      "status": "publish",
+      "question": "What number do I call for appliance installation in Kawartha Lakes?",
+      "answer": "Call our Peterborough line at 705.742.0306, or send the quote form and we will reply within 24 hours.",
+      "topics": [],
+      "regions": [
+        "kawartha-lakes"
+      ],
+      "priority": 3,
+      "group": "phone",
+      "note": ""
+    },
+    {
+      "slug": "phone-number-northumberland",
+      "status": "publish",
+      "question": "What number do I call for appliance installation in Northumberland?",
+      "answer": "Call our Durham line at 905.259.6545, or send the quote form and we will reply within 24 hours.",
+      "topics": [],
+      "regions": [
+        "northumberland"
+      ],
+      "priority": 3,
+      "group": "phone",
+      "note": ""
+    },
+    {
+      "slug": "phone-number-peterborough",
+      "status": "publish",
+      "question": "What number do I call for appliance installation in Peterborough?",
+      "answer": "Call 705.742.0306, or send the quote form and we will reply within 24 hours.",
+      "topics": [],
+      "regions": [
+        "peterborough"
+      ],
+      "priority": 3,
+      "group": "phone",
+      "note": ""
+    },
+    {
+      "slug": "plumbing-fixtures-and-faucets",
+      "status": "publish",
+      "question": "Which plumbing fixtures and faucets do you install?",
+      "answer": "We install all plumbing fixtures and faucets.",
+      "topics": [
+        "plumbing-fixtures"
+      ],
+      "regions": [],
+      "priority": 2,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "plumbing-work",
+      "status": "publish",
+      "question": "What plumbing work can your team do?",
+      "answer": "We have 30 years of experience in plumbing rough-ins and fixture installation, and our plumbers are licensed.",
+      "topics": [
+        "plumbing-fixtures"
+      ],
+      "regions": [],
+      "priority": 1,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "pool-heaters",
+      "status": "publish",
+      "question": "Do you install pool heaters?",
+      "answer": "Yes. We install pool heaters, including the gas line.",
+      "topics": [
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 14,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "professional-install-and-manufacturer-warranty",
+      "status": "publish",
+      "question": "Does hiring a professional installer affect my manufacturer warranty?",
+      "answer": "A proper installation protects you. Our own installation work is also covered by a 1-year parts and labour warranty.",
+      "topics": [
+        "appliance-installation"
+      ],
+      "regions": [],
+      "priority": 99,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "quote-by-phone-or-site-visit",
+      "status": "draft",
+      "question": "Can you quote over the phone, or do you need to see the space first?",
+      "answer": "",
+      "topics": [
+        "contact"
+      ],
+      "regions": [],
+      "priority": 10,
+      "group": "",
+      "note": "Needs an answer from the owner: phone or email quotes versus a site visit. Write the answer, then publish."
+    },
+    {
+      "slug": "range-wall-oven-240v-wiring",
+      "status": "draft",
+      "question": "Do you wire the 240V outlet for a range or wall oven?",
+      "answer": "",
+      "topics": [
+        "appliance-installation",
+        "kitchens"
+      ],
+      "regions": [],
+      "priority": 9,
+      "group": "",
+      "note": "Needs an answer from the owner: whether you do the 240V wiring or the customer needs an electrician. Write the answer, then publish."
+    },
+    {
+      "slug": "smell-gas",
+      "status": "publish",
+      "question": "What should I do if I smell gas?",
+      "answer": "Leave the house right away, do not use switches or flames, and call your gas utility's emergency line or 911 from outside.",
+      "topics": [
+        "gas-piping"
+      ],
+      "regions": [],
+      "priority": 60,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "stack-washer-and-dryer",
+      "status": "publish",
+      "question": "Can you stack a washer and dryer in a closet?",
+      "answer": "Yes. We install stacked washer and dryer units in closets.",
+      "topics": [
+        "laundry-rooms"
+      ],
+      "regions": [],
+      "priority": 2,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "sub-zero-installation",
+      "status": "draft",
+      "question": "Are you factory trained to install Sub-Zero appliances?",
+      "answer": "",
+      "topics": [
+        "appliance-installation"
+      ],
+      "regions": [],
+      "priority": 53,
+      "group": "",
+      "note": "Needs an answer from the owner: whether you are factory trained on Sub-Zero. Write the answer, then publish."
+    },
+    {
+      "slug": "tankless-water-heaters-and-rentals",
+      "status": "draft",
+      "question": "Do you install tankless water heaters, and can you replace a rental water heater?",
+      "answer": "",
+      "topics": [
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 16,
+      "group": "",
+      "note": "Needs an answer from the owner: tank versus tankless, and whether you can replace a rental unit. Write the answer, then publish."
+    },
+    {
+      "slug": "towns-served-durham",
+      "status": "publish",
+      "question": "Do you install appliances in Oshawa, Whitby, Ajax and the rest of Durham Region?",
+      "answer": "Yes. We install appliances across Durham Region, including Oshawa, Whitby, Pickering, Ajax, Bowmanville, Courtice, Port Perry, Uxbridge, Brooklin and Clarington. If you are nearby, call or send the form and we will confirm.",
+      "topics": [],
+      "regions": [
+        "durham"
+      ],
+      "priority": 1,
+      "group": "towns",
+      "note": ""
+    },
+    {
+      "slug": "towns-served-kawartha-lakes",
+      "status": "publish",
+      "question": "Do you install appliances in Lindsay, Bobcaygeon and Fenelon Falls?",
+      "answer": "Yes. We install appliances across the City of Kawartha Lakes, including Lindsay, Bobcaygeon, Fenelon Falls, Omemee, Woodville, Coboconk, Kirkfield and Little Britain. If you are nearby, call or send the form and we will confirm.",
+      "topics": [],
+      "regions": [
+        "kawartha-lakes"
+      ],
+      "priority": 1,
+      "group": "towns",
+      "note": ""
+    },
+    {
+      "slug": "towns-served-northumberland",
+      "status": "publish",
+      "question": "Do you install appliances in Cobourg, Port Hope and Brighton?",
+      "answer": "Yes. We install appliances across Northumberland County, including Cobourg, Port Hope, Brighton, Colborne, Campbellford, Grafton, Warkworth and Hastings. If you are nearby, call or send the form and we will confirm.",
+      "topics": [],
+      "regions": [
+        "northumberland"
+      ],
+      "priority": 1,
+      "group": "towns",
+      "note": ""
+    },
+    {
+      "slug": "towns-served-peterborough",
+      "status": "publish",
+      "question": "Do you install appliances in Peterborough, Lakefield and the surrounding townships?",
+      "answer": "Yes. We cover Peterborough and the townships around it, including Lakefield, Bridgenorth, Ennismore, Selwyn, Douro, Keene, Millbrook, Norwood, Buckhorn and Apsley. If you are nearby, call or send the form and we will confirm.",
+      "topics": [],
+      "regions": [
+        "peterborough"
+      ],
+      "priority": 1,
+      "group": "towns",
+      "note": ""
+    },
+    {
+      "slug": "travel-charge-durham",
+      "status": "draft",
+      "question": "Do you charge a travel fee for appliance installation in Durham Region?",
+      "answer": "",
+      "topics": [],
+      "regions": [
+        "durham"
+      ],
+      "priority": 5,
+      "group": "travel",
+      "note": "Needs an answer from the owner: whether there is any travel charge in Durham Region, and for which towns. Write the answer, then publish."
+    },
+    {
+      "slug": "travel-charge-kawartha-lakes",
+      "status": "draft",
+      "question": "Do you charge a travel fee for appliance installation in Kawartha Lakes?",
+      "answer": "",
+      "topics": [],
+      "regions": [
+        "kawartha-lakes"
+      ],
+      "priority": 5,
+      "group": "travel",
+      "note": "Needs an answer from the owner: whether there is any travel charge in Kawartha Lakes, and for which towns. Write the answer, then publish."
+    },
+    {
+      "slug": "travel-charge-northumberland",
+      "status": "draft",
+      "question": "Do you charge a travel fee for appliance installation in Northumberland?",
+      "answer": "",
+      "topics": [],
+      "regions": [
+        "northumberland"
+      ],
+      "priority": 5,
+      "group": "travel",
+      "note": "Needs an answer from the owner: whether there is any travel charge in Northumberland, and for which towns. Write the answer, then publish."
+    },
+    {
+      "slug": "travel-charge-peterborough",
+      "status": "draft",
+      "question": "Do you charge a travel fee for appliance installation in Peterborough?",
+      "answer": "",
+      "topics": [],
+      "regions": [
+        "peterborough"
+      ],
+      "priority": 5,
+      "group": "travel",
+      "note": "Needs an answer from the owner: whether there is any travel charge in Peterborough, and for which towns. Write the answer, then publish."
+    },
+    {
+      "slug": "upstairs-laundry-drainage-leak-protection",
+      "status": "draft",
+      "question": "What does an upstairs laundry room need for drainage and leak protection?",
+      "answer": "",
+      "topics": [
+        "laundry-rooms"
+      ],
+      "regions": [],
+      "priority": 4,
+      "group": "",
+      "note": "Needs an answer from the owner: a sentence on drainage and leak protection. Write the answer, then publish."
+    },
+    {
+      "slug": "vent-range-hood-or-microwave-outdoors",
+      "status": "publish",
+      "question": "Can you vent a range hood or microwave to the outdoors?",
+      "answer": "Yes. We complete your ventilation, whether it is a range hood or a microwave vented outdoors.",
+      "topics": [
+        "kitchens"
+      ],
+      "regions": [],
+      "priority": 7,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "water-heaters",
+      "status": "publish",
+      "question": "Do you install gas and electric water heaters?",
+      "answer": "Yes. We install both gas and electric water heaters.",
+      "topics": [
+        "heaters"
+      ],
+      "regions": [],
+      "priority": 12,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "water-softeners-and-filtration",
+      "status": "publish",
+      "question": "Do you install water softeners and water filtration?",
+      "answer": "Yes. We do water softening and filtration.",
+      "topics": [
+        "plumbing-fixtures"
+      ],
+      "regions": [],
+      "priority": 3,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "what-to-include-in-quote-request",
+      "status": "publish",
+      "question": "What should I include in my quote request?",
+      "answer": "Include your address, the appliance make and model if you have it, what work you need, and photos if you can.",
+      "topics": [
+        "contact"
+      ],
+      "regions": [],
+      "priority": 1,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "where-to-buy-durham",
+      "status": "publish",
+      "question": "Where can I buy an appliance to have installed in Durham Region?",
+      "answer": "Our selling partner in Durham Region is Paddy's Market. We can pick up your new appliances from them, deliver and install. We also install appliances bought from any retailer.",
+      "topics": [],
+      "regions": [
+        "durham"
+      ],
+      "priority": 4,
+      "group": "where-to-buy",
+      "note": ""
+    },
+    {
+      "slug": "where-to-buy-kawartha-lakes",
+      "status": "publish",
+      "question": "Where can I buy an appliance to have installed in Kawartha Lakes?",
+      "answer": "Peterborough Appliances is the local appliance store we work with for Kawartha Lakes. We can pick up your new appliances from them, deliver and install. We also install appliances bought from any retailer.",
+      "topics": [],
+      "regions": [
+        "kawartha-lakes"
+      ],
+      "priority": 4,
+      "group": "where-to-buy",
+      "note": ""
+    },
+    {
+      "slug": "where-to-buy-northumberland",
+      "status": "publish",
+      "question": "Where can I buy an appliance to have installed in Northumberland?",
+      "answer": "Paddy's Market is the appliance store we work with for Northumberland. We can pick up your new appliances from them, deliver and install. We also install appliances bought from any retailer.",
+      "topics": [],
+      "regions": [
+        "northumberland"
+      ],
+      "priority": 4,
+      "group": "where-to-buy",
+      "note": ""
+    },
+    {
+      "slug": "where-to-buy-peterborough",
+      "status": "publish",
+      "question": "Where can I buy an appliance to have installed in Peterborough?",
+      "answer": "Our selling partner in Peterborough is Peterborough Appliances. We can pick up your new appliances from them, deliver and install. We also install appliances bought from any retailer.",
+      "topics": [],
+      "regions": [
+        "peterborough"
+      ],
+      "priority": 4,
+      "group": "where-to-buy",
+      "note": ""
+    },
+    {
+      "slug": "who-is-the-appliance-connection",
+      "status": "publish",
+      "question": "Who is The Appliance Connection, and how long have you been installing appliances?",
+      "answer": "The Appliance Connection is a one-stop shop for appliance installation and essential home services in Durham Region, Peterborough, Kawartha Lakes and Northumberland. We have over 30 years of experience, and no job is too big or too small.",
+      "topics": [
+        "home"
+      ],
+      "regions": [],
+      "priority": 1,
+      "group": "",
+      "note": ""
+    },
+    {
+      "slug": "work-with-designer-or-contractor",
+      "status": "publish",
+      "question": "Can you work with my kitchen designer or contractor?",
+      "answer": "Yes. We coordinate trades and scheduling to keep your kitchen on track and on budget.",
+      "topics": [
+        "kitchens"
+      ],
+      "regions": [],
+      "priority": 5,
+      "group": "",
+      "note": ""
+    }
+  ]
+}

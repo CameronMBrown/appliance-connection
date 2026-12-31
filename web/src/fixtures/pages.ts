@@ -332,6 +332,11 @@ const home: PageData = {
     HOME_STACK,
     SERVICE_MAP,
     SELLING_PARTNERS,
+    // Auto mode: FAQs tagged "home", then global ones, capped at 6.
+    {
+      name: 'ac/faq',
+      attributes: { eyebrow: 'Before you book', heading: 'Frequently asked questions', limit: 6 },
+    },
   ],
 };
 
@@ -506,7 +511,8 @@ const servicesIndex: PageData = {
     { name: 'ac/image-carousel', attributes: { heading: 'Recent appliance installations', images: CAROUSEL_IMAGES } },
     // No filtering: any testimonial may appear. Sits above the partners.
     { name: 'ac/testimonials', attributes: { mode: 'all' } },
-    SELLING_PARTNERS,
+    // Paper ground here (picked in the WP editor): ported from wp-pull.json.
+    { ...SELLING_PARTNERS, attributes: { ...SELLING_PARTNERS.attributes, background: 'paper' } },
     contactCta('Have a question?'),
   ],
 };
@@ -655,6 +661,11 @@ const servicePage = (s: (typeof SERVICES)[number]): PageData => ({
     STATS,
     serviceTestimonials(s.slug),
     ...(NO_PARTNERS.includes(s.slug) ? [] : [SELLING_PARTNERS]),
+    // Auto mode: FAQs tagged with this service (topic = the page's slug), then global ones.
+    {
+      name: 'ac/faq',
+      attributes: { eyebrow: 'Before you book', heading: `${s.title}: your questions answered` },
+    },
     contactCta('Have a question?'),
   ],
 });
@@ -764,26 +775,6 @@ const REGIONS: RegionContent[] = [
   },
 ];
 
-const REGION_FAQS = [
-  {
-    question: 'Do you supply the appliance, or just install it?',
-    answer:
-      'Either. We install what you have already bought, and we work with a local selling partner if you would rather buy through one.',
-  },
-  {
-    question: 'Are you licensed for gas?',
-    answer: 'Yes. Gas fitting is licensed and insured, and every gas job is warrantied like the rest of our work.',
-  },
-  {
-    question: 'How soon can you come out?',
-    answer: 'We respond to quote requests within 24 hours and can usually book within the week.',
-  },
-  {
-    question: 'Do you charge for travel within the region?',
-    answer: 'Placeholder answer — confirm travel policy for outlying towns before launch.',
-  },
-];
-
 const regionHub = (r: RegionContent): PageData => {
   const phoneRegion: RegionSlug | undefined = r.slug === 'durham' || r.slug === 'peterborough' ? r.slug : undefined;
   return {
@@ -850,9 +841,10 @@ const regionHub = (r: RegionContent): PageData => {
         partners: [{ ...r.partner.partner, area: r.partner.area }],
       },
     },
+    // Auto mode: this region's own FAQs first, then the global trust ones (see lib/faqs.ts).
     {
       name: 'ac/faq',
-      attributes: { eyebrow: 'Before you book', heading: 'Frequently asked questions', items: REGION_FAQS },
+      attributes: { eyebrow: 'Before you book', heading: `Questions about appliance installation in ${r.name}` },
     },
     contactCta(`Need a hand in ${r.short}?`, Boolean(phoneRegion)),
   ],
@@ -931,7 +923,6 @@ const contact: PageData = {
           { day: 'Saturday', time: 'By appointment' },
           { day: 'Sunday', time: 'Closed' },
         ],
-        hoursNote: 'Placeholder hours — confirm before launch.',
         areaText:
           'Durham Region and Peterborough, Ontario. Not sure if you are in range? Call and ask — we will tell you straight.',
       },
@@ -943,29 +934,14 @@ const contact: PageData = {
     },
     {
       name: 'ac/faq',
+      // Auto mode: FAQs tagged "contact", then global ones, capped at 6.
       attributes: {
         eyebrow: 'Before you book',
         heading: 'Frequently asked questions',
         background: 'paper',
         divider: true,
+        limit: 6,
         footnote: 'Still have a question? Call us or send it through the form above.',
-        items: [
-          {
-            question: 'Do you supply the appliance, or just install it?',
-            answer:
-              'Either. We install what you have already bought, and we work with Paddy’s Market in Durham and Peterborough Appliances in Peterborough if you would rather buy through a partner.',
-          },
-          REGION_FAQS[1],
-          REGION_FAQS[2],
-          {
-            question: 'What does a quote cost?',
-            answer: 'Nothing. Quotes are free and flat-rate, given before we start, so there are no hourly surprises.',
-          },
-          {
-            question: 'Do you take the old appliance away?',
-            answer: 'Placeholder answer — confirm removal and disposal policy before launch.',
-          },
-        ],
       },
     },
   ],

@@ -17,6 +17,19 @@ if (!page) throw new Error(`No content for ${path}`);
 
 // The page's region number leads everywhere it appears (decision 3).
 const phones = phonesFor(page.region, site.phones);
+
+// What the ac/faq block matches on. WordPress pages carry `match` (region term, service
+// slug); the fixtures don't, so derive it from the URL: "/services/gas-piping" is topic
+// "gas-piping", "/kawartha-lakes" is region "kawartha-lakes" (it has no phone region).
+const slug = path.split('/').filter(Boolean).at(-1);
+const REGION_SLUGS = ['durham', 'peterborough', 'kawartha-lakes', 'northumberland'];
+const topic =
+  path === '/' ? 'home' : path.startsWith('/services/') ? slug : path === '/contact' ? 'contact' : undefined;
+const base = page.match ?? {
+  appliances: [],
+  region: page.region ?? (REGION_SLUGS.includes(path.slice(1)) ? path.slice(1) : undefined),
+};
+const match = { ...base, topic: base.topic ?? topic };
 ---
 
 <BaseLayout title={page.title} description={page.description} site={site} phones={phones}>
@@ -27,7 +40,8 @@ const phones = phonesFor(page.region, site.phones);
       phones,
       serviceIcons: site.serviceIcons,
       testimonials: site.testimonials,
-      match: page.match ?? { region: page.region, appliances: [] },
+      faqs: site.faqs,
+      match,
     }}
   />
 </BaseLayout>
