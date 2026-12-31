@@ -318,7 +318,7 @@ const home: PageData = {
     // Auto mode: FAQs tagged "home", then global ones, capped at 6.
     {
       name: 'ac/faq',
-      attributes: { eyebrow: 'Before you book', heading: 'Frequently asked questions', limit: 6 },
+      attributes: { eyebrow: 'Before you book', heading: 'Frequently asked questions', limit: 6, background: 'alt' },
     },
   ],
 };

@@ -185,7 +185,8 @@
           "attributes": {
             "eyebrow": "Before you book",
             "heading": "Frequently asked questions",
-            "limit": 6
+            "limit": 6,
+            "background": "alt"
           }
         }
       ]
