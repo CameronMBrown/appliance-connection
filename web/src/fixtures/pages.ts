@@ -146,7 +146,7 @@ const STACK_PHOTOS = [
     image: 'http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled.avif',
     imageAlt: 'Under-counter wine fridge with a glass door in white cabinetry with brass handles.',
     imageSrcset:
-      'http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled.avif 1920w',
+      'http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled.avif 1920w',
     imageWidth: 1920,
     imageHeight: 2560,
   },
@@ -154,7 +154,7 @@ const STACK_PHOTOS = [
     image: 'http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled.avif',
     imageAlt: 'Large dual-oven stainless steel gas range with six burners under a stainless steel hood and white marble-look backsplash.',
     imageSrcset:
-      'http://localhost:10018/wp-content/uploads/2026/10/huge-stove-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled.avif 1920w',
+      'http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled.avif 1920w',
     imageWidth: 1920,
     imageHeight: 2560,
   },
@@ -162,7 +162,7 @@ const STACK_PHOTOS = [
     image: 'http://localhost:10018/wp-content/uploads/2026/10/washers-scaled.avif',
     imageAlt: 'Stainless steel front-load dryer stacked on top of a washer in a narrow laundry closet.',
     imageSrcset:
-      'http://localhost:10018/wp-content/uploads/2026/10/washers-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/10/washers-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/washers-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled.avif 1920w',
+      'http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-210x300.avif 210w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-718x1024.avif 718w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled.avif 1920w',
     imageWidth: 1920,
     imageHeight: 2560,
   },
@@ -309,23 +309,6 @@ const home: PageData = {
             body: 'The Appliance Connection is run by Craig Holmes, not a call centre. When you call, you reach the people who do the work.',
             art: 'ontario',
           },
-        ],
-      },
-    },
-    {
-      name: 'ac/intro',
-      attributes: {
-        eyebrow: 'About us',
-        heading: 'Complete Home Appliance Installations',
-        paragraphs: [
-          'Welcome to The Appliance Connection. We are your one stop shop for all your appliance installation and essential home service needs. We have a long list of services we provide and no job is too big or too small.',
-          'We have over 30 years experience, we are fully licensed and insured and of course, we warranty all of our work. We will provide you with excellent service at a fair price.',
-          'Please visit the <a href="/about/">About Us page</a> for more information of all of the services we provide.',
-        ],
-        photos: [
-          { label: 'Photo — finished kitchen install' },
-          { label: 'Photo — gas line' },
-          { label: 'Photo — laundry' },
         ],
       },
     },
