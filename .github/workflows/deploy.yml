@@ -64,13 +64,29 @@ jobs:
         run: |
           test -f web/dist/index.html
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" <<CMDS
+          cat > ftps.lftp <<'SETTINGS'
           set cmd:fail-exit true
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
           set ssl:verify-certificate true
           set ftp:list-options -a
           set net:max-retries 3
+          SETTINGS
+
+          # Uploads delete what is not in the build, so refuse a folder that still
+          # holds a WordPress site. A failed listing also stops the job.
+          listing=$(lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" <<CMDS
+          source ftps.lftp
+          cls -1 -a $SITE_DIR/
+          CMDS
+          )
+          if grep -qE '(wp-config\.php|wp-admin|wp-includes)' <<<"$listing"; then
+            echo "$SITE_DIR still contains WordPress. Move it out before deploying."
+            exit 1
+          fi
+
+          lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" <<CMDS
+          source ftps.lftp
           mirror -R --delete --exclude-glob node_modules/ cms/plugins/ac-blocks $CMS_CONTENT_DIR/plugins/ac-blocks
           mirror -R --delete cms/mu-plugins/ac-core $CMS_CONTENT_DIR/mu-plugins/ac-core
           put -O $CMS_CONTENT_DIR/mu-plugins cms/mu-plugins/ac-core-loader.php

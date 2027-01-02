@@ -69,6 +69,9 @@ Lighthouse on the live URL; set `<title>` of long region titles (66–67 chars) 
   `primarydns.nexicom.net` resolves the subdomain. Until then, don't retry: failures are rate-limited.
 - [ ] **SSL on the main domain:** Plesk says "Security can be improved". Check it, and turn on the HTTPS redirect.
 - [ ] **Lead BCC:** once the form is proven, comment out `AC_LEAD_BCC` in the `cms` `wp-config.php`.
+- **Document root is locked** at `httpdocs`. Switch over by moving the old files (hidden ones too) out to
+  `old-site/`, moving `site/` contents in, then setting `SITE_DIR: httpdocs` in `.github/workflows/deploy.yml`.
+  Roll back by swapping the files back.
 - **One database for both sites.** The plan allows no new database, so the new WordPress shares the old
   site's database under its own table prefix. Never drop that database, and never "Remove" either install in WP Toolkit.
 - **`staging.` serves the live folder.** Don't deploy to it or remove it.
