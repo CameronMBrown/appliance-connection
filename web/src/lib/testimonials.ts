@@ -94,7 +94,6 @@ export function quoteText(html: string): string {
     .trim();
 }
 
-/** "Homeowner - Whitby": author, plus the town when known. */
 export function citeFor(t: Testimonial): string {
   return t.town ? `${t.author} - ${t.town}` : t.author;
 }

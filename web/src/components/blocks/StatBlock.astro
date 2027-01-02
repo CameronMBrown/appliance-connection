@@ -19,7 +19,6 @@ interface Props extends StatBlockAttrs {
 
 const { stats = [], divider = false } = Astro.props;
 const art = { years: Years, licensed: Licensed, stamp: Stamp, warranty: Warranty, handshake: Handshake } as const;
-// Licensed and Warranty draw the AC mark from a shared <symbol>.
 const needsTruck = stats.some((s) => s.art && (s.art === 'licensed' || s.art === 'warranty'));
 ---
 
@@ -69,7 +68,6 @@ const needsTruck = stats.some((s) => s.art && (s.art === 'licensed' || s.art ===
   .sb {
     padding-bottom: clamp(2rem, 5vw, 3.5rem);
   }
-  /* Wide container, matching the trust section. */
   .sb__in {
     max-width: var(--container-wide);
     margin-inline: auto;
@@ -85,9 +83,6 @@ const needsTruck = stats.some((s) => s.art && (s.art === 'licensed' || s.art ===
     background: var(--color-surface);
     border-top: 1px solid var(--color-border-strong);
     border-left: 1px solid var(--color-border-strong);
-    /* Cells rule their own right/bottom edges with inset shadows (an outward
-       shadow gets painted over by the next grid cell). The frame's inset rule
-       closes the right/bottom edge where a short last row leaves space. */
     box-shadow:
       inset -1px -1px 0 var(--color-border-strong),
       var(--shadow-md);
@@ -113,8 +108,6 @@ const needsTruck = stats.some((s) => s.art && (s.art === 'licensed' || s.art ===
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  /* Graphic size multiplier: a little larger than the first cut everywhere, and
-     larger again on tablet, where the 2-up cells have the most spare room. */
   .ac-stats {
     --k: 1.15;
   }
@@ -140,13 +133,9 @@ const needsTruck = stats.some((s) => s.art && (s.art === 'licensed' || s.art ===
     min-height: 8.5rem;
     overflow: hidden;
     background: var(--color-surface);
-    /* Theme variables the trust graphics (and the text halo) read. */
     --cell-bg: var(--color-surface);
     --cell-ink: var(--color-border-strong);
   }
-  /* The cell's right + bottom rule sits on its own overlay layer, above the
-     graphic and copy, so art can never paint over it (an inset box-shadow on the
-     cell itself is drawn beneath its children). */
   .ac-stat::after {
     content: '';
     position: absolute;
@@ -155,8 +144,6 @@ const needsTruck = stats.some((s) => s.art && (s.art === 'licensed' || s.art ===
     box-shadow: inset -1px -1px 0 var(--color-border-strong);
     pointer-events: none;
   }
-  /* Copy sits at the foot of the cell, above the graphic. The halo is the cell's
-     own colour, so text stays legible wherever the picture runs behind it. */
   .ac-stat__copy {
     position: relative;
     z-index: 1;
@@ -175,9 +162,6 @@ const needsTruck = stats.some((s) => s.art && (s.art === 'licensed' || s.art ===
       0 1px 0 var(--cell-bg),
       0 -1px 0 var(--cell-bg);
   }
-  /* Decorative graphic: top right, tilted, and bleeding off the cell edge so it
-     sits behind the copy instead of owning a column. Each picture sets its own
-     height (--h), tilt and nudge. */
   .ac-stat__art {
     --h: calc(5.5rem * var(--k));
     --tilt: 7deg;
@@ -223,7 +207,6 @@ const needsTruck = stats.some((s) => s.art && (s.art === 'licensed' || s.art ===
     right: calc(var(--h) * 0.5);
     top: calc(var(--h) * 0.38);
   }
-  /* The contracts are drawn at natural size here: the trust cell scales them. */
   .ac-stat__art > :global(svg.licensed) {
     --licensed-scale: 1;
   }
@@ -238,7 +221,6 @@ const needsTruck = stats.some((s) => s.art && (s.art === 'licensed' || s.art ===
     overflow-wrap: break-word;
     text-wrap: balance;
   }
-  /* With a graphic behind, the value wraps before it reaches the picture. */
   .ac-stat--art .ac-stat__v {
     max-width: 62%;
   }

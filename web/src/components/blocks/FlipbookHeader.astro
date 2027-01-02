@@ -38,9 +38,7 @@ const {
   context = {},
 } = Astro.props;
 
-/** Every frame is on screen for exactly this long. */
 const FRAME_MS = 1000;
-/** Hard cap, matches the editor: more frames only cost first-paint bandwidth. */
 const MAX_FRAMES = 15;
 
 const frames = allFrames.filter((f) => f?.url).slice(0, MAX_FRAMES);
@@ -67,9 +65,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     {
       frames.length > 0 && (
         <div class="fb__media" data-frame-ms={FRAME_MS}>
-          {/* Frame 1 is on from the first byte of HTML. The others are lazy and hidden from
-              assistive tech until the script shows them; the script keeps exactly one
-              frame exposed (aria-hidden=false) so a screen reader reads the current alt. */}
           {frames.map((f, i) => (
             <img
               class:list={['fb__frame', { 'is-on': i === 0 }]}
@@ -105,7 +100,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
   import { shouldSkipAutoplay } from '../../lib/video-tier';
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  /** Give slow frames this long to arrive before the flipbook starts anyway. */
   const LOAD_GRACE_MS = 4000;
 
   document.querySelectorAll<HTMLElement>('.fb__media').forEach((media) => {
@@ -116,18 +110,17 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     const step = Number(media.dataset.frameMs) || 1000;
     const last = imgs.length - 1;
 
-    const holdBack = shouldSkipAutoplay() || reduce.matches; // Data Saver / 2G / reduced motion
+    const holdBack = shouldSkipAutoplay() || reduce.matches;
     let current = 0;
     let timer = 0;
-    let due = 0; // performance.now() when the current frame's second is up
-    let remaining = step; // what was left of it when paused
+    let due = 0;
+    let remaining = step;
     let running = false;
-    let userPaused = holdBack; // pressed pause (or held back): don't auto-start on view
-    let armed = true; // true once the section has fully left the viewport (and at load)
+    let userPaused = holdBack;
+    let armed = true;
     let loadedPromise: Promise<void> | null = null;
-    let run = 0; // bumped on every start/stop so a stale async start can't fire
+    let run = 0;
 
-    /** Frames 0..i on, the rest off; only frame i is exposed to assistive tech. */
     const show = (i: number) => {
       current = i;
       imgs.forEach((img, n) => {
@@ -144,7 +137,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       btn.setAttribute('aria-label', ended ? 'Replay flipbook' : idle ? 'Play flipbook' : 'Pause flipbook');
     };
 
-    // Fetch the lazy frames and decode them so a cut never waits on the network.
     const ensureLoaded = () => {
       loadedPromise ??= Promise.race([
         Promise.all(
@@ -194,7 +186,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       schedule();
       sync();
     };
-    /** From frame 1, once the rest are in. */
     const restart = async () => {
       halt();
       show(0);
@@ -202,7 +193,7 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       sync();
       const mine = run;
       await ensureLoaded();
-      if (mine !== run) return; // left the view, or paused, while loading
+      if (mine !== run) return;
       resume();
     };
 
@@ -218,8 +209,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       }
     });
 
-    // Start fetching a screen early so every frame is ready on arrival, but not on
-    // Data Saver / 2G / reduced motion, and never for a section the visitor never scrolls to.
     if (!holdBack) {
       const preload = new IntersectionObserver(
         (entries) => {
@@ -232,8 +221,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       preload.observe(media);
     }
 
-    // Play from the first frame each time the section comes into view, but only after
-    // it has been fully out of view: a sliver scrolling in and out doesn't restart it.
     new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -243,7 +230,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
             if (userPaused) continue;
             void restart();
           } else {
-            // Fully out: back to frame 1, so re-entry never flashes the last frame.
             armed = true;
             halt();
             show(0);
@@ -255,7 +241,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       { threshold: 0 },
     ).observe(media);
 
-    // A hidden tab throttles timers: stop, and carry on with what was left of the frame.
     let resumeOnVisible = false;
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && running) {
@@ -274,7 +259,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
 <style>
   .fb {
     position: relative;
-    /* No ground of its own: the body's graph paper shows through. */
   }
   .fb__in {
     max-width: var(--container-max);
@@ -287,7 +271,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     align-content: center;
     column-gap: clamp(1.5rem, 5vw, 4rem);
   }
-  /* Desktop: the wrapper is transparent so text and actions are grid items. */
   .fb__content {
     display: contents;
   }
@@ -326,7 +309,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     margin-top: var(--space-xl);
   }
 
-  /* The 1:1 window: a ruled square, like the design system's other boxes. */
   .fb__media {
     grid-area: media;
     align-self: center;
@@ -378,14 +360,8 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     display: block;
   }
 
-  /* Tablet and mobile: copy and buttons move onto the flipbook. Both layouts share
-     the dark overlay and the centred white text; only the flipbook's box differs.
-     The eyebrow stays in the DOM for screen readers but is visually hidden so the
-     title, subtitle and buttons carry the screen. */
   @media (max-width: 900px) {
     .fb__in {
-      /* One cell, capped at 36rem: the square never grows to fill a wide tablet,
-         so the grid ground shows either side of it. Media and content share the cell. */
       grid-template-columns: min(100%, 36rem);
       grid-template-areas: 'stack';
       grid-template-rows: auto;
@@ -395,7 +371,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       grid-area: stack;
       width: 100%;
     }
-    /* Overlay: the frames "slightly darker", same ink as the home hero scrim. */
     .fb__media::after {
       content: '';
       position: absolute;
@@ -445,15 +420,11 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       justify-content: center;
       margin-top: var(--space-lg);
     }
-    /* Only the media area gets the overlay: keep the pause button above it. */
     .fb__pause {
       z-index: 2;
     }
   }
 
-  /* Mobile: the flipbook IS the section background, full width. A strip of grid is
-     left below it (the section's bottom padding) so it doesn't butt up against
-     the next section. */
   @media (max-width: 640px) {
     .fb {
       display: flex;
@@ -469,11 +440,7 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       align-content: center;
     }
     .fb__media {
-      /* Containing block is .fb (.fb__in isn't positioned), so the grid area
-         doesn't apply to this absolute box. */
       position: absolute;
-      /* The base align-self: center would shrink-wrap this box to the frames'
-         own height instead of filling the offsets. */
       align-self: stretch;
       justify-self: stretch;
       top: 0;

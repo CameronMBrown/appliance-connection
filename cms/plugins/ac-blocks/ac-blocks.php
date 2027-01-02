@@ -15,9 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Add a dedicated inserter category so our sections group together.
- */
 add_filter(
 	'block_categories_all',
 	function ( array $categories ): array {

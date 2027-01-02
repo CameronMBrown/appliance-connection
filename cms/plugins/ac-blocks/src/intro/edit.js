@@ -28,7 +28,6 @@ export default function Edit( { attributes, setAttributes } ) {
 					{ key: 'label', label: __( 'Placeholder tag (until a photo is chosen)', 'ac-blocks' ) },
 				] }
 				onChange={ ( v ) =>
-					// MediaUpload stores the alt as `urlAlt`; the renderer reads `alt`.
 					setAttributes( { photos: v.map( ( { urlAlt, ...p } ) => ( urlAlt !== undefined ? { ...p, alt: urlAlt } : p ) ) } )
 				}
 			/>

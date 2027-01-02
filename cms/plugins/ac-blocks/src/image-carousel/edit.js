@@ -48,7 +48,6 @@ export default function Edit( { attributes, setAttributes } ) {
 		next.splice( i + by, 0, item );
 		setImages( next );
 	};
-	// Keep what was already tuned (alt text, focal point) when the picker is reopened.
 	const onSelect = ( picked ) => {
 		const list = Array.isArray( picked ) ? picked : [ picked ];
 		setImages( list.map( ( m ) => images.find( ( img ) => img.id === m.id ) ?? toImage( m ) ) );

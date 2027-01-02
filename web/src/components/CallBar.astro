@@ -10,7 +10,6 @@ interface Props {
 }
 
 const { label = 'Call us', numbers = ALL_PHONES } = Astro.props;
-// Short labels keep both numbers on one line at phone width.
 const short = (name: string) => name.replace(' Region', '');
 ---
 
@@ -41,7 +40,6 @@ const short = (name: string) => name.replace(' Region', '');
       inset: auto 0 0 0;
       z-index: var(--z-header);
     }
-    /* Keep the footer's last row clear of the docked bar. */
     :global(body) {
       padding-bottom: 5.5rem;
     }

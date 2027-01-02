@@ -8,7 +8,6 @@ import {
 } from '@wordpress/block-editor';
 import { PanelBody, TextControl, ToggleControl, Button, Notice } from '@wordpress/components';
 
-/** Hard cap: more than this and the first paint pays for frames nobody sees. */
 const MAX_FRAMES = 15;
 
 // One frame = one square image. The srcset is built from the WP-generated sizes

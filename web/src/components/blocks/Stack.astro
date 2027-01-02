@@ -23,7 +23,6 @@ interface Props extends StackAttrs {
 }
 
 const { heading, items = [], divider = false } = Astro.props;
-// Eyebrow and title are required; an item missing either can't make a strip.
 const cards = items.filter((c) => c.eyebrow && c.title);
 ---
 
@@ -88,7 +87,6 @@ const cards = items.filter((c) => c.eyebrow && c.title);
     const items = [...stack.querySelectorAll<HTMLElement>('.stack__item')];
     items.forEach((el) => (el.style.minHeight = ''));
     if (matchMedia('(max-width: 480px)').matches) return;
-    // Round up: fractional heights would still leave a sub-pixel difference.
     const tallest = Math.ceil(Math.max(...items.map((el) => el.getBoundingClientRect().height)));
     items.forEach((el) => (el.style.minHeight = `${tallest}px`));
   }
@@ -96,7 +94,6 @@ const cards = items.filter((c) => c.eyebrow && c.title);
   function start(stack: HTMLElement) {
     let width = 0;
     new ResizeObserver(([entry]) => {
-      // Height changes are ours; only a width change needs re-measuring.
       if (entry.contentRect.width === width) return;
       width = entry.contentRect.width;
       equalise(stack);
@@ -119,9 +116,7 @@ const cards = items.filter((c) => c.eyebrow && c.title);
 
 <style>
   .stack {
-    /* Height of the strip each pinned card leaves visible. */
     --strip-h: 4rem;
-    /* Breathing room around every piece of copy (the photo alone is flush). */
     --stack-pad: clamp(1.5rem, 4vw, 3.5rem);
   }
   .stack__heading {
@@ -159,8 +154,6 @@ const cards = items.filter((c) => c.eyebrow && c.title);
     background: var(--color-bg);
     color: var(--color-text);
     border-top: 1px solid var(--color-border-strong);
-    /* The inner grid must fill the card (the equalised min-height lands here),
-       otherwise the photo cell stops short and leaves a gap at the bottom. */
     display: flex;
     flex-direction: column;
   }
@@ -168,9 +161,6 @@ const cards = items.filter((c) => c.eyebrow && c.title);
     border-top: 0;
   }
 
-  /* Desktop: photo left, flush to the card's top and bottom and spanning both
-     rows; eyebrow then copy on the right. The min-height gives the photo room
-     to be a real portrait even when the copy is short. */
   .stack__in {
     flex: 1 1 auto;
     display: grid;
@@ -183,8 +173,6 @@ const cards = items.filter((c) => c.eyebrow && c.title);
   }
   .stack__eyebrow {
     grid-area: eyebrow;
-    /* Centred in the strip: that strip is all that stays visible once the next
-       card slides over this one, so the label must sit wholly inside it. */
     align-self: center;
     margin: 0;
     padding: 0 var(--stack-pad);
@@ -193,11 +181,6 @@ const cards = items.filter((c) => c.eyebrow && c.title);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
   }
-  /* The photo is absolutely filled into its cell so its intrinsic height never
-     sizes the card: every card is the same height, which is what lets the whole
-     stack release together when the section scrolls away (sticky items leave
-     when their own bottom hits the section's bottom, so unequal heights would
-     peel one card off early). */
   .stack__media {
     grid-area: media;
     position: relative;
@@ -214,7 +197,6 @@ const cards = items.filter((c) => c.eyebrow && c.title);
     height: 100%;
     object-fit: cover;
   }
-  /* Title pinned to the top, body + button pushed to the bottom. */
   .stack__text {
     grid-area: text;
     display: flex;
@@ -248,9 +230,6 @@ const cards = items.filter((c) => c.eyebrow && c.title);
     color: var(--color-text-soft);
   }
 
-  /* Alternating dark cards. Same role flip as `.on-dark` in the design system
-     (inverse tokens, white hairlines, ghost button), scoped here so it can be
-     switched off on the smallest phones. */
   @media (min-width: 481px) {
     .stack__item--dark {
       --color-bg: var(--color-inverse-bg);
@@ -267,7 +246,6 @@ const cards = items.filter((c) => c.eyebrow && c.title);
     }
   }
 
-  /* Tablet: still stacked. The eyebrow becomes a full-width strip row. */
   @media (max-width: 1024px) {
     .stack {
       --strip-h: 3.25rem;
@@ -285,7 +263,6 @@ const cards = items.filter((c) => c.eyebrow && c.title);
     }
   }
 
-  /* Smallest phones: no pinning, a plain list. */
   @media (max-width: 480px) {
     .stack__item {
       position: static;

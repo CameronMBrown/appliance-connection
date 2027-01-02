@@ -6,7 +6,6 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-# Local site root is the parent of this repo; wp-content lives under app/public.
 WP_CONTENT="$(dirname "$REPO_ROOT")/app/public/wp-content"
 
 echo "Repo:        $REPO_ROOT"
@@ -23,7 +22,7 @@ link() {
 		echo "  skip (missing source): $src"
 		return
 	fi
-	ln -sfn "$src" "$dest"           # -f replace, -n don't descend into an existing symlinked dir
+	ln -sfn "$src" "$dest"
 	echo "  linked: $dest"
 }
 

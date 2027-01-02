@@ -60,8 +60,6 @@ const CSS = `
 }
 @media (min-width:640px){.ac-hero__frame{min-height:24rem;}.ac-hero__toggle{right:var(--space-md);bottom:var(--space-md);}}
 @media (min-width:1024px){.ac-hero__frame{min-height:32rem;}}
-/* Past the video's 1600px cap the frame floats on the ink band: white rule,
-   padding, and a drop shadow separate it from the page. */
 @media (min-width:1680px){
   .ac-hero{padding:var(--space-2xl) var(--gutter) 0;}
   .ac-hero__frame{border:1px solid var(--neutral-0);box-shadow:0 14px 36px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.4);}
@@ -70,10 +68,7 @@ const CSS = `
 }
 `;
 
-// --- Rendition choice ---------------------------------------------------------
-
 const ASPECT = 16 / 9;
-/** Pixel width the video must cover: object-fit: cover scales it to fill both axes. */
 function neededWidth(frame: HTMLElement) {
   const { width, height } = frame.getBoundingClientRect();
   return Math.max(width, height * ASPECT) * dpr();
@@ -89,8 +84,6 @@ const PlayIcon = () => (
     <path d="M3 1l11 7-11 7z" />
   </svg>
 );
-
-// --- Component ----------------------------------------------------------------
 
 interface HeroPhone {
   label: string;
@@ -111,26 +104,24 @@ export function Hero({
   const useMark = wordmark ?? !heading;
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const userPaused = useRef(false); // true until the visitor presses play
-  const resumeAt = useRef(0); // playback position to restore after a tier swap
-  const finished = useRef(false); // played to the end; replays only on re-entering the viewport
+  const userPaused = useRef(false);
+  const resumeAt = useRef(0);
+  const finished = useRef(false);
 
   const widths = useMemo(
     () => [...new Set(videoSources.map((s) => s.width))].sort((a, b) => a - b),
     [videoSources],
   );
-  // Within a width: WebM first (smaller); the browser skips what it can't play.
   const sourcesAt = (width: number): HeroVideoSource[] =>
     videoSources.filter((s) => s.width === width).sort((a) => (a.mime === 'video/webm' ? -1 : 1));
 
-  const [controls, setControls] = useState(false); // pause button appears once JS runs
-  const [activeWidth, setActiveWidth] = useState<number | null>(null); // null = nothing downloaded
+  const [controls, setControls] = useState(false);
+  const [activeWidth, setActiveWidth] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [ready, setReady] = useState(false); // first frame painted, so fade the video in
+  const [ready, setReady] = useState(false);
 
   const hasVideo = widths.length > 0;
 
-  // 1. Decide whether to autoplay at all, and which tier.
   useEffect(() => {
     if (!hasVideo || !frameRef.current) return;
     const frame = frameRef.current;
@@ -148,17 +139,14 @@ export function Hero({
     return () => reduceMotion.removeEventListener('change', onMotionChange);
   }, [hasVideo, widths]);
 
-  // 2. (Re)load when the tier changes. Mutating <source> after load needs an explicit load().
   useEffect(() => {
     const video = videoRef.current;
     if (!video || activeWidth === null) return;
-    video.muted = true; // React doesn't reliably reflect `muted` to the DOM; autoplay needs it
+    video.muted = true;
     video.load();
-    // Blocked (e.g. iOS Low Power Mode)? The poster stays and the button offers play.
     if (!userPaused.current && !finished.current) video.play().catch(() => {});
   }, [activeWidth]);
 
-  // 3. Window grew (rotate, resize)? Upgrade to a sharper tier, never downgrade.
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame || activeWidth === null || typeof ResizeObserver === 'undefined') return;
@@ -201,7 +189,7 @@ export function Hero({
     }
     userPaused.current = false;
     if (activeWidth === null && frameRef.current) {
-      setActiveWidth(pickWidth(widths, neededWidth(frameRef.current))); // effect 2 starts playback
+      setActiveWidth(pickWidth(widths, neededWidth(frameRef.current)));
     } else {
       videoRef.current?.play().catch(() => {});
     }

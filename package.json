@@ -17,7 +17,9 @@
     "blocks:build": "npm --prefix cms/plugins/ac-blocks run build",
     "blocks:start": "npm --prefix cms/plugins/ac-blocks run start",
     "seed:export": "node cms/scripts/seed/export-fixtures.mjs",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,astro,json,css,md}\""
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,astro,json,css,md}\"",
+    "preflight": "npm run build && node web/scripts/preflight.mjs",
+    "test": "node --test web/src/lib/faqs.test.ts web/src/lib/testimonials.test.ts web/src/lib/urls.test.ts web/src/lib/seo.test.ts"
   },
   "devDependencies": {
     "prettier": "^3.3.3"

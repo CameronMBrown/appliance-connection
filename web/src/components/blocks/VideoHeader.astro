@@ -43,7 +43,6 @@ const {
   context = {},
 } = Astro.props;
 
-/** Target running time. The clip's playbackRate is set so it takes this long. */
 const PLAY_SECONDS = 6;
 
 const phone = showPhone && context.region ? context.phones?.[0] : undefined;
@@ -121,24 +120,21 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     const widths = [...new Set(sources.map((s) => s.width))].sort((a, b) => a - b);
     if (!widths.length) return;
 
-    // Data Saver / 2G / reduced motion: download nothing until the visitor presses play.
     const lowData = shouldSkipAutoplay();
     const holdBack = lowData || reduce.matches;
 
-    let activeWidth = 0; // 0 = no rendition attached yet
-    let userPaused = holdBack; // pressed pause (or held back): don't auto-start on view
-    let armed = true; // true once the section has fully left the viewport (and at load)
+    let activeWidth = 0;
+    let userPaused = holdBack;
+    let armed = true;
     let resumeOnVisible = false;
 
-    video.muted = true; // autoplay needs it; the attribute alone isn't always reflected
+    video.muted = true;
 
-    // Square video, covering a box: the longer side decides how many pixels it needs.
     const needed = () => {
       const { width, height } = media.getBoundingClientRect();
       return Math.max(width, height) * dpr();
     };
 
-    // Stretch/shrink the clip to the target running time, whatever its length.
     const fit = () => {
       if (!video.duration || !Number.isFinite(video.duration)) return;
       const rate = video.duration / target;
@@ -147,7 +143,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     };
     video.addEventListener('loadedmetadata', fit);
 
-    /** Attach the right tier. WebM first (smaller); the browser takes the first type it can play. */
     const attach = (width: number, at = 0) => {
       activeWidth = width;
       video.replaceChildren(
@@ -165,28 +160,24 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     };
 
     const sync = () => {
-      // Ended counts as paused: the button then offers a replay.
       const idle = video.paused || video.ended;
       btn.setAttribute('aria-pressed', String(idle));
       btn.setAttribute('aria-label', idle ? 'Play background video' : 'Pause background video');
     };
     ['play', 'pause', 'ended'].forEach((e) => video.addEventListener(e, sync));
-    // Fade the video in over the poster once a frame is actually playing.
     video.addEventListener('playing', () => media.classList.add('is-ready'), { once: true });
 
     btn.addEventListener('click', () => {
       if (video.paused || video.ended) {
         userPaused = false;
         ensureLoaded();
-        void video.play().catch(() => {}); // play() on an ended video restarts it
+        void video.play().catch(() => {});
       } else {
         userPaused = true;
         video.pause();
       }
     });
 
-    // Start fetching a screen early so the first frame is ready on arrival, but not on
-    // Data Saver / 2G / reduced motion, and never for a section the visitor never scrolls to.
     if (!holdBack) {
       const preload = new IntersectionObserver(
         (entries) => {
@@ -199,8 +190,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       preload.observe(media);
     }
 
-    // Play from the start each time the section comes into view, but only after
-    // it has been fully out of view: a sliver scrolling in and out doesn't restart it.
     new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -212,7 +201,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
             video.currentTime = 0;
             void video.play().catch(() => {});
           } else {
-            // Fully out: reset to the first frame so re-entry never flashes the last one.
             armed = true;
             video.pause();
             if (activeWidth) video.currentTime = 0;
@@ -222,7 +210,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       { threshold: 0 },
     ).observe(media);
 
-    // Resize / rotate: upgrade to a sharper tier if the box outgrew the current one. Never downgrade.
     let resizeTimer = 0;
     new ResizeObserver(() => {
       window.clearTimeout(resizeTimer);
@@ -236,7 +223,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       }, 200);
     }).observe(media);
 
-    // A hidden tab shouldn't keep decoding.
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && !video.paused) {
         resumeOnVisible = true;
@@ -254,7 +240,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
 <style>
   .vh {
     position: relative;
-    /* No ground of its own: the body's graph paper shows through. */
   }
   .vh__in {
     max-width: var(--container-max);
@@ -267,7 +252,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     align-content: center;
     column-gap: clamp(1.5rem, 5vw, 4rem);
   }
-  /* Desktop: the wrapper is transparent so text and actions are grid items. */
   .vh__content {
     display: contents;
   }
@@ -306,7 +290,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     margin-top: var(--space-xl);
   }
 
-  /* The 1:1 window: a ruled square, like the design system's other boxes. */
   .vh__media {
     grid-area: media;
     align-self: center;
@@ -323,7 +306,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     height: 100%;
     object-fit: cover;
   }
-  /* The poster fills the window; the video sits over it and fades in once a frame plays. */
   .vh__poster {
     position: absolute;
     inset: 0;
@@ -367,14 +349,8 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
     display: block;
   }
 
-  /* Tablet and mobile: copy and buttons move onto the video. Both layouts share
-     the dark overlay and the centred white text; only the video's box differs.
-     The eyebrow stays in the DOM for screen readers but is visually hidden so the
-     title, subtitle and buttons carry the screen. */
   @media (max-width: 900px) {
     .vh__in {
-      /* One cell, capped at 36rem: the square never grows to fill a wide tablet,
-         so the grid ground shows either side of it. Media and content share the cell. */
       grid-template-columns: min(100%, 36rem);
       grid-template-areas: 'stack';
       grid-template-rows: auto;
@@ -384,7 +360,6 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       grid-area: stack;
       width: 100%;
     }
-    /* Overlay: the video "slightly darker", same ink as the home hero scrim. */
     .vh__media::after {
       content: '';
       position: absolute;
@@ -434,15 +409,11 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       justify-content: center;
       margin-top: var(--space-lg);
     }
-    /* Only the media area gets the overlay: keep the pause button above it. */
     .vh__pause {
       z-index: 2;
     }
   }
 
-  /* Mobile: the video IS the section background, full width. A strip of grid is
-     left below it (the section's bottom padding) so it doesn't butt up against
-     the next section. */
   @media (max-width: 640px) {
     .vh {
       display: flex;
@@ -458,11 +429,7 @@ const phone = showPhone && context.region ? context.phones?.[0] : undefined;
       align-content: center;
     }
     .vh__media {
-      /* Containing block is .vh (.vh__in isn't positioned), so the grid area
-         doesn't apply to this absolute box. */
       position: absolute;
-      /* The base align-self: center would shrink-wrap this box to the video's
-         own height instead of filling the offsets. */
       align-self: stretch;
       justify-self: stretch;
       top: 0;

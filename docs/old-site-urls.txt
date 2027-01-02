@@ -1,0 +1,12 @@
+# Every URL in the OLD live site's sitemap (theapplianceconnection.ca, last modified 2019-2020).
+# web/scripts/preflight.mjs fails if one of these neither exists in the new build nor has a 301 in web/public/_redirects.
+/
+/services/
+/contact-us/
+/services/laundry-rooms/
+/about-the-appliance-connection/
+/services/gas-piping/
+/services/kitchens/
+/services/shop-heaters-garage-heaters/
+/services/plumbing-fixtures/
+/services/appliance-installation/

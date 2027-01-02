@@ -50,6 +50,9 @@ Not here: brand/design decisions (`CLAUDE.md`, `docs/01-design-system.md`) or cl
 - **Insured.** ✅ Craig ("fully registered and insured", G1; "fully licensed and insured" on old site)
 - **Gas wording:** Craig prefers **"registered"** over "licensed" for the gas business ("fully registered and
   insured"). Check exact TSSA terminology before using "licensed" about gas contractor status.
+  **Decision (Cameron, 2026-12-31):** keep "licensed gas fitting" where it describes the work or the technicians
+  (old site wording; H5). TSSA's own terms are *certified* technicians and *registered* contractors, so use
+  "registered" for any claim about the business's TSSA status.
 - **"Certified plumber":** 🟦 Silent (P1), and consistent with "licensed plumbers" in H5. Licence number: ❓
 - **TSSA registration number, insurance details, Google reviews:** ❓ still open (see private brief).
 

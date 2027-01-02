@@ -1,21 +1,20 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import { fileURLToPath } from 'node:url';
+import { loadEnv } from 'vite';
 
-// Repo root (this config lives in web/). Allows Vite's dev server to read the
-// design system in ../design-system (tokens, base CSS, React components).
+const env = loadEnv(process.env.NODE_ENV ?? 'production', fileURLToPath(new URL('.', import.meta.url)), '');
+
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const designSystem = fileURLToPath(new URL('../design-system', import.meta.url));
 
-// https://astro.build/config
 export default defineConfig({
-  site: 'https://theapplianceconnection.ca',
-  // Static output by default (SSG) — see docs/02-architecture.md for the why.
+  // The public origin: canonical URLs, the sitemap, og:url. Override with SITE_URL
+  // for a staging/preview deploy so it never claims the production address.
+  site: (process.env.SITE_URL || env.SITE_URL || 'https://theapplianceconnection.ca').replace(/\/+$/, ''),
   integrations: [react()],
   vite: {
     resolve: {
-      // `@ds/...` = the Claude Design mirror. Interactive components (Header,
-      // Hero wordmark, Accordion, QuoteForm) are imported straight from it.
       alias: { '@ds': designSystem },
     },
     server: {

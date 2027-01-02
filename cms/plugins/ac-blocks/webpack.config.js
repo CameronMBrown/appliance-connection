@@ -14,8 +14,6 @@ const extraEntries = {
 };
 
 const withExtras = ( config ) => {
-	// Only the classic-script config gets the extra entries; the module config
-	// (when enabled) is left alone.
 	if ( config.output && config.output.module ) {
 		return config;
 	}

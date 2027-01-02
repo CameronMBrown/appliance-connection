@@ -28,7 +28,6 @@ $ac_posts = get_posts(
 
 $ac_out = array();
 foreach ( $ac_posts as $p ) {
-	// Paragraph blocks → plain text, paragraphs separated by a blank line.
 	$quote = str_replace( '</p>', "\n\n", $p->post_content );
 	$quote = trim( html_entity_decode( wp_strip_all_tags( $quote ), ENT_QUOTES, 'UTF-8' ) );
 
@@ -49,7 +48,6 @@ foreach ( $ac_posts as $p ) {
 }
 
 $json = wp_json_encode( array( 'testimonials' => $ac_out ), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
-// PHP indents 4 spaces; the repo (Prettier) uses 2.
 $json = preg_replace_callback( '/^(?: {4})+/m', fn( $m ) => str_repeat( '  ', strlen( $m[0] ) / 4 ), $json );
 
 file_put_contents( __DIR__ . '/testimonials.json', $json . "\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents

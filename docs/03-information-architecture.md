@@ -19,7 +19,7 @@
 /contact/                         Contact + quote form
 /projects/                        Portfolio (phase 2, as real photos arrive) — optional v1
 /brands/                          Brands we install — optional, high-intent
-/privacy/ · /legal                Utility
+/privacy/                         Utility
 ```
 
 ### URL decisions

@@ -17,7 +17,6 @@ interface BlockJson {
   attributes?: Record<string, { type?: string }>;
 }
 
-// Vite resolves this glob at build time (the repo root is in server.fs.allow).
 const blockJsons = import.meta.glob<BlockJson>('../../../../cms/plugins/ac-blocks/src/*/block.json', {
   eager: true,
   import: 'default',
@@ -25,14 +24,12 @@ const blockJsons = import.meta.glob<BlockJson>('../../../../cms/plugins/ac-block
 
 const BLOCKS = Object.values(blockJsons);
 
-/** `ac/town-carousel` → `AcTownCarousel` (Content Blocks' type naming). */
 const typeName = (blockName: string) =>
   blockName
     .split(/[/-]/)
     .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
     .join('');
 
-/** Attributes whose GraphQL value is a JSON string we need to parse. */
 const JSON_ATTRS = new Map(
   BLOCKS.map((b) => [
     b.name,
@@ -70,7 +67,6 @@ interface RawBlock {
   innerBlocks?: RawBlock[];
 }
 
-/** GraphQL editorBlocks → the EditorBlock shape our renderers take. */
 export function normaliseBlocks(raw: RawBlock[] = []): EditorBlock[] {
   return raw
     .filter((b) => b?.name)
@@ -78,7 +74,7 @@ export function normaliseBlocks(raw: RawBlock[] = []): EditorBlock[] {
       const jsonKeys = JSON_ATTRS.get(b.name);
       const attributes: Record<string, unknown> = {};
       for (const [key, value] of Object.entries(b.attributes ?? {})) {
-        if (value === null || value === '') continue; // let renderer defaults apply
+        if (value === null || value === '') continue;
         attributes[key] = jsonKeys?.has(key) && typeof value === 'string' ? JSON.parse(value) : value;
       }
       return { name: b.name, attributes, innerBlocks: normaliseBlocks(b.innerBlocks) };

@@ -94,7 +94,6 @@ export default function ListControl( { label, value = [], onChange, fields, item
 	);
 }
 
-/** Towns may arrive as plain strings (legacy/fixtures); edit them as objects. */
 function normalise( item ) {
 	return typeof item === 'string' ? { name: item } : item;
 }

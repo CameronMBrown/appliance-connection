@@ -22,7 +22,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/lib.php';
 
-/** parse_blocks() output → fixture block shape (name / attributes / innerBlocks). */
 function ac_pull_blocks( array $parsed, string $label ): array {
 	$out = array();
 	foreach ( $parsed as $b ) {
@@ -41,7 +40,6 @@ function ac_pull_blocks( array $parsed, string $label ): array {
 	return $out;
 }
 
-/** Post → the content.json page key ("/", "/services/x", "/durham", "/durham/oshawa"). */
 function ac_pull_path( WP_Post $post ): string {
 	if ( 'page' === $post->post_type ) {
 		return (int) get_option( 'page_on_front' ) === $post->ID ? '/' : '/' . $post->post_name;
@@ -53,7 +51,6 @@ function ac_pull_path( WP_Post $post ): string {
 	return $parent ? '/' . $parent->post_name . '/' . $post->post_name : '/' . $post->post_name;
 }
 
-/** Human-readable block-level differences between two canonical block lists. */
 function ac_pull_diff( array $fixture, array $wp ): array {
 	$notes = array();
 	$max   = max( count( $fixture ), count( $wp ) );
@@ -107,7 +104,6 @@ $ac_out = __DIR__ . '/wp-pull.json';
 file_put_contents( $ac_out, wp_json_encode( array( 'pages' => $ac_pages ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 WP_CLI::log( sprintf( 'Wrote %d pages → %s', count( $ac_pages ), $ac_out ) );
 
-// --- Report: WP vs fixtures ---------------------------------------------------
 $ac_changed = 0;
 foreach ( $ac_pages as $path => $page ) {
 	if ( ! isset( $ac_seed['pages'][ $path ] ) ) {

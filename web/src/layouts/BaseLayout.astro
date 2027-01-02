@@ -1,7 +1,4 @@
 ---
-// Design system (Claude Design mirror in /design-system) — tokens + element base.
-// fonts.css is skipped on purpose: it points at the design project's asset path;
-// the app declares its own @font-face in global.css.
 import '@ds/tokens/colors.css';
 import '@ds/tokens/font-families.css';
 import '@ds/tokens/type-scale.css';
@@ -10,21 +7,22 @@ import '@ds/tokens/effects.css';
 import '@ds/base.css';
 import '../styles/global.css';
 
-// Header is interactive (hover/keyboard menus, mobile drawer) so it ships as a
-// React island straight from the design system. Footer + call bar are static.
 import { Header } from '@ds/components/navigation/Header.jsx';
 import Footer from '../components/Footer.astro';
 import CallBar from '../components/CallBar.astro';
 import { ALL_PHONES, FOOTER_LINKS, LEGAL_LINKS, LOGO_SRC, NAV, navSection, type Phone } from '../lib/site';
 import type { SiteData } from '../lib/content';
+import { businessJsonLd, DESCRIPTION, ldString, type JsonLd } from '../lib/seo';
 
 interface Props {
   title: string;
   description?: string;
-  /** Menus + phones (from WordPress when connected). */
   site?: SiteData;
-  /** Region phones, the page's own region first. */
   phones?: Phone[];
+  /** Keep this page out of search (404). Every page is noindex when PUBLIC_NOINDEX=1 (staging). */
+  noindex?: boolean;
+  image?: string;
+  jsonLd?: JsonLd[];
 }
 
 const {
@@ -32,19 +30,47 @@ const {
   description = 'Complete home appliance installation across Durham & Peterborough. Licensed, insured, 30+ years.',
   site,
   phones = ALL_PHONES,
+  noindex = false,
+  image = LOGO_SRC,
+  jsonLd = [],
 } = Astro.props;
 
 const nav = site?.nav ?? NAV;
+
+// Absolute URLs for the head: canonical is this page on the public origin (astro.config `site`),
+// never whatever host the build or a preview happened to run on.
+const origin = (Astro.site ?? new URL('https://theapplianceconnection.ca')).origin;
+const canonical = new URL(Astro.url.pathname, origin).href;
+const imageUrl = new URL(image, origin).href;
+// Same business node on every page, so the phone order is fixed rather than following the page's region.
+const businessPhones = site ? [site.phones.durham, site.phones.peterborough] : ALL_PHONES;
+const graph = [...businessJsonLd(origin, businessPhones, new URL(LOGO_SRC, origin).href, DESCRIPTION), ...jsonLd];
+const hidden = noindex || import.meta.env.PUBLIC_NOINDEX === '1';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={hidden ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Appliance Connection" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline type="application/ld+json" set:html={ldString(graph)} />
     <link rel="preload" href="/fonts/headings.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
@@ -71,11 +97,9 @@ const nav = site?.nav ?? NAV;
       const find = () => document.querySelector<HTMLElement>('.ac-hd__bar');
       let bar: HTMLElement | null = null;
       const set = () => {
-        if (bar) root.style.setProperty('--header-h', `${bar.offsetHeight + 1}px`); // +1 = header border
+        if (bar) root.style.setProperty('--header-h', `${bar.offsetHeight + 1}px`);
       };
       const resize = new ResizeObserver(set);
-      // React hydration can replace the server-rendered header with a new node,
-      // leaving a stale bar that measures 0. Re-find it on every DOM change.
       function sync() {
         const next = find();
         if (next === bar) return;
@@ -87,7 +111,6 @@ const nav = site?.nav ?? NAV;
       new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
       sync();
 
-      // Header invert experiment: flag <html> whenever the page is scrolled at all.
       const flag = () => root.toggleAttribute('data-scrolled', scrollY > 0);
       addEventListener('scroll', flag, { passive: true });
       flag();

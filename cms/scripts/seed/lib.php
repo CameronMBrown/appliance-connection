@@ -14,7 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Hero media is picked in the editor and survives re-seeds, so it never counts as drift. */
 function ac_seed_hero_media_keys(): array {
 	return array( 'videoSources', 'posterId', 'posterUrl', 'posterSrcset', 'posterWidth', 'posterHeight' );
 }
@@ -31,7 +30,6 @@ function ac_seed_media_keys_by_block(): array {
 	);
 }
 
-/** Recursively ksort associative arrays so attribute key order never changes a fingerprint. */
 function ac_seed_canon_sort( $value ) {
 	if ( ! is_array( $value ) ) {
 		return $value;
@@ -75,7 +73,6 @@ function ac_seed_canon_blocks( array $blocks, bool $parsed ): array {
 	return $out;
 }
 
-/** Fingerprint of a page's editable content: block tree + SEO title/description. */
 function ac_seed_fingerprint( array $blocks, bool $parsed, string $seo_title, string $seo_description ): string {
 	return md5(
 		wp_json_encode(
@@ -88,7 +85,6 @@ function ac_seed_fingerprint( array $blocks, bool $parsed, string $seo_title, st
 	);
 }
 
-/** Fingerprint of what is in the DB right now for a post. */
 function ac_seed_post_fingerprint( WP_Post $post ): string {
 	return ac_seed_fingerprint(
 		parse_blocks( $post->post_content ),

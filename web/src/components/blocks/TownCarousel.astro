@@ -21,14 +21,12 @@ interface Props extends TownCarouselAttrs {
 const { heading = 'Towns we cover', towns = [], divider = false } = Astro.props;
 const names = towns.map((t) => (typeof t === 'string' ? t : t.name)).filter(Boolean);
 
-// Estimated width of one pass of the list (name + gaps + mark), used only to
-// size the repeat count and the loop duration, not for layout.
 const PX_PER_CHAR = 11;
-const ITEM_PAD = 20 + 2 * 24; // mark + space either side
+const ITEM_PAD = 20 + 2 * 24;
 const listWidth = names.reduce((sum, n) => sum + n.length * PX_PER_CHAR + ITEM_PAD, 0);
 const WIDEST_SCREEN = 2600;
 const repeats = Math.max(1, Math.ceil(WIDEST_SCREEN / Math.max(listWidth, 1)));
-const SPEED = 40; // px per second: a slow drift
+const SPEED = 40;
 const duration = Math.round((listWidth * repeats) / SPEED);
 const copies = Array.from({ length: repeats * 2 }, (_, i) => i);
 ---
@@ -84,7 +82,6 @@ const copies = Array.from({ length: repeats * 2 }, (_, i) => i);
     padding-inline: var(--gutter);
   }
 
-  /* Ruled box: label cell | strip. Phones stack the label over the strip. */
   .tc__box {
     display: grid;
     grid-template-columns: 1fr;
@@ -116,11 +113,9 @@ const copies = Array.from({ length: repeats * 2 }, (_, i) => i);
     }
   }
 
-  /* The window the towns drift through; its ends fade so names slide in and out
-     rather than being cut off. */
   .tc__view {
     display: flex;
-    align-items: center; /* the label cell sets the box height; centre the towns in it */
+    align-items: center;
     min-width: 0;
     overflow: hidden;
     mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
@@ -157,7 +152,6 @@ const copies = Array.from({ length: repeats * 2 }, (_, i) => i);
     fill: var(--color-text);
   }
 
-  /* One slow pass of the list per cycle; paused while the pointer is over it. */
   @media (prefers-reduced-motion: no-preference) {
     .tc__track {
       animation: tc-drift var(--tc-duration, 60s) linear infinite;
@@ -172,7 +166,6 @@ const copies = Array.from({ length: repeats * 2 }, (_, i) => i);
     }
   }
 
-  /* Reduced motion: no movement. One copy of the list, wrapped, left-aligned. */
   @media (prefers-reduced-motion: reduce) {
     .tc__view {
       mask-image: none;

@@ -76,8 +76,8 @@
     if (!svg || !svg.classList.contains('ontario')) return;
     if (!('IntersectionObserver' in window)) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var SPREAD_MS = 1000; // top dot starts at 0, bottom dot at this
-    var DOT_MS = 500; // each dot's pop; keep in step with the animation in CSS (1.5s in all)
+    var SPREAD_MS = 1000;
+    var DOT_MS = 500;
     var dots = svg.querySelectorAll('.dots circle');
     var min = Infinity;
     var max = -Infinity;
@@ -96,7 +96,6 @@
         if (!entries.some(function (e) { return e.isIntersecting; })) return;
         io.disconnect();
         svg.classList.add('is-in');
-        // Pulses wait until the last dot has landed.
         setTimeout(function () {
           svg.setAttribute('data-intro-done', '');
         }, SPREAD_MS + DOT_MS + 50);
@@ -118,9 +117,6 @@
     fill: #b38a5b;
     fill: var(--cell-gold, var(--color-accent));
   }
-  /* Hover (see the script below) sets a translate + scale on each nearby dot;
-     the transition is what makes them glide rather than jump. */
-  /* Pulse rings are added by the script, so they carry no scope attribute. */
   .ontario :global(.ontario-ring) {
     fill: none;
     stroke: var(--cell-gold, var(--color-accent));
@@ -171,31 +167,24 @@
   // Mouse and pen only (touch is for scrolling), and not at all under reduced motion.
   // Pointer events are listened for on the whole cell, not the svg: the cell's copy
   // sits on top of the lower part of the map, and would otherwise swallow the hover.
-  const SWELL_RADIUS = 6.5; // svg units: dots closer than this grow (grid pitch is 4.35)
-  const SWELL_MAX = 3.4; // extra scale at the pointer (r 1.35 → ~6)
-  const PUSH_RADIUS = 20; // dots closer than this are displaced
-  const PUSH_MAX = 6; // peak displacement, svg units
+  const SWELL_RADIUS = 6.5;
+  const SWELL_MAX = 3.4;
+  const PUSH_RADIUS = 20;
+  const PUSH_MAX = 6;
   // Passive pulse: every so often a few random dots swell and settle. It doesn't
   // start new pulses while the pointer is over the cell (the hover effect takes
   // over), and picks up again shortly after it leaves.
-  const PULSE_EVERY = [700, 1800]; // ms between pulse bursts (random in range)
-  const PULSE_DOTS = [1, 3]; // dots per burst
-  const PULSE_MS = [1500, 2400]; // one pulse's length
-  const PULSE_SCALE = [2.2, 3.0]; // peak size
-  const PULSE_RESUME_MS = 800; // pause after the pointer leaves
-  // Where pulses land: the client's work (and most of Ontario's people) is in the
-  // south, so pulses there are common and the north and middle are rare. South is
-  // everything at or below this y in the 226-unit-tall map (about 46°N, roughly
-  // the southern edge of the Canadian Shield). Pulses in the rest of the province
-  // happen a sixth as often as in the south, together, so ~1 pulse in 7.
+  const PULSE_EVERY = [700, 1800];
+  const PULSE_DOTS = [1, 3];
+  const PULSE_MS = [1500, 2400];
+  const PULSE_SCALE = [2.2, 3.0];
+  const PULSE_RESUME_MS = 800;
   const SOUTH_FROM_Y = 150;
   const REST_VS_SOUTH = 1 / 6;
   const REST_SHARE = REST_VS_SOUTH / (1 + REST_VS_SOUTH);
-  // Each pulse also sends out a thin ring that grows and fades fast, like a
-  // flash of light. It starts as the dot nears its peak.
-  const RING_SCALE = [7, 9]; // final size, as a multiple of the dot's radius
+  const RING_SCALE = [7, 9];
   const RING_MS = 1100;
-  const RING_START = 0.3; // fraction of the dot's pulse before the ring is released
+  const RING_START = 0.3;
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const rand = ([min, max]: number[]) => min + Math.random() * (max - min);
 
@@ -218,7 +207,6 @@
         const pool = Math.random() < REST_SHARE ? rest : south;
         return pool[Math.floor(Math.random() * pool.length)];
       };
-      // Rings live in their own group beneath the dots, so the dots stay on top.
       const rings = document.createElementNS(SVG_NS, 'g');
       svg.querySelector('.dots')?.before(rings);
       const ring = (d: (typeof dots)[number], delay: number) => {
@@ -229,7 +217,6 @@
         el.setAttribute('r', '1.35');
         rings.append(el);
         const grow = rand(RING_SCALE).toFixed(2);
-        // Opacity is spent by 65% of the way, the ring keeps travelling a little
         // after it has gone, so it reads as a flash rather than a drawn circle.
         el.animate(
           [
@@ -303,7 +290,6 @@
         pending = null;
         const ctm = svg.getScreenCTM();
         if (!e || !ctm) return;
-        // Screen → svg user units; goes through the CTM so the cell's tilt is handled.
         const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
         for (const d of dots) {
           const dx = d.x - p.x;
@@ -316,8 +302,6 @@
             }
             continue;
           }
-          // Displacement is 0 at the pointer, peaks about a third of the way out,
-          // and fades to 0 at PUSH_RADIUS, so the hovered dot stays put.
           const t = dist / PUSH_RADIUS;
           const push = dist > 0.001 ? PUSH_MAX * 6.75 * t * (1 - t) * (1 - t) : 0;
           const tx = dist > 0.001 ? (dx / dist) * push : 0;

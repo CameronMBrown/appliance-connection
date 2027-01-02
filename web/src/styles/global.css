@@ -14,15 +14,12 @@
   font-display: swap;
 }
 
-/* Astro wraps slotted children passed to React components in these elements.
-   Take them out of layout so grids/flex see the real children. */
 astro-island,
 astro-slot,
 astro-static-slot {
   display: contents;
 }
 
-/* Accessibility: skip link */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -48,9 +45,6 @@ astro-static-slot {
 .band--alt {
   background: var(--color-bg-alt);
 }
-/* Optional rule along a section's top edge (the "divider" field on every section
-   block). Off by default; use it where the background changes between neighbours.
-   Inside .on-dark the strong border token is already white. */
 .has-divider {
   border-top: 1px solid var(--color-border-strong);
 }
@@ -58,8 +52,6 @@ astro-static-slot {
   max-width: var(--container-narrow);
 }
 
-/* Photo placeholder: ruled cell + labelled tag, so an unshot slot always reads
-   as "photo not yet supplied". */
 .photo-ph {
   position: relative;
   background-color: var(--color-bg-sunken);
@@ -80,7 +72,6 @@ astro-static-slot {
   padding: 0.3em 0.6em;
 }
 
-/* The system's one ornament: a 10px wood square in a box's top-left corner. */
 .corner-tick {
   position: relative;
 }
@@ -95,14 +86,10 @@ astro-static-slot {
   z-index: 1;
 }
 
-/* Sticky primary nav. The Header island (design-system mirror, not hand-edited)
-   ships `position: relative`; override here. Doubled class beats its specificity
-   regardless of stylesheet order. z-index 40 already clears page content. */
 .ac-hd.ac-hd {
   position: sticky;
   top: 0;
 }
-/* Keep in-page anchor targets from hiding under the sticky bar. */
 html {
   scroll-padding-top: calc(var(--header-h, 4.5rem) + 1rem);
 }
@@ -143,9 +130,6 @@ html[data-scrolled] .ac-hd.ac-hd {
   --color-border: rgb(255 255 255 / 0.2);
   --color-border-strong: var(--neutral-0);
 }
-/* The wordmark is dark ink on a transparent ground; left alone it vanishes on the
-   inverted bar. Flip only its ink (the design system's own `light` tone). The
-   truck image is untouched. Delete this rule to keep the wordmark fixed. */
 .ac-hd .ac-wm--dark {
   transition: color 0.3s linear;
 }
@@ -153,8 +137,13 @@ html[data-scrolled] .ac-hd .ac-wm--dark {
   color: var(--neutral-0);
 }
 
-/* Dropdown icons (dark line art) invert with the bar. CSS filter, no new assets.
-   The truck logo is a different <img> and is not matched. */
+.ac-hd .ac-hd__brand:is(:hover, :focus-visible) .ac-wm--dark {
+  color: var(--wood-700);
+}
+html[data-scrolled] .ac-hd .ac-hd__brand:is(:hover, :focus-visible) .ac-wm--dark {
+  color: var(--wood-300);
+}
+
 .ac-hd .ac-hd__navicon {
   transition: filter 0.3s linear;
 }
@@ -177,9 +166,6 @@ html[data-nav-open] .ac-hd.ac-hd {
   z-index: calc(var(--z-overlay) + 1);
 }
 
-/* Burger bars morph to an X while the drawer is open. Bars are 2px tall with a
-   3px grid gap, so outer bars sit 5px from the middle one. Driven by the
-   button's aria-expanded; the Header mirror stays untouched. */
 .ac-hd__bars i {
   transition:
     transform 0.25s ease,

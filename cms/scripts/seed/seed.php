@@ -3,7 +3,7 @@
  * Seed WordPress from content.json (exported from the Astro fixtures).
  *
  * Creates/updates, idempotently (matched by slug):
- *  - pages      /, /services, /about, /contact, /privacy, /legal (front page = home)
+ *  - pages      /, /services, /about, /contact, /privacy (front page = home)
  *  - ac_service one per /services/{slug}
  *  - ac_location region hubs (/durham, /peterborough, /kawartha-lakes, /northumberland) + towns as their children,
  *                tagged with the ac_region term; hubs carry the region phone
@@ -34,8 +34,6 @@ require_once __DIR__ . '/lib.php';
 
 $ac_force = in_array( 'force', isset( $args ) ? (array) $args : array(), true ) || (bool) getenv( 'AC_SEED_FORCE' );
 
-// Save as an administrator so kses leaves the editor's rich text (links) intact,
-// exactly as if an admin had saved the block in the editor.
 $ac_admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
 if ( $ac_admins ) {
 	wp_set_current_user( (int) $ac_admins[0] );
@@ -87,7 +85,6 @@ function ac_seed_keep_hero_media( array $blocks, string $existing_content ): arr
 	return $blocks;
 }
 
-/** Collects posts edited in WP since their last seed (static so it works however WP-CLI scopes this file). */
 function ac_seed_drift_log( ?array $entry = null ): array {
 	static $log = array();
 	if ( $entry ) {
@@ -158,7 +155,6 @@ function ac_seed_post( string $type, string $slug, string $title, array $page, i
 	return $id;
 }
 
-/** The page-header / hero heading, else the fallback — used as the admin title. */
 function ac_seed_title( array $page, string $fallback ): string {
 	foreach ( $page['blocks'] as $b ) {
 		if ( 'ac/page-header' === $b['name'] && ! empty( $b['attributes']['heading'] ) ) {
@@ -171,7 +167,6 @@ function ac_seed_title( array $page, string $fallback ): string {
 $ac_region_names = array(
 	'durham'       => 'Durham Region',
 	'peterborough' => 'Peterborough',
-	// Service areas with no dedicated phone yet: same hub shape, no ac_phone meta.
 	'kawartha-lakes' => 'Kawartha Lakes',
 	'northumberland' => 'Northumberland',
 );
@@ -184,9 +179,8 @@ function ac_seed_content( array $seed, array $region_names, array $terms, bool $
 	$hubs  = array();
 	$order = 0;
 
-	// Hubs before towns (towns need their parent), so sort by path depth.
 	$paths = array_keys( $seed['pages'] );
-	usort( $paths, fn( $a, $b ) => substr_count( $a, '/' ) <=> substr_count( $b, '/' ) ); // stable: keeps fixture order within a depth
+	usort( $paths, fn( $a, $b ) => substr_count( $a, '/' ) <=> substr_count( $b, '/' ) );
 
 	foreach ( $paths as $path ) {
 		$page  = $seed['pages'][ $path ];
@@ -199,8 +193,6 @@ function ac_seed_content( array $seed, array $region_names, array $terms, bool $
 				update_option( 'page_on_front', $id );
 			}
 		} elseif ( 'services' === $parts[0] && 2 === count( $parts ) ) {
-			// Admin titles are Title Case from the slug ("Laundry Rooms"), not the page-header heading:
-			// service headers are video/flipbook blocks, and the heading casing varies.
 			ac_seed_post( 'ac_service', $parts[1], ucwords( str_replace( '-', ' ', $parts[1] ) ), $page, 0, ++$order, $dry );
 		} elseif ( isset( $region_names[ $parts[0] ] ) ) {
 			$region = $parts[0];
@@ -224,7 +216,6 @@ function ac_seed_content( array $seed, array $region_names, array $terms, bool $
 	}
 }
 
-// --- Drift guard: dry pass first, so a refusal leaves WP untouched ----------------
 ac_seed_content( $ac_seed, $ac_region_names, array(), true );
 $ac_drift = ac_seed_drift_log();
 if ( $ac_drift ) {
@@ -240,7 +231,6 @@ if ( $ac_drift ) {
 	WP_CLI::warning( 'force: overwriting the edits above.' );
 }
 
-// --- Region terms -------------------------------------------------------------
 $ac_terms = array();
 foreach ( $ac_region_names as $slug => $name ) {
 	$term = term_exists( $slug, 'ac_region' );
@@ -253,7 +243,6 @@ foreach ( $ac_region_names as $slug => $name ) {
 WP_CLI::log( 'Content:' );
 ac_seed_content( $ac_seed, $ac_region_names, $ac_terms, false );
 
-// The default WP sample content isn't part of this site.
 foreach ( array( 'sample-page' => 'page', 'hello-world' => 'post' ) as $slug => $type ) {
 	$p = get_page_by_path( $slug, OBJECT, $type );
 	if ( $p ) {
@@ -261,7 +250,6 @@ foreach ( array( 'sample-page' => 'page', 'hello-world' => 'post' ) as $slug => 
 	}
 }
 
-// --- Menus -----------------------------------------------------------------
 /**
  * (Re)build a menu of custom links. Links are front-end paths ("/durham/"),
  * which Astro serves as-is — editors can change labels/order/links in
@@ -313,15 +301,12 @@ ac_seed_menu(
 	'Legal',
 	'legal',
 	array(
-		array( 'label' => 'Privacy', 'href' => '/privacy/' ),
-		array( 'label' => 'Legal', 'href' => '/legal/' ),
+		array( 'label' => 'Privacy Policy', 'href' => '/privacy/' ),
 	)
 );
 
-// Testimonials: create-only (WP owns them), so this never clobbers client edits.
 require __DIR__ . '/seed-testimonials.php';
 
-// FAQs: create-only too (WP owns them). Drafts are FAQs still waiting on an answer.
 require __DIR__ . '/seed-faqs.php';
 
 flush_rewrite_rules();
