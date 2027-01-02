@@ -14,7 +14,9 @@
  *
  * Configure the Astro origin per environment in wp-config.php:
  *   define( 'AC_FRONTEND_URL', 'https://theapplianceconnection.ca' );
- * Defaults to Astro's dev server.
+ * If unset: Astro's dev server on a local environment (WP_ENVIRONMENT_TYPE
+ * 'local', which Local by Flywheel sets), the production site anywhere else.
+ * A deployed WordPress must never redirect visitors to localhost.
  *
  * @package AcCore
  */
@@ -23,11 +25,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * The Astro site's origin, without a trailing slash.
- */
 function ac_core_frontend_url(): string {
-	$url = defined( 'AC_FRONTEND_URL' ) ? AC_FRONTEND_URL : 'http://localhost:4321';
+	if ( defined( 'AC_FRONTEND_URL' ) ) {
+		$url = AC_FRONTEND_URL;
+	} elseif ( 'local' === wp_get_environment_type() ) {
+		$url = 'http://localhost:4321';
+	} else {
+		$url = 'https://theapplianceconnection.ca';
+	}
 	return untrailingslashit( (string) $url );
 }
 
@@ -101,8 +106,10 @@ add_action(
 				$path = ac_core_frontend_path( $post ) ?? '/';
 			}
 		}
-		wp_redirect( ac_core_frontend_url() . $path, 302, 'AC Headless' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- external front-end origin by design.
+		// 302 while developing; permanent once deployed, so search engines drop the CMS host's URLs.
+		$status = 'local' === wp_get_environment_type() ? 302 : 301;
+		wp_redirect( ac_core_frontend_url() . $path, $status, 'AC Headless' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- external front-end origin by design.
 		exit;
 	},
-	1 // Before redirect_canonical (priority 10): WP's own URL fix-ups are moot here.
+	1
 );

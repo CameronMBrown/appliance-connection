@@ -18,7 +18,6 @@ export default function Edit( { attributes, setAttributes } ) {
 	const { mode, limit, pinned, filterRegion, filterTopic, footnote } = attributes;
 	const blockProps = useBlockProps( { className: 'ac-edit ac-edit--faq' } );
 
-	// Published + draft, so a pinned draft is still visible in the picker (drafts never show on the site).
 	const posts = useSelect(
 		( select ) =>
 			select( coreStore ).getEntityRecords( 'postType', 'ac_faq', {

@@ -43,7 +43,7 @@ automatically as an mu-plugin.
 
 ```bash
 # Point Astro at WordPress (Local's "Site host", e.g. http://localhost:10018)
-cp web/.env.example web/.env
+cp web/.env.example web/.env      # every variable is documented there; see docs/06-preflight.md for production
 
 # Seed WP with the design-approved content: pages, services, locations,
 # region terms + phones, and the primary/footer/legal menus. Idempotent.
@@ -142,8 +142,15 @@ With `WPGRAPHQL_URL` unset, both fall back to the typed fixtures (`web/src/fixtu
 - **Phones:** the `ac_phone` meta on each region hub Location (Durham, Peterborough).
 - **SEO:** `ac_seo_title` / `ac_seo_description` meta. Falls back to "{title} — The Appliance Connection".
 - **WordPress's own front end redirects to Astro** (`ac-core/headless.php`), and admin "View" links
-  open the Astro page. Set `AC_FRONTEND_URL` in `wp-config.php` per environment (default `http://localhost:4321`).
+  open the Astro page. Set `AC_FRONTEND_URL` in `wp-config.php` per environment (unset: `http://localhost:4321` on a
+  `local` environment, the production site anywhere else).
   So `npm run dev` must be running to see the site locally.
+
+**Checks before deploying**
+```bash
+npm test                 # unit tests (FAQ + testimonial selection, media URL rewrite, JSON-LD)
+npm run preflight        # build + audit the output: local URLs, SEO, links, sitemap, form. See docs/06-preflight.md
+```
 
 **Types**
 ```bash
@@ -212,3 +219,15 @@ A section spans WP + Astro; keep both halves in **one commit** (that's why we're
 - **Dynamic/attribute-only blocks** (`save` returns null) to avoid block-validation churn.
 - Commit style: short imperative subject; group a section's block + renderer together.
 - Formatting: `npm run format` (Prettier, incl. `prettier-plugin-astro`).
+
+## Structured data and llms.txt
+
+- **Every page:** business (`HomeAndConstructionBusiness`) + `WebSite`, added by `BaseLayout.astro`.
+- **Content pages:** a typed page node (`WebPage`, `AboutPage`, `ContactPage`, `CollectionPage`), breadcrumbs, and a
+  `Service` on service pages and region hubs (`web/src/lib/seo.ts`, tests in `seo.test.ts`).
+- **FAQs:** `FAQPage` comes from the `ac/faq` block, built from the questions on screen. Google stopped showing FAQ
+  rich results in May 2026; it stays because it is accurate and costs nothing.
+- **No review or rating markup.** Google shows no stars for a business's reviews on its own site, and says not to
+  mark up reviews collected from other sites (ours come from Google, HomeStars and Yellow Pages).
+- **`/llms.txt`** (`web/src/pages/llms.txt.ts`): links and descriptions follow the content; the fact list is written
+  in that file, so update it when `businessinfo.md` changes.

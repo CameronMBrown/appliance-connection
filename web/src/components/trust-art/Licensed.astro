@@ -8,14 +8,12 @@
 // black on transparent), but the layout differs, and signatures / ink stamps are
 // scattered across them rather than repeated on every sheet.
 interface Props {
-  /** No intro slide-in or hover fan: all three contracts simply sit there. */
   static?: boolean;
 }
 const { static: isStatic = false } = Astro.props;
 ---
 
 <svg class="licensed" viewBox="0 0 250 160" aria-hidden="true" focusable="false" data-static={isStatic ? "" : undefined}>
-  <!-- Back: letterhead left, big tick-box, scrawled signature. -->
   <g class="doc doc--back">
     <g transform="translate(10 22) rotate(-8)">
       <path class="line" d="M0 0 H70 L92 22 V120 H0 Z" />
@@ -37,7 +35,6 @@ const { static: isStatic = false } = Astro.props;
     </g>
   </g>
 
-  <!-- Middle: logo set right of a left-hand title block, ink stamp bottom right. -->
   <g class="doc doc--middle">
     <g transform="translate(76 12) rotate(3)">
       <path class="line" d="M0 0 H70 L92 22 V120 H0 Z" />
@@ -61,7 +58,6 @@ const { static: isStatic = false } = Astro.props;
     </g>
   </g>
 
-  <!-- Front: bigger letterhead, two small tick-boxes, signature + rectangular stamp. -->
   <g class="doc doc--front">
     <g transform="translate(140 20) rotate(-1)">
       <path class="line" d="M0 0 H70 L92 22 V120 H0 Z" />
@@ -116,10 +112,6 @@ const { static: isStatic = false } = Astro.props;
 </script>
 
 <style>
-  /* The svg keeps its slot (set by the cell) but is drawn larger, overflowing
-     it, so the slot itself never grows. Phones: ~15% larger, anchored
-     bottom-right so it grows up and left. The cell can retune scale, tilt, origin
-     and offset per breakpoint through the --licensed-* variables. */
   .licensed {
     display: block;
     height: 100%;
@@ -129,10 +121,6 @@ const { static: isStatic = false } = Astro.props;
       scale(var(--licensed-scale, 1.15));
     transform-origin: var(--licensed-origin, right bottom);
   }
-  /* Hover: each contract lifts off the stack by a different amount, so they
-     fan apart; the one under the cursor lifts a touch more. The lift lives on an
-     outer group because the contract's own tilt is an SVG transform attribute,
-     which a CSS transform would replace. */
   .licensed {
     pointer-events: auto;
   }
@@ -205,8 +193,6 @@ const { static: isStatic = false } = Astro.props;
   .tick.sm {
     stroke-width: 2.5;
   }
-  /* Signature: one loose ink scrawl, round-capped so it reads as handwriting
-     against the square, ruled everything else. */
   .sign {
     fill: none;
     stroke: var(--color-text);
@@ -215,8 +201,6 @@ const { static: isStatic = false } = Astro.props;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
-  /* Ink stamp: wood-deep rings/box with a couple of solid blocks standing in
-     for the word, slightly faded and tilted like a real impression. */
   .stamp {
     opacity: 0.85;
   }
@@ -233,7 +217,6 @@ const { static: isStatic = false } = Astro.props;
   .stamp .ink {
     fill: var(--color-accent-deep);
   }
-  /* The mark is black on transparent; flip it where the surface goes dark. */
   .logo {
     fill: var(--color-text);
   }

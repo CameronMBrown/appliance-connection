@@ -3,7 +3,6 @@
 // the client's own basic truck logo, traced to vector (see truck-path.ts) and drawn
 // from the shared #ac-truck symbol, kept small so the shield reads first and the truck second.
 interface Props {
-  /** No hover shimmer. */
   static?: boolean;
 }
 const { static: isStatic = false } = Astro.props;
@@ -32,8 +31,6 @@ const { static: isStatic = false } = Astro.props;
     transform="translate(80 98) scale(0.86) translate(-80 -98)"
   />
   <use class="truck" href="#ac-truck" x="48.5" y="62.8" width="62.9" height="59.3" />
-  <!-- Shimmer: a soft slanted band of light, clipped to the shield, parked off
-       its left edge until hover sends it across. -->
   <g clip-path="url(#warranty-shield-clip)">
     <rect class="beam" x="0" y="-10" width="50" height="210" />
   </g>

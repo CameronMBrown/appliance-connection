@@ -38,7 +38,6 @@ const items = selectTestimonials(
   context?.match,
 );
 
-/** Split into words of letters so lines wrap on word boundaries, letters flip alone. */
 const words = (s: string) => s.split(/\s+/).filter(Boolean).map((w) => [...w]);
 ---
 
@@ -96,8 +95,6 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).map((w) => [...w]);
   .tm {
     color: var(--color-text);
   }
-  /* Off-white (.band--alt) by default, with a rule along the top edge (.has-divider).
-     Dark paints the ink ground, with its own white ruling from .grid-paper. */
   .tm.on-dark {
     background-color: var(--color-bg);
   }
@@ -113,9 +110,6 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).map((w) => [...w]);
     padding: var(--space-md);
   }
 
-  /* Big, quiet solid thumbs-up behind the text, pinned to the top-right of the
-     (fixed-size) text column, so it never moves with quote length. currentColor =
-     --color-text, which contrasts the ground in both light and dark. */
   .tm__iconbox {
     grid-area: 1 / 1;
     justify-self: center;
@@ -135,7 +129,6 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).map((w) => [...w]);
     opacity: 0.5;
   }
 
-  /* Slides share one grid cell; the text block is centred both ways, left-aligned. */
   .tm__slide {
     grid-area: 1 / 1;
     align-self: center;
@@ -151,7 +144,6 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).map((w) => [...w]);
   .tm__quote {
     margin: 0;
   }
-  /* Marked "short" in WP (under 100 characters): set bigger, since there's room. */
   .tm__slide--short .tm__text {
     font-size: var(--tm-fs, clamp(1.75rem, 4.2vw, 2.75rem));
     line-height: var(--leading-tight);
@@ -193,8 +185,6 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).map((w) => [...w]);
     white-space: nowrap;
   }
 
-  /* JS on + motion allowed: letters rest flipped away until their slide is
-     told to flip in. Without .is-js they simply show (static fallback). */
   .tm.is-js .tm__c {
     opacity: 0;
     transform: perspective(500px) rotateY(90deg);
@@ -230,11 +220,11 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).map((w) => [...w]);
 </style>
 
 <script>
-  const INTERVAL = 30_000; // each quote stays on screen this long
-  const SWEEP = 1000; // top-left letter starts at 0, bottom-right at SWEEP
-  const FLIP = 480; // one letter's flip (matches the CSS keyframes)
+  const INTERVAL = 30_000;
+  const SWEEP = 1000;
+  const FLIP = 480;
   const MIN_FS = 13;
-  const BASE_REM = 22; // stage min-height (CSS); quotes shrink to fit this before the stage grows
+  const BASE_REM = 22;
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll<HTMLElement>('[data-tm]').forEach(init);
@@ -267,7 +257,6 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).map((w) => [...w]);
       }
     }
 
-    // Diagonal wave: delay grows with the letter's x and y position in the slide.
     function stagger(slide: HTMLElement) {
       const box = slide.getBoundingClientRect();
       const letters = [...slide.querySelectorAll<HTMLElement>('.tm__c')];
@@ -298,7 +287,7 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).map((w) => [...w]);
     let started = false;
     let busy = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let due = false; // tick came while off-screen; advance as soon as it returns
+    let due = false;
 
     async function advance() {
       if (busy || slides.length < 2) return;

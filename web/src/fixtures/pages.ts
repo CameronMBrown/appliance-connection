@@ -1,5 +1,5 @@
 import type { EditorBlock, PageData, Partner, ServiceCardAttrs } from '../lib/blocks/types';
-import type { RegionSlug } from '../lib/site';
+import { PHONES, type RegionSlug } from '../lib/site';
 
 /**
  * Mock content shaped exactly like a resolved `editorBlocks` tree, keyed by URL
@@ -11,8 +11,6 @@ import type { RegionSlug } from '../lib/site';
  * (design-system/templates/{homepage,location,contact}). Placeholder copy is
  * labelled as such in visible text — never passed off as real.
  */
-
-// --- Shared content ---------------------------------------------------------
 
 const SERVICES: Array<ServiceCardAttrs & { slug: string; subheading: string }> = [
   {
@@ -64,8 +62,6 @@ const serviceCards = (): EditorBlock[] =>
 const STATS: EditorBlock = {
   name: 'ac/stat-block',
   attributes: {
-    // Value is the headline, label finishes the thought. The years badge draws
-    // the "30+", so the value doesn't repeat the number.
     stats: [
       { value: 'Years of experience', label: 'Installing appliances across Southern Ontario', art: 'years' },
       { value: 'Warranty', label: 'Covers every job we do', mark: true, art: 'warranty' },
@@ -87,10 +83,6 @@ const contactCta = (heading: string, showPhone = false): EditorBlock => ({
   },
 });
 
-/**
- * Retail partners. Shared by Home (both) and the region hubs (the one that sells
- * in that area), so contact details live in exactly one place.
- */
 const PADDYS_MARKET: Partner = {
   name: 'Paddy’s Market — The Appliance Specialist',
   url: 'https://www.paddysmarket.ca/',
@@ -119,7 +111,6 @@ const PETERBOROUGH_APPLIANCES: Partner = {
   directionsUrl: 'https://www.google.com/maps/search/?api=1&query=2849%20Lakefield%20Rd%2C%20Selwyn%2C%20ON',
 };
 
-/** Service-area map section — shared by Home and About. */
 const SERVICE_MAP: EditorBlock = {
   name: 'ac/service-map',
   attributes: {
@@ -135,58 +126,52 @@ const SERVICE_MAP: EditorBlock = {
   },
 };
 
-// --- Home (templates/homepage) ---------------------------------------------
-
-/**
- * Home services stack. Photos are the real jobsite shots picked in the WP editor
- * (attributes ported verbatim from the media library). Most-requested services lead.
- */
 const STACK_PHOTOS = [
   {
-    image: 'http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled.avif',
+    image: '/wp-content/uploads/2026/10/wine-fridge-scaled.avif',
     imageAlt: 'Under-counter wine fridge with a glass door in white cabinetry with brass handles.',
     imageSrcset:
-      'http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled.avif 1920w',
+      '/wp-content/uploads/2026/10/wine-fridge-scaled-150x150.avif 150w, /wp-content/uploads/2026/10/wine-fridge-scaled-225x300.avif 225w, /wp-content/uploads/2026/10/wine-fridge-scaled-768x1024.avif 768w, /wp-content/uploads/2026/10/wine-fridge-scaled.avif 1920w',
     imageWidth: 1920,
     imageHeight: 2560,
   },
   {
-    image: 'http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled.avif',
+    image: '/wp-content/uploads/2026/10/huge-stove-scaled.avif',
     imageAlt: 'Large dual-oven stainless steel gas range with six burners under a stainless steel hood and white marble-look backsplash.',
     imageSrcset:
-      'http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled.avif 1920w',
+      '/wp-content/uploads/2026/10/huge-stove-scaled-150x150.avif 150w, /wp-content/uploads/2026/10/huge-stove-scaled-225x300.avif 225w, /wp-content/uploads/2026/10/huge-stove-scaled-768x1024.avif 768w, /wp-content/uploads/2026/10/huge-stove-scaled.avif 1920w',
     imageWidth: 1920,
     imageHeight: 2560,
   },
   {
-    image: 'http://localhost:10018/wp-content/uploads/2026/10/washers-scaled.avif',
+    image: '/wp-content/uploads/2026/10/washers-scaled.avif',
     imageAlt: 'Stainless steel front-load dryer stacked on top of a washer in a narrow laundry closet.',
     imageSrcset:
-      'http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-210x300.avif 210w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-718x1024.avif 718w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled.avif 1920w',
+      '/wp-content/uploads/2026/10/washers-scaled-150x150.avif 150w, /wp-content/uploads/2026/10/washers-scaled-210x300.avif 210w, /wp-content/uploads/2026/10/washers-scaled-718x1024.avif 718w, /wp-content/uploads/2026/10/washers-scaled.avif 1920w',
     imageWidth: 1920,
     imageHeight: 2560,
   },
   {
-    image: 'http://localhost:10018/wp-content/uploads/2026/11/gas-piping-scaled.avif',
+    image: '/wp-content/uploads/2026/11/gas-piping-scaled.avif',
     imageAlt: 'A man uses a wrench to work on a  gas line feeding a gas water heater',
     imageSrcset:
-      'http://localhost:10018/wp-content/uploads/2026/11/gas-piping-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/11/gas-piping-300x270.avif 300w, http://localhost:10018/wp-content/uploads/2026/11/gas-piping-1024x921.avif 1024w, http://localhost:10018/wp-content/uploads/2026/11/gas-piping-scaled.avif 2560w',
+      '/wp-content/uploads/2026/11/gas-piping-150x150.avif 150w, /wp-content/uploads/2026/11/gas-piping-300x270.avif 300w, /wp-content/uploads/2026/11/gas-piping-1024x921.avif 1024w, /wp-content/uploads/2026/11/gas-piping-scaled.avif 2560w',
     imageWidth: 2560,
     imageHeight: 2304,
   },
   {
-    image: 'http://localhost:10018/wp-content/uploads/2026/11/plumbing.avif',
+    image: '/wp-content/uploads/2026/11/plumbing.avif',
     imageAlt: 'An unfinished bathroom featuring exposed plumbing for drains, bath, shower and fixtures.',
     imageSrcset:
-      'http://localhost:10018/wp-content/uploads/2026/11/plumbing-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/11/plumbing-300x167.avif 300w, http://localhost:10018/wp-content/uploads/2026/11/plumbing-1024x572.avif 1024w, http://localhost:10018/wp-content/uploads/2026/11/plumbing.avif 1376w',
+      '/wp-content/uploads/2026/11/plumbing-150x150.avif 150w, /wp-content/uploads/2026/11/plumbing-300x167.avif 300w, /wp-content/uploads/2026/11/plumbing-1024x572.avif 1024w, /wp-content/uploads/2026/11/plumbing.avif 1376w',
     imageWidth: 1376,
     imageHeight: 768,
   },
   {
-    image: 'http://localhost:10018/wp-content/uploads/2026/11/shop-heater-square.avif',
+    image: '/wp-content/uploads/2026/11/shop-heater-square.avif',
     imageAlt: 'A white, forced air shop heater mounted to the ceiling, with visible gas and venting hookups.',
     imageSrcset:
-      'http://localhost:10018/wp-content/uploads/2026/11/shop-heater-square-150x150.avif 150w, http://localhost:10018/wp-content/uploads/2026/11/shop-heater-square-300x300.avif 300w, http://localhost:10018/wp-content/uploads/2026/11/shop-heater-square.avif 1024w',
+      '/wp-content/uploads/2026/11/shop-heater-square-150x150.avif 150w, /wp-content/uploads/2026/11/shop-heater-square-300x300.avif 300w, /wp-content/uploads/2026/11/shop-heater-square.avif 1024w',
     imageWidth: 1024,
     imageHeight: 1024,
   },
@@ -250,7 +235,6 @@ const HOME_STACK: EditorBlock = {
 };
 
 
-/** Shared "Our Selling Partners" section: home, services hub and most service pages. */
 const SELLING_PARTNERS: EditorBlock = {
   name: 'ac/partners',
   attributes: {
@@ -268,9 +252,6 @@ const home: PageData = {
     {
       name: 'ac/hero',
       attributes: {
-        // No heading → the arched wordmark leads.
-        // Video renditions + poster live in the WP Media Library (set in the block),
-        // so the fixture shows the labelled placeholder. See docs/04-dev-workflow.md → Hero video.
         subheading: 'Complete home appliance installations',
         primaryLabel: 'Our services',
         primaryShortLabel: 'Services',
@@ -286,8 +267,6 @@ const home: PageData = {
       name: 'ac/trust',
       attributes: {
         heading: 'Why homeowners choose The Appliance Connection',
-        // Position decides the role: primary, secondary, secondary, tertiary.
-        // Draft copy; every claim here is one the client already states.
         items: [
           {
             title: 'Years of experience',
@@ -315,7 +294,6 @@ const home: PageData = {
     HOME_STACK,
     SERVICE_MAP,
     SELLING_PARTNERS,
-    // Auto mode: FAQs tagged "home", then global ones, capped at 6.
     {
       name: 'ac/faq',
       attributes: { eyebrow: 'Before you book', heading: 'Frequently asked questions', limit: 6, background: 'alt' },
@@ -331,8 +309,8 @@ const home: PageData = {
  */
 const CAROUSEL_IMAGES = [
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/cabinet-fridge-scaled.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/cabinet-fridge-scaled-224x300.avif 224w, http://localhost:10018/wp-content/uploads/2026/10/cabinet-fridge-scaled-765x1024.avif 765w, http://localhost:10018/wp-content/uploads/2026/10/cabinet-fridge-scaled-768x1028.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/cabinet-fridge-scaled-1148x1536.avif 1148w, http://localhost:10018/wp-content/uploads/2026/10/cabinet-fridge-scaled-1530x2048.avif 1530w, http://localhost:10018/wp-content/uploads/2026/10/cabinet-fridge-scaled.avif 1913w',
+    url: '/wp-content/uploads/2026/10/cabinet-fridge-scaled.avif',
+    srcset: '/wp-content/uploads/2026/10/cabinet-fridge-scaled-224x300.avif 224w, /wp-content/uploads/2026/10/cabinet-fridge-scaled-765x1024.avif 765w, /wp-content/uploads/2026/10/cabinet-fridge-scaled-768x1028.avif 768w, /wp-content/uploads/2026/10/cabinet-fridge-scaled-1148x1536.avif 1148w, /wp-content/uploads/2026/10/cabinet-fridge-scaled-1530x2048.avif 1530w, /wp-content/uploads/2026/10/cabinet-fridge-scaled.avif 1913w',
     width: 1913,
     height: 2560,
     alt: 'Integrated panel-ready refrigerator with white shaker-style cabinet doors and bar handles, installed in a white kitchen.',
@@ -340,8 +318,8 @@ const CAROUSEL_IMAGES = [
     focalY: 50
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/11/laundry-room.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/11/laundry-room-300x200.avif 300w, http://localhost:10018/wp-content/uploads/2026/11/laundry-room-768x512.avif 768w, http://localhost:10018/wp-content/uploads/2026/11/laundry-room-1024x683.avif 1024w, http://localhost:10018/wp-content/uploads/2026/11/laundry-room.avif 1248w',
+    url: '/wp-content/uploads/2026/11/laundry-room.avif',
+    srcset: '/wp-content/uploads/2026/11/laundry-room-300x200.avif 300w, /wp-content/uploads/2026/11/laundry-room-768x512.avif 768w, /wp-content/uploads/2026/11/laundry-room-1024x683.avif 1024w, /wp-content/uploads/2026/11/laundry-room.avif 1248w',
     width: 1248,
     height: 832,
     alt: 'Laundry room with a navy glossy tile backsplash, a white farmhouse sink with black faucet, and a front-load washer and dryer under a white counter.',
@@ -349,8 +327,8 @@ const CAROUSEL_IMAGES = [
     focalY: 55
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled-1152x1536.avif 1152w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled-1536x2048.avif 1536w, http://localhost:10018/wp-content/uploads/2026/10/huge-stove-scaled.avif 1920w',
+    url: '/wp-content/uploads/2026/10/huge-stove-scaled.avif',
+    srcset: '/wp-content/uploads/2026/10/huge-stove-scaled-225x300.avif 225w, /wp-content/uploads/2026/10/huge-stove-scaled-768x1024.avif 768w, /wp-content/uploads/2026/10/huge-stove-scaled-1152x1536.avif 1152w, /wp-content/uploads/2026/10/huge-stove-scaled-1536x2048.avif 1536w, /wp-content/uploads/2026/10/huge-stove-scaled.avif 1920w',
     width: 1920,
     height: 2560,
     alt: 'Large dual-oven stainless steel gas range with six burners under a stainless steel hood and white marble-look backsplash.',
@@ -358,8 +336,8 @@ const CAROUSEL_IMAGES = [
     focalY: 60
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/fridge-lrg-scaled.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/fridge-lrg-scaled-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/fridge-lrg-scaled-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/fridge-lrg-scaled-1152x1536.avif 1152w, http://localhost:10018/wp-content/uploads/2026/10/fridge-lrg-scaled-1536x2048.avif 1536w, http://localhost:10018/wp-content/uploads/2026/10/fridge-lrg-scaled.avif 1920w',
+    url: '/wp-content/uploads/2026/10/fridge-lrg-scaled.avif',
+    srcset: '/wp-content/uploads/2026/10/fridge-lrg-scaled-225x300.avif 225w, /wp-content/uploads/2026/10/fridge-lrg-scaled-768x1024.avif 768w, /wp-content/uploads/2026/10/fridge-lrg-scaled-1152x1536.avif 1152w, /wp-content/uploads/2026/10/fridge-lrg-scaled-1536x2048.avif 1536w, /wp-content/uploads/2026/10/fridge-lrg-scaled.avif 1920w',
     width: 1920,
     height: 2560,
     alt: 'Stainless steel French-door refrigerator with a glass-door wine column, built into light wood cabinetry.',
@@ -367,8 +345,8 @@ const CAROUSEL_IMAGES = [
     focalY: 50
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/11/barbecue.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/11/barbecue-300x200.avif 300w, http://localhost:10018/wp-content/uploads/2026/11/barbecue-768x512.avif 768w, http://localhost:10018/wp-content/uploads/2026/11/barbecue-1024x683.avif 1024w, http://localhost:10018/wp-content/uploads/2026/11/barbecue.avif 1248w',
+    url: '/wp-content/uploads/2026/11/barbecue.avif',
+    srcset: '/wp-content/uploads/2026/11/barbecue-300x200.avif 300w, /wp-content/uploads/2026/11/barbecue-768x512.avif 768w, /wp-content/uploads/2026/11/barbecue-1024x683.avif 1024w, /wp-content/uploads/2026/11/barbecue.avif 1248w',
     width: 1248,
     height: 832,
     alt: 'Built-in outdoor kitchen with a stainless steel gas barbecue set in a charcoal cabinet with open shelving, on a covered deck against white siding.',
@@ -376,8 +354,8 @@ const CAROUSEL_IMAGES = [
     focalY: 60
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/washers-scaled.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-210x300.avif 210w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-718x1024.avif 718w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-768x1096.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-1076x1536.avif 1076w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled-1435x2048.avif 1435w, http://localhost:10018/wp-content/uploads/2026/10/washers-scaled.avif 1794w',
+    url: '/wp-content/uploads/2026/10/washers-scaled.avif',
+    srcset: '/wp-content/uploads/2026/10/washers-scaled-210x300.avif 210w, /wp-content/uploads/2026/10/washers-scaled-718x1024.avif 718w, /wp-content/uploads/2026/10/washers-scaled-768x1096.avif 768w, /wp-content/uploads/2026/10/washers-scaled-1076x1536.avif 1076w, /wp-content/uploads/2026/10/washers-scaled-1435x2048.avif 1435w, /wp-content/uploads/2026/10/washers-scaled.avif 1794w',
     width: 1794,
     height: 2560,
     alt: 'Stainless steel front-load dryer stacked on top of a washer in a narrow laundry closet.',
@@ -385,8 +363,8 @@ const CAROUSEL_IMAGES = [
     focalY: 50
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/oven.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/oven-250x300.avif 250w, http://localhost:10018/wp-content/uploads/2026/10/oven-768x922.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/oven-853x1024.avif 853w, http://localhost:10018/wp-content/uploads/2026/10/oven.avif 1280w',
+    url: '/wp-content/uploads/2026/10/oven.avif',
+    srcset: '/wp-content/uploads/2026/10/oven-250x300.avif 250w, /wp-content/uploads/2026/10/oven-768x922.avif 768w, /wp-content/uploads/2026/10/oven-853x1024.avif 853w, /wp-content/uploads/2026/10/oven.avif 1280w',
     width: 1280,
     height: 1537,
     alt: 'Black and stainless steel wall oven installed in a wooden cabinet surround.',
@@ -394,8 +372,8 @@ const CAROUSEL_IMAGES = [
     focalY: 55
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/11/laundry-room-2.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/11/laundry-room-2-300x225.avif 300w, http://localhost:10018/wp-content/uploads/2026/11/laundry-room-2-768x577.avif 768w, http://localhost:10018/wp-content/uploads/2026/11/laundry-room-2-1024x770.avif 1024w, http://localhost:10018/wp-content/uploads/2026/11/laundry-room-2.avif 1107w',
+    url: '/wp-content/uploads/2026/11/laundry-room-2.avif',
+    srcset: '/wp-content/uploads/2026/11/laundry-room-2-300x225.avif 300w, /wp-content/uploads/2026/11/laundry-room-2-768x577.avif 768w, /wp-content/uploads/2026/11/laundry-room-2-1024x770.avif 1024w, /wp-content/uploads/2026/11/laundry-room-2.avif 1107w',
     width: 1107,
     height: 832,
     alt: 'Compact laundry room with white shaker cabinets, a stainless sink with black spring faucet, a pale tile backsplash and a terracotta-coloured wall beside a front-load washer.',
@@ -403,8 +381,8 @@ const CAROUSEL_IMAGES = [
     focalY: 55
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/cabinet-friedge-2-scaled.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/cabinet-friedge-2-scaled-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/cabinet-friedge-2-scaled-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/cabinet-friedge-2-scaled-1152x1536.avif 1152w, http://localhost:10018/wp-content/uploads/2026/10/cabinet-friedge-2-scaled-1536x2048.avif 1536w, http://localhost:10018/wp-content/uploads/2026/10/cabinet-friedge-2-scaled.avif 1920w',
+    url: '/wp-content/uploads/2026/10/cabinet-friedge-2-scaled.avif',
+    srcset: '/wp-content/uploads/2026/10/cabinet-friedge-2-scaled-225x300.avif 225w, /wp-content/uploads/2026/10/cabinet-friedge-2-scaled-768x1024.avif 768w, /wp-content/uploads/2026/10/cabinet-friedge-2-scaled-1152x1536.avif 1152w, /wp-content/uploads/2026/10/cabinet-friedge-2-scaled-1536x2048.avif 1536w, /wp-content/uploads/2026/10/cabinet-friedge-2-scaled.avif 1920w',
     width: 1920,
     height: 2560,
     alt: 'Panel-ready built-in refrigerator with four white cabinet-style doors and brass handles beside a herringbone tile backsplash.',
@@ -412,8 +390,8 @@ const CAROUSEL_IMAGES = [
     focalY: 50
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/double-oven-alt-scaled.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/double-oven-alt-scaled-260x300.avif 260w, http://localhost:10018/wp-content/uploads/2026/10/double-oven-alt-scaled-768x885.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/double-oven-alt-scaled-889x1024.avif 889w, http://localhost:10018/wp-content/uploads/2026/10/double-oven-alt-scaled-1333x1536.avif 1333w, http://localhost:10018/wp-content/uploads/2026/10/double-oven-alt-scaled-1778x2048.avif 1778w, http://localhost:10018/wp-content/uploads/2026/10/double-oven-alt-scaled.avif 2222w',
+    url: '/wp-content/uploads/2026/10/double-oven-alt-scaled.avif',
+    srcset: '/wp-content/uploads/2026/10/double-oven-alt-scaled-260x300.avif 260w, /wp-content/uploads/2026/10/double-oven-alt-scaled-768x885.avif 768w, /wp-content/uploads/2026/10/double-oven-alt-scaled-889x1024.avif 889w, /wp-content/uploads/2026/10/double-oven-alt-scaled-1333x1536.avif 1333w, /wp-content/uploads/2026/10/double-oven-alt-scaled-1778x2048.avif 1778w, /wp-content/uploads/2026/10/double-oven-alt-scaled.avif 2222w',
     width: 2222,
     height: 2560,
     alt: 'Stainless steel wall oven and microwave combo built into white cabinetry, next to a stainless steel refrigerator.',
@@ -421,8 +399,8 @@ const CAROUSEL_IMAGES = [
     focalY: 45
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/french-door-fridge-scaled.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/french-door-fridge-scaled-231x300.avif 231w, http://localhost:10018/wp-content/uploads/2026/10/french-door-fridge-scaled-768x998.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/french-door-fridge-scaled-788x1024.avif 788w, http://localhost:10018/wp-content/uploads/2026/10/french-door-fridge-scaled-1183x1536.avif 1183w, http://localhost:10018/wp-content/uploads/2026/10/french-door-fridge-scaled-1577x2048.avif 1577w, http://localhost:10018/wp-content/uploads/2026/10/french-door-fridge-scaled.avif 1971w',
+    url: '/wp-content/uploads/2026/10/french-door-fridge-scaled.avif',
+    srcset: '/wp-content/uploads/2026/10/french-door-fridge-scaled-231x300.avif 231w, /wp-content/uploads/2026/10/french-door-fridge-scaled-768x998.avif 768w, /wp-content/uploads/2026/10/french-door-fridge-scaled-788x1024.avif 788w, /wp-content/uploads/2026/10/french-door-fridge-scaled-1183x1536.avif 1183w, /wp-content/uploads/2026/10/french-door-fridge-scaled-1577x2048.avif 1577w, /wp-content/uploads/2026/10/french-door-fridge-scaled.avif 1971w',
     width: 1971,
     height: 2560,
     alt: 'Tall stainless steel double-door refrigerator built in under wood cabinets beside a window.',
@@ -430,8 +408,8 @@ const CAROUSEL_IMAGES = [
     focalY: 50
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/11/gas-range-hood-tile.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/11/gas-range-hood-tile-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/11/gas-range-hood-tile-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/11/gas-range-hood-tile-1152x1536.avif 1152w, http://localhost:10018/wp-content/uploads/2026/11/gas-range-hood-tile-1536x2048.avif 1536w, http://localhost:10018/wp-content/uploads/2026/11/gas-range-hood-tile.avif 1920w',
+    url: '/wp-content/uploads/2026/11/gas-range-hood-tile.avif',
+    srcset: '/wp-content/uploads/2026/11/gas-range-hood-tile-225x300.avif 225w, /wp-content/uploads/2026/11/gas-range-hood-tile-768x1024.avif 768w, /wp-content/uploads/2026/11/gas-range-hood-tile-1152x1536.avif 1152w, /wp-content/uploads/2026/11/gas-range-hood-tile-1536x2048.avif 1536w, /wp-content/uploads/2026/11/gas-range-hood-tile.avif 1920w',
     width: 1920,
     height: 2560,
     alt: 'Stainless steel gas range under a stainless steel canopy hood, set against a pale green tile backsplash with floating wood shelves and white shaker cabinets.',
@@ -439,8 +417,8 @@ const CAROUSEL_IMAGES = [
     focalY: 60
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/dishwasher-scaled.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/dishwasher-scaled-237x300.avif 237w, http://localhost:10018/wp-content/uploads/2026/10/dishwasher-scaled-768x973.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/dishwasher-scaled-808x1024.avif 808w, http://localhost:10018/wp-content/uploads/2026/10/dishwasher-scaled-1213x1536.avif 1213w, http://localhost:10018/wp-content/uploads/2026/10/dishwasher-scaled-1617x2048.avif 1617w, http://localhost:10018/wp-content/uploads/2026/10/dishwasher-scaled.avif 2021w',
+    url: '/wp-content/uploads/2026/10/dishwasher-scaled.avif',
+    srcset: '/wp-content/uploads/2026/10/dishwasher-scaled-237x300.avif 237w, /wp-content/uploads/2026/10/dishwasher-scaled-768x973.avif 768w, /wp-content/uploads/2026/10/dishwasher-scaled-808x1024.avif 808w, /wp-content/uploads/2026/10/dishwasher-scaled-1213x1536.avif 1213w, /wp-content/uploads/2026/10/dishwasher-scaled-1617x2048.avif 1617w, /wp-content/uploads/2026/10/dishwasher-scaled.avif 2021w',
     width: 2021,
     height: 2560,
     alt: 'Stainless steel dishwasher installed between a black gas range and a wooden cabinet, under a teal countertop.',
@@ -448,8 +426,8 @@ const CAROUSEL_IMAGES = [
     focalY: 65
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/washer-dryer-scaled.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/washer-dryer-scaled-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/washer-dryer-scaled-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/washer-dryer-scaled-1152x1536.avif 1152w, http://localhost:10018/wp-content/uploads/2026/10/washer-dryer-scaled-1536x2048.avif 1536w, http://localhost:10018/wp-content/uploads/2026/10/washer-dryer-scaled.avif 1920w',
+    url: '/wp-content/uploads/2026/10/washer-dryer-scaled.avif',
+    srcset: '/wp-content/uploads/2026/10/washer-dryer-scaled-225x300.avif 225w, /wp-content/uploads/2026/10/washer-dryer-scaled-768x1024.avif 768w, /wp-content/uploads/2026/10/washer-dryer-scaled-1152x1536.avif 1152w, /wp-content/uploads/2026/10/washer-dryer-scaled-1536x2048.avif 1536w, /wp-content/uploads/2026/10/washer-dryer-scaled.avif 1920w',
     width: 1920,
     height: 2560,
     alt: 'White front-load washer and dryer side by side on pedestal drawers in a basement laundry area.',
@@ -457,8 +435,8 @@ const CAROUSEL_IMAGES = [
     focalY: 60
   },
   {
-    url: 'http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled.avif',
-    srcset: 'http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled-225x300.avif 225w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled-768x1024.avif 768w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled-1152x1536.avif 1152w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled-1536x2048.avif 1536w, http://localhost:10018/wp-content/uploads/2026/10/wine-fridge-scaled.avif 1920w',
+    url: '/wp-content/uploads/2026/10/wine-fridge-scaled.avif',
+    srcset: '/wp-content/uploads/2026/10/wine-fridge-scaled-225x300.avif 225w, /wp-content/uploads/2026/10/wine-fridge-scaled-768x1024.avif 768w, /wp-content/uploads/2026/10/wine-fridge-scaled-1152x1536.avif 1152w, /wp-content/uploads/2026/10/wine-fridge-scaled-1536x2048.avif 1536w, /wp-content/uploads/2026/10/wine-fridge-scaled.avif 1920w',
     width: 1920,
     height: 2560,
     alt: 'Under-counter wine fridge with a glass door in white cabinetry with brass handles.',
@@ -466,8 +444,6 @@ const CAROUSEL_IMAGES = [
     focalY: 65
   }
 ];
-
-// --- Services ----------------------------------------------------------------
 
 const servicesIndex: PageData = {
   title: 'Services — The Appliance Connection',
@@ -492,9 +468,7 @@ const servicesIndex: PageData = {
       innerBlocks: serviceCards(),
     },
     { name: 'ac/image-carousel', attributes: { heading: 'Recent appliance installations', images: CAROUSEL_IMAGES } },
-    // No filtering: any testimonial may appear. Sits above the partners.
     { name: 'ac/testimonials', attributes: { mode: 'all' } },
-    // Paper ground here (picked in the WP editor): ported from wp-pull.json.
     { ...SELLING_PARTNERS, attributes: { ...SELLING_PARTNERS.attributes, background: 'paper' } },
     contactCta('Have a question?'),
   ],
@@ -513,7 +487,6 @@ const SERVICE_TESTIMONIAL_TAG: Record<string, string> = {
   heaters: 'heaters',
 };
 
-/** Quote section for a service page: its own tag, or everything when it has none. */
 const serviceTestimonials = (slug: string): EditorBlock => {
   const tag = SERVICE_TESTIMONIAL_TAG[slug];
   return {
@@ -522,14 +495,8 @@ const serviceTestimonials = (slug: string): EditorBlock => {
   };
 };
 
-/** Service pages that skip the selling-partners section (no appliance purchase involved). */
 const NO_PARTNERS = ['gas-piping', 'plumbing-fixtures'];
 
-/**
- * Experiment (branch services-page-hero-video): services with a square looping
- * video get the video header instead of the illustrated one. Files live in
- * web/public/video/ (small, 1:1, no audio, faststart).
- */
 /**
  * Square (1:1) renditions made by web/scripts/encode-hero-video.mjs:
  *   npm run video:encode --workspace web -- <master.mp4> --name <slug> \
@@ -558,39 +525,33 @@ const SERVICE_VIDEOS: Record<string, ReturnType<typeof videoLadder>> = {
  */
 const SERVICE_FLIPBOOKS = ['kitchens', 'plumbing-fixtures'];
 
-/** Services with their own header illustration (ported from WP edits); the rest use the carrying-box default. */
 const WATER_HEATER_ILLUSTRATION = {
   illustrationUrl: '/illustrations/craig-harley-water-heater.avif',
   illustrationAlt: 'Cartoon Harley and Craig work as a team to install a large tank natural gas water heater.',
 };
-/**
- * "Local crew, local calls" illustrations picked in the WP editor (media ids 1098 to 1100),
- * ported from wp-pull.json. Regions without an entry keep the default illustration.
- */
 const REGION_CREW_IMAGES: Record<string, { imageId: number; imageUrl: string; imageAlt: string }> = {
   durham: {
     imageId: 1098,
-    imageUrl: 'http://localhost:10018/wp-content/uploads/2026/11/craig-harley-working.avif',
+    imageUrl: '/wp-content/uploads/2026/11/craig-harley-working.avif',
     imageAlt:
       'Cartoon Craig kneeling behind a freestanding gas range while Harley, screwdriver in hand, stands beside a stainless steel range hood ready to install.',
   },
   northumberland: {
     imageId: 1099,
-    imageUrl: 'http://localhost:10018/wp-content/uploads/2026/11/craig-harley-washing-machine.avif',
+    imageUrl: '/wp-content/uploads/2026/11/craig-harley-washing-machine.avif',
     imageAlt: 'Cartoon Craig, holding a coffee mug, watches with a grin as Harley strains to lift a front-load washer onto a dryer.',
   },
   'kawartha-lakes': {
     imageId: 1100,
-    imageUrl: 'http://localhost:10018/wp-content/uploads/2026/11/craig-harley-unload-truck.avif',
+    imageUrl: '/wp-content/uploads/2026/11/craig-harley-unload-truck.avif',
     imageAlt: 'Cartoon Craig and Harley carry a large cardboard box down the ramp of a white AC delivery truck.',
   },
 };
 
 const SERVICE_ILLUSTRATIONS: Record<string, { illustrationId?: number; illustrationUrl: string; illustrationAlt: string }> = {
-  // Picked in the WP editor (media id 882), ported from wp-pull.json.
   'appliance-installation': {
     illustrationId: 882,
-    illustrationUrl: 'http://localhost:10018/wp-content/uploads/2026/11/craig-and-harley-dishwasher.avif',
+    illustrationUrl: '/wp-content/uploads/2026/11/craig-and-harley-dishwasher.avif',
     illustrationAlt:
       'Craig and Harley work together to unbox a dishwasher. They kneel as they work to remove the appliance from the box it was shipped in.',
   },
@@ -600,6 +561,8 @@ const SERVICE_ILLUSTRATIONS: Record<string, { illustrationId?: number; illustrat
 
 const servicePage = (s: (typeof SERVICES)[number]): PageData => ({
   title: `${s.title} — The Appliance Connection`,
+  // One unique line per page (search results show it). Service blurb + the experience line.
+  description: `${s.description} Over 30 years across Durham & Peterborough.`,
   blocks: [
     SERVICE_FLIPBOOKS.includes(s.slug)
       ? {
@@ -644,16 +607,13 @@ const servicePage = (s: (typeof SERVICES)[number]): PageData => ({
     STATS,
     serviceTestimonials(s.slug),
     ...(NO_PARTNERS.includes(s.slug) ? [] : [SELLING_PARTNERS]),
-    // Auto mode: FAQs tagged with this service (topic = the page's slug), then global ones.
     {
       name: 'ac/faq',
-      attributes: { eyebrow: 'Before you book', heading: `${s.title}: your questions answered` },
+      attributes: { eyebrow: 'Before you book', heading: `${s.title}: your questions answered`, background: 'alt' },
     },
     contactCta('Have a question?'),
   ],
 });
-
-// --- Regions (templates/location) --------------------------------------------
 
 interface RegionContent {
   /**
@@ -667,9 +627,7 @@ interface RegionContent {
   intro: string;
   body: string;
   towns: (string | { name: string; href: string })[];
-  /** The retail partner that sells in this area, with the "Serving …" label for it. */
   partner: { partner: Partner; area: string };
-  /** Header illustration, picked from the Media Library (ID + URL as the editor stores them). */
   art: { id: number; url: string; alt: string };
 }
 
@@ -696,7 +654,7 @@ const REGIONS: RegionContent[] = [
     partner: { partner: PADDYS_MARKET, area: 'Serving Durham Region' },
     art: {
       id: 167,
-      url: 'http://localhost:10018/wp-content/uploads/2026/09/durham-region.avif',
+      url: '/wp-content/uploads/2026/09/durham-region.avif',
       alt: 'Craig, in a black cap and tool belt, stands beside a large blue Durham Region sign.',
     },
   },
@@ -722,7 +680,7 @@ const REGIONS: RegionContent[] = [
     partner: { partner: PETERBOROUGH_APPLIANCES, area: 'Serving Peterborough' },
     art: {
       id: 168,
-      url: 'http://localhost:10018/wp-content/uploads/2026/09/Peterborough.avif',
+      url: '/wp-content/uploads/2026/09/Peterborough.avif',
       alt: 'Craig and Harley peek over a Peterborough sign, with Craig waving.',
     },
   },
@@ -737,7 +695,7 @@ const REGIONS: RegionContent[] = [
     partner: { partner: PETERBOROUGH_APPLIANCES, area: 'Serving Kawartha Lakes' },
     art: {
       id: 178,
-      url: 'http://localhost:10018/wp-content/uploads/2026/09/Kawartha-Lakes.avif',
+      url: '/wp-content/uploads/2026/09/Kawartha-Lakes.avif',
       alt: 'Craig and Harley run forward with open arms beneath the Kawartha Lakes logo.',
     },
   },
@@ -752,7 +710,7 @@ const REGIONS: RegionContent[] = [
     partner: { partner: PADDYS_MARKET, area: 'Serving Northumberland' },
     art: {
       id: 181,
-      url: 'http://localhost:10018/wp-content/uploads/2026/09/Northumberland.avif',
+      url: '/wp-content/uploads/2026/09/Northumberland.avif',
       alt: 'Craig and Harley peek over a Northumberland County sign, with Craig waving.',
     },
   },
@@ -762,6 +720,7 @@ const regionHub = (r: RegionContent): PageData => {
   const phoneRegion: RegionSlug | undefined = r.slug === 'durham' || r.slug === 'peterborough' ? r.slug : undefined;
   return {
   title: `Appliance Installation in ${r.name} — The Appliance Connection`,
+  description: r.intro,
   region: phoneRegion,
   blocks: [
     {
@@ -813,7 +772,6 @@ const regionHub = (r: RegionContent): PageData => {
         towns: r.towns.map((t) => (typeof t === 'string' ? t : t.name)),
       },
     },
-    // Only testimonials from this region; renders nothing until one is tagged with it.
     { name: 'ac/testimonials', attributes: { mode: 'region', filterRegion: r.slug } },
     {
       name: 'ac/partners',
@@ -824,7 +782,6 @@ const regionHub = (r: RegionContent): PageData => {
         partners: [{ ...r.partner.partner, area: r.partner.area }],
       },
     },
-    // Auto mode: this region's own FAQs first, then the global trust ones (see lib/faqs.ts).
     {
       name: 'ac/faq',
       attributes: { eyebrow: 'Before you book', heading: `Questions about appliance installation in ${r.name}` },
@@ -882,11 +839,10 @@ const cityPage = (region: RegionSlug, town: string): PageData => ({
   ],
 });
 
-// --- Contact (templates/contact) ---------------------------------------------
-
 const contact: PageData = {
   title: 'Contact Us — The Appliance Connection',
-  description: 'Questions, advice or a quote — we respond within 24 hours.',
+  description:
+    'Request a quote or ask a question about appliance installation in Durham, Peterborough, Kawartha Lakes or Northumberland. We reply within 24 hours.',
   blocks: [
     {
       name: 'ac/page-header',
@@ -907,17 +863,15 @@ const contact: PageData = {
           { day: 'Sunday', time: 'Closed' },
         ],
         areaText:
-          'Durham Region and Peterborough, Ontario. Not sure if you are in range? Call and ask — we will tell you straight.',
+          'Durham Region, Peterborough, Kawartha Lakes and Northumberland County, Ontario. Not sure if you are in range? Call and ask — we will tell you straight.',
       },
     },
     {
       name: 'ac/testimonials',
-      // No filtering: any testimonial may rotate through here.
       attributes: { mode: 'all' },
     },
     {
       name: 'ac/faq',
-      // Auto mode: FAQs tagged "contact", then global ones, capped at 6.
       attributes: {
         eyebrow: 'Before you book',
         heading: 'Frequently asked questions',
@@ -930,11 +884,10 @@ const contact: PageData = {
   ],
 };
 
-// --- About -------------------------------------------------------------------
-// No Claude Design template yet — composed from the same blocks.
-
 const about: PageData = {
   title: 'About — The Appliance Connection',
+  description:
+    'Over 30 years of licensed, insured, warrantied appliance installation across Durham and Peterborough. Meet Craig and Harley.',
   blocks: [
     {
       name: 'ac/page-header',
@@ -942,7 +895,7 @@ const about: PageData = {
         eyebrow: 'About',
         heading: 'Thirty years of doing it right',
         intro:
-          'The Appliance Connection has installed complete home appliances across Durham and Peterborough for over 30 years — licensed, insured, and warrantied. Owner story, credentials, and the trucks go here (real content + photos to follow).',
+          'The Appliance Connection has installed complete home appliances across Durham and Peterborough for over 30 years — licensed, insured, and warrantied.',
         illustrationUrl: '/illustrations/craig-and-harley.webp',
         illustrationAlt: 'Craig and Harley, The Appliance Connection',
         primaryLabel: 'Contact Us',
@@ -959,35 +912,68 @@ const about: PageData = {
           'Thousands of installs later, our standard hasn’t changed: do the job right, leave your home clean, and stand behind every install. Your satisfaction is on us, and if something isn’t right, we make it right.',
         ],
         imageId: 205,
-        imageUrl: 'http://localhost:10018/wp-content/uploads/2026/09/proudly-canadian.avif',
+        imageUrl: '/wp-content/uploads/2026/09/proudly-canadian.avif',
         imageAlt: 'Cartoon Craig in red, maple leaf shaped sunglasses. He is proudly holding a waving Canadian flag',
         background: 'dark',
       },
     },
     SERVICE_MAP,
-    // No filtering: any testimonial may appear.
     { name: 'ac/testimonials', attributes: { mode: 'all' } },
     contactCta('Have a question?'),
   ],
 };
 
-// --- Utility pages -------------------------------------------------------------
+// Written against how the site really works (docs/06-preflight.md → Contact form). If that changes
+// (a mailing list, ads, session recording…) this page must change first. Analytics is worded as
+// "may use" until Google Analytics is actually installed; then say so plainly.
 
-const legalPage = (heading: string, eyebrow: string): PageData => ({
-  title: `${heading} — The Appliance Connection`,
+const policySection = (heading: string, paragraphs: string[]) => ({
+  name: 'ac/media-text',
+  attributes: { heading, paragraphs },
+});
+
+const privacy: PageData = {
+  title: 'Privacy policy — The Appliance Connection',
+  description:
+    'What The Appliance Connection collects through its website and contact form, why, who sees it, and how to have it deleted.',
   blocks: [
     {
       name: 'ac/page-header',
       attributes: {
-        eyebrow,
-        heading,
-        intro: `Placeholder — the ${heading.toLowerCase()} text is still to be supplied before launch.`,
+        eyebrow: 'Privacy',
+        heading: 'Privacy policy',
+        intro:
+          'We collect very little. This page says what, why, and how to have it removed. Last updated December 31, 2026.',
       },
     },
+    policySection('What we collect', [
+      'When you use the contact form we ask for your name, your email address, your phone number (optional) and a message describing the job. That is everything the form collects.',
+      'If you phone us, we may note your name, number and job details so we can quote the work.',
+    ]),
+    policySection('How we use it', [
+      'Only to reply to you, quote the work and, if you hire us, do the job. A person at The Appliance Connection reads your message and answers in their own time, usually within 24 hours.',
+      'We do not have a mailing list, we do not send newsletters or automated follow-up emails, and we do not sell or rent your information to anyone.',
+    ]),
+    policySection('Who sees it', [
+      'The business owner receives your message by email. A copy is stored in our website’s database so a message is never lost if an email goes astray. The companies that host our website and email handle it on our behalf, only to provide those services.',
+      'We share it with no one else, unless the law requires us to.',
+    ]),
+    policySection('Spam protection', [
+      'To stop automated spam we briefly check the network address a message comes from. We use it for a few minutes to limit how many messages one source can send. It is not saved with your message.',
+    ]),
+    policySection('Website analytics', [
+      'We may use Google Analytics, or a similar tool, to count visits and see which pages are used, so we can improve the site. It reports totals, not people. We do not use advertising features, we do not build profiles, and we do not use it to identify you or follow you to other sites. Analytics tools can set cookies; you can block them in your browser settings and the site works the same.',
+    ]),
+    policySection('Keeping and deleting your information', [
+      'We keep your message for as long as we need it to answer you and handle any work, and for ordinary business records, then delete it. Ask us at any time and we will delete it sooner.',
+    ]),
+    policySection('Your choices and how to reach us', [
+      `You can ask to see what we hold about you, correct it, or have it deleted. Call us in Durham Region on <a href="tel:${PHONES.durham.tel}">${PHONES.durham.phone}</a> or in Peterborough on <a href="tel:${PHONES.peterborough.tel}">${PHONES.peterborough.phone}</a>, or use the <a href="/contact/">contact form</a>.`,
+      'If you are not satisfied with our answer, you can contact the <a href="https://www.priv.gc.ca/" rel="noopener">Office of the Privacy Commissioner of Canada</a>.',
+      'If we change this policy, the new version goes on this page with a new date.',
+    ]),
   ],
-});
-
-// --- Route table -------------------------------------------------------------
+};
 
 export const pages: Record<string, PageData> = {
   '/': home,
@@ -998,6 +984,5 @@ export const pages: Record<string, PageData> = {
   // sub-region pages/nav links come back.
   '/about': about,
   '/contact': contact,
-  '/privacy': legalPage('Privacy policy', 'Privacy'),
-  '/legal': legalPage('Legal', 'Legal'),
+  '/privacy': privacy,
 };

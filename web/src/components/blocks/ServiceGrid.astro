@@ -29,8 +29,6 @@ const {
   divider = false,
 } = Astro.props;
 
-// Numbering is a presentation concern, so it's applied here rather than stored
-// on every card.
 const cards = numbered
   ? innerBlocks.map((b, i) => ({
       ...b,
@@ -63,9 +61,6 @@ const cards = numbered
     background: var(--color-surface);
     border-top: 1px solid var(--color-border-strong);
     border-left: 1px solid var(--color-border-strong);
-    /* Cells rule their own right/bottom edges with inset shadows (an outward
-       shadow gets painted over by the next grid cell). The frame's inset rule
-       closes the right/bottom edge where a short last row leaves space. */
     box-shadow:
       inset -1px -1px 0 var(--color-border-strong),
       var(--shadow-md);

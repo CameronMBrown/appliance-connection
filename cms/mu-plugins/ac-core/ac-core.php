@@ -39,22 +39,17 @@ function ac_core_cpt_labels( string $single, string $plural ): array {
 	);
 }
 
-/* -------------------------------------------------------------------------
- * Custom post types
- * ---------------------------------------------------------------------- */
-
 add_action(
 	'init',
 	function (): void {
 		$common = array(
-			'public'        => true,   // headless: WP front end unused, but keep queryable
+			'public'        => true,
 			'show_ui'       => true,
-			'show_in_rest'  => true,   // block editor
+			'show_in_rest'  => true,
 			'show_in_graphql' => true,
 			'menu_position' => 20,
 		);
 
-		// Service — uses the block editor (sections come from our blocks).
 		register_post_type(
 			'ac_service',
 			array_merge(
@@ -89,8 +84,6 @@ add_action(
 					'has_archive'         => false,
 					'graphql_single_name' => 'Location',
 					'graphql_plural_name' => 'Locations',
-					// templateLock: a fixed block skeleton the client can fill but not restructure.
-					// Mirrors the Claude Design "Location" template (design-system/templates/location).
 					'template'            => array(
 						array( 'ac/page-header', array( 'eyebrow' => 'Service area', 'showPhone' => true ) ),
 						array( 'ac/stat-block' ),
@@ -107,7 +100,6 @@ add_action(
 			)
 		);
 
-		// Project — portfolio (phase 2). Editor + featured image for the finished-job photo.
 		register_post_type(
 			'ac_project',
 			array_merge(
@@ -125,7 +117,6 @@ add_action(
 			)
 		);
 
-		// Testimonial — mostly data (title = author); body is the quote.
 		register_post_type(
 			'ac_testimonial',
 			array_merge(
@@ -162,7 +153,6 @@ add_action(
 			)
 		);
 
-		// Brand — "brands we install" (title + logo + custom fields).
 		register_post_type(
 			'ac_brand',
 			array_merge(
@@ -181,11 +171,6 @@ add_action(
 	}
 );
 
-/* -------------------------------------------------------------------------
- * Taxonomy — region (Durham / Peterborough). Native = free GraphQL exposure,
- * no hand-built relationship UI.
- * ---------------------------------------------------------------------- */
-
 add_action(
 	'init',
 	function (): void {
@@ -194,7 +179,7 @@ add_action(
 			array( 'ac_location', 'ac_service', 'ac_project', 'ac_testimonial', 'ac_faq' ),
 			array(
 				'label'               => __( 'Regions', 'ac-core' ),
-				'hierarchical'        => true, // category-style: a fixed, small set
+				'hierarchical'        => true,
 				'public'              => true,
 				'show_in_rest'        => true,
 				'show_in_graphql'     => true,
@@ -219,7 +204,7 @@ add_action(
 			array( 'ac_testimonial', 'ac_service' ),
 			array(
 				'label'               => __( 'Appliances', 'ac-core' ),
-				'hierarchical'        => false, // tag-style: grows as testimonials are added
+				'hierarchical'        => false,
 				'public'              => false,
 				'show_ui'             => true,
 				'show_admin_column'   => true,
@@ -260,17 +245,11 @@ add_action(
 	}
 );
 
-/* -------------------------------------------------------------------------
- * Structured post meta (page-level fields that aren't body content).
- * register_post_meta() gives us the field + REST (for the editor sidebar).
- * ---------------------------------------------------------------------- */
-
 /**
  * Meta config, reused for registration AND GraphQL exposure below.
  * postType => [ metaKey => [ 'type' => wpType, 'graphql' => fieldName, 'gqlType' => graphqlType ] ]
  */
 function ac_core_meta_config(): array {
-	// SEO title/description — every routable type gets them.
 	$seo = array(
 		'ac_seo_title'       => array( 'type' => 'string', 'graphql' => 'seoTitle',       'gqlType' => 'String' ),
 		'ac_seo_description' => array( 'type' => 'string', 'graphql' => 'seoDescription', 'gqlType' => 'String' ),
@@ -282,28 +261,21 @@ function ac_core_meta_config(): array {
 			'ac_order' => array( 'type' => 'integer', 'graphql' => 'serviceOrder', 'gqlType' => 'Int' ),
 		),
 		'ac_location' => $seo + array(
-			// Region hubs only: the number shown site-wide for that region.
 			'ac_phone' => array( 'type' => 'string', 'graphql' => 'phone', 'gqlType' => 'String' ),
 			'ac_lat'   => array( 'type' => 'number', 'graphql' => 'lat',   'gqlType' => 'Float' ),
 			'ac_lng'   => array( 'type' => 'number', 'graphql' => 'lng',   'gqlType' => 'Float' ),
 		),
-		// Testimonial — title = author, body = quote. Everything here is optional.
 		'ac_testimonial' => array(
 			'ac_town'        => array( 'type' => 'string',  'graphql' => 'town',       'gqlType' => 'String' ),
 			'ac_source'      => array( 'type' => 'string',  'graphql' => 'source',     'gqlType' => 'String' ),
 			'ac_source_url'  => array( 'type' => 'string',  'graphql' => 'sourceUrl',  'gqlType' => 'String' ),
 			'ac_review_date' => array( 'type' => 'string',  'graphql' => 'reviewDate', 'gqlType' => 'String' ),
 			'ac_featured'    => array( 'type' => 'boolean', 'graphql' => 'featured',   'gqlType' => 'Boolean' ),
-			// Quote under 100 characters: lets layouts treat one-liners differently from full reviews.
 			'ac_short_review' => array( 'type' => 'boolean', 'graphql' => 'shortReview', 'gqlType' => 'Boolean' ),
 		),
-		// FAQ — title = question, body = answer.
 		'ac_faq' => array(
-			// Lower shows first among FAQs tagged for the same page. Unset = 100.
 			'ac_faq_priority' => array( 'type' => 'integer', 'graphql' => 'priority', 'gqlType' => 'Int' ),
-			// Variants of one question (e.g. the four region versions) share a key; a page shows only one.
 			'ac_faq_group'    => array( 'type' => 'string',  'graphql' => 'faqGroup', 'gqlType' => 'String' ),
-			// Internal reminder for the owner (what a draft is waiting on). NOT exposed to GraphQL.
 			'ac_faq_note'     => array( 'type' => 'string' ),
 		),
 	);
@@ -353,7 +325,7 @@ function ac_core_register_graphql_meta(): void {
 		}
 		foreach ( $metas as $key => $def ) {
 			if ( empty( $def['graphql'] ) ) {
-				continue; // editor-only meta (REST, not GraphQL)
+				continue;
 			}
 			register_graphql_field(
 				$gql_type,
@@ -384,12 +356,6 @@ function ac_core_register_graphql_meta(): void {
 }
 add_action( 'graphql_register_types', 'ac_core_register_graphql_meta' );
 
-/* -------------------------------------------------------------------------
- * Navigation menus. Registered here (not in the theme) so they exist whatever
- * theme is active. WPGraphQL exposes menus assigned to a location publicly:
- * menuItems( where: { location: PRIMARY } ).
- * ---------------------------------------------------------------------- */
-
 add_action(
 	'after_setup_theme',
 	function (): void {
@@ -404,3 +370,4 @@ add_action(
 );
 
 require_once __DIR__ . '/headless.php';
+require_once __DIR__ . '/leads.php';

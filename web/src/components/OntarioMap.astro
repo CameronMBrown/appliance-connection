@@ -84,7 +84,6 @@ const regions = [
     outline: none;
   }
   .omap__visual {
-    /* Scale from the shape's own centre, not the SVG origin. */
     transform-box: fill-box;
     transform-origin: center;
     transition: transform var(--dur) var(--ease-standard);
@@ -94,17 +93,12 @@ const regions = [
     transform: translateY(5px);
     transition: opacity var(--dur) var(--ease-standard);
   }
-  /* Hover / keyboard focus (class set by the script below): the shape grows and
-     floats up, and a blurred copy underneath fades in as its shadow. Units are
-     viewBox units, so -3 is about 6px on screen. */
   .omap__visual.is-active {
     transform: translateY(-3px) scale(1.06);
   }
   .omap__visual.is-active .omap__shadow {
     opacity: 0.5;
   }
-  /* The shadow disappears against the dark land, so a thin paper edge is what
-     separates the raised region from its neighbours. */
   .omap__fill {
     transition:
       stroke var(--dur) var(--ease-standard),

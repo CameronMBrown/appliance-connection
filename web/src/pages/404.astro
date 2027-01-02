@@ -1,0 +1,177 @@
+---
+// Static hosts serve dist/404.html for any unknown URL (Netlify, Cloudflare Pages, GitHub Pages…).
+// noindex: a 404 must never be in search results.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import { getSite } from '../lib/content';
+import { phonesFor } from '../lib/site';
+import { mediaOrigin, rewriteMediaString } from '../lib/urls';
+
+const site = await getSite();
+const phones = phonesFor(undefined, site.phones);
+
+// Uploaded to the WordPress media library; keep the alt text in step with it.
+const upload = '/wp-content/uploads/2026/11/craig-harley-washing-machine';
+const media = (suffix: string) => rewriteMediaString(`${upload}${suffix}.avif`, mediaOrigin());
+const art = {
+  src: media(''),
+  srcset: `${media('-300x300')} 300w, ${media('-768x768')} 768w, ${media('')} 1024w`,
+  alt: 'Cartoon Craig, holding a coffee mug, watches with a grin as Harley strains to lift a front-load washer onto a dryer.',
+};
+
+// The site menu's dropdowns (services, service areas) double as the way out, one group each.
+const groups = site.nav.filter((item) => item.children?.length);
+---
+
+<BaseLayout title="Page not found — The Appliance Connection" description="That page doesn’t exist." site={site} phones={phones} noindex>
+  <section class="nf">
+    <div class="nf__box">
+      <div class="nf__text">
+        <p class="nf__eyebrow">Error 404</p>
+        <h1 class="nf__h">We can’t find that page</h1>
+        <p class="nf__intro">It may have moved. Head back to the home page, or call us and we’ll point you the right way.</p>
+        <div class="nf__actions">
+          <CtaButtons primaryLabel="Back to home" primaryUrl="/" />
+        </div>
+      </div>
+      <div class="nf__art">
+        <img
+          src={art.src}
+          srcset={art.srcset}
+          sizes="(max-width: 800px) 90vw, 34rem"
+          alt={art.alt}
+          width="1024"
+          height="1024"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+
+    {groups.map((group, i) => (
+      <nav class="nf__nav" aria-labelledby={`nf-group-${i}`}>
+        <h2 id={`nf-group-${i}`} class="nf__eyebrow">{group.label}</h2>
+        <ul class="nf__links">
+          {group.children!.map((l) => (
+            <li>
+              <a href={l.href}>
+                {l.icon && <img src={l.icon} alt="" width="24" height="24" />}
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+  }
+  .nf__box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .nf__text {
+    padding-block: clamp(1.5rem, 4vw, 3.5rem);
+    min-width: 0;
+  }
+  .nf__eyebrow {
+    /* It's an h2 in the link groups: keep it in the body font. */
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-md);
+  }
+  .nf__h {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    margin: 0 0 var(--space-lg);
+  }
+  .nf__intro {
+    color: var(--color-text-soft);
+    font-size: var(--text-md);
+    max-width: 44ch;
+    margin: 0;
+  }
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+  .nf__art {
+    align-self: stretch;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: var(--space-lg) var(--space-lg) 0;
+  }
+  .nf__art img {
+    width: 100%;
+    max-width: 34rem;
+    height: auto;
+  }
+  .nf__nav {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  /* Shared ruling (design-system rule 4). */
+  .nf__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--color-border-strong);
+    border-left: 1px solid var(--color-border-strong);
+    box-shadow: inset -1px -1px 0 var(--color-border-strong);
+    background: var(--color-surface);
+  }
+  .nf__links li {
+    box-shadow: inset -1px -1px 0 var(--color-border-strong);
+  }
+  .nf__links a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    height: 100%;
+    min-height: 56px;
+    padding: var(--space-md);
+  }
+
+  .nf__links img {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    object-fit: contain;
+  }
+
+  /* Six services make two rows of three; four areas make one row. */
+  @media (min-width: 801px) {
+    .nf__links {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .nf__nav:last-of-type .nf__links {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .nf__box {
+      grid-template-columns: 1fr;
+    }
+    .nf__art {
+      order: -1;
+    }
+    .nf__art img {
+      max-width: 22rem;
+    }
+  }
+</style>

@@ -21,7 +21,6 @@ const {
   background = 'paper',
   divider = false,
 } = Astro.props;
-// Sections left empty in the locked Location template don't render.
 const hasContent = Boolean(heading) || paragraphs.length > 0;
 ---
 
@@ -66,7 +65,6 @@ const hasContent = Boolean(heading) || paragraphs.length > 0;
     gap: clamp(1.5rem, 4vw, 3rem);
     align-items: center;
   }
-  /* Illustration on the left (desktop only; the stacked rules below override it). */
   .mt--flip {
     flex-direction: row-reverse;
   }
@@ -93,7 +91,6 @@ const hasContent = Boolean(heading) || paragraphs.length > 0;
     justify-content: center;
     min-width: 0;
   }
-  /* Dark band: ink ground, white text, white box behind the art. */
   .mt--dark {
     background-color: var(--color-inverse-bg);
     color: var(--color-inverse-text);
@@ -122,15 +119,12 @@ const hasContent = Boolean(heading) || paragraphs.length > 0;
     height: auto;
     object-fit: contain;
   }
-  /* Stacked (tablet and below): single column, copy first unless `--above`.
-     Art is centred either way; the desktop `--flip` no longer applies. */
   @media (max-width: 900px) {
     .mt,
     .mt--flip {
       flex-direction: column;
       align-items: stretch;
     }
-    /* Desktop `flex-basis: 24rem` is a width in a row but a height in a column. */
     .mt__copy {
       flex: 0 0 auto;
     }

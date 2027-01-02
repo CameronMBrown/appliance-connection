@@ -2,7 +2,8 @@
 // ac/contact — the Contact template's main row: the design system's QuoteForm
 // (React island: live blur validation + success state) beside ruled side
 // panels for phones, hours and service area.
-import { QuoteForm } from '@ds/components/forms/QuoteForm.jsx';
+import { QuoteForm } from '../islands/QuoteForm';
+import { formEndpoint } from '../../lib/urls';
 import type { BlockContext, ContactAttrs, EditorBlock } from '../../lib/blocks/types';
 
 interface Props extends ContactAttrs {
@@ -12,6 +13,24 @@ interface Props extends ContactAttrs {
 
 const { formEyebrow, formHeading, formIntro, hours = [], hoursNote, areaText, context = {}, divider = false } = Astro.props;
 const phones = context.phones ?? [];
+const endpoint = formEndpoint();
+
+// Region names in the editor's "Where we work" text become links to each region hub.
+// areaText stays plain copy; any name that appears is linked, so the client can reword freely.
+const REGION_LINKS: [string, string][] = [
+  ['Northumberland County', '/northumberland/'],
+  ['Northumberland', '/northumberland/'],
+  ['Kawartha Lakes', '/kawartha-lakes/'],
+  ['Durham Region', '/durham/'],
+  ['Durham', '/durham/'],
+  ['Peterborough', '/peterborough/'],
+];
+const regionHref = new Map(REGION_LINKS);
+const regionPattern = new RegExp(`(${REGION_LINKS.map(([n]) => n).join('|')})`);
+const areaParts = (areaText ?? '').split(regionPattern).map((text, i) => ({
+  text,
+  href: i % 2 === 1 ? regionHref.get(text) : undefined,
+}));
 // Only pass copy the editor actually set, so the design system's defaults hold.
 const formCopy = Object.fromEntries(
   Object.entries({ eyebrow: formEyebrow, heading: formHeading, intro: formIntro }).filter(([, v]) => v),
@@ -21,9 +40,10 @@ const formCopy = Object.fromEntries(
 <section class:list={['ct', { 'has-divider': divider }]}>
   <div class="container ct__row">
     <div class="ct__form">
-      {/* TODO: wire onSubmit to the lead endpoint (region auto-routed). Until then
-          the form validates and shows its success state but sends nothing. */}
-      <QuoteForm client:visible {...formCopy} />
+      {/* Posts to the WP lead endpoint (cms/mu-plugins/ac-core/leads.php), which stores the lead
+          and emails it to the region's inbox. Our own island, not the design-system QuoteForm:
+          that one shows success without waiting for the server. */}
+      <QuoteForm client:visible endpoint={endpoint} region={context.region} phones={phones} {...formCopy} />
     </div>
 
     <aside class="ct__side">
@@ -60,7 +80,9 @@ const formCopy = Object.fromEntries(
         areaText && (
           <div class="ct__panel ct__panel--pad">
             <p class="ct__label ct__label--bare">Where we work</p>
-            <p class="ct__area">{areaText}</p>
+            <p class="ct__area">
+              {areaParts.map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}
+            </p>
           </div>
         )
       }
@@ -174,5 +196,13 @@ const formCopy = Object.fromEntries(
     margin: 0;
     font-size: var(--text-sm);
     color: var(--color-text-soft);
+  }
+  .ct__area a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .ct__area a:hover {
+    color: var(--link-hover);
   }
 </style>

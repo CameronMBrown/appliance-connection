@@ -7,9 +7,7 @@ import { ALL_PHONES, FOOTER_LINKS, LEGAL_LINKS, LOGO_SRC, type NavItem, type Pho
 
 interface Props {
   phones?: Phone[];
-  /** "Site" column — WP menu location `footer`. */
   links?: NavItem[];
-  /** Legal row — WP menu location `legal`. */
   legal?: NavItem[];
 }
 
@@ -19,14 +17,15 @@ const year = new Date().getFullYear();
 
 <footer class="ac-ft on-dark">
   <div class="ac-ft__in">
-    <div class="ac-ft__grid">
-      <div class="ac-ft__cell ac-ft__cell--brand">
-        <a class="ac-ft__brand" href="/">
-          <img src={LOGO_SRC} alt="" width="520" height="490" loading="lazy" />
-          <Wordmark tone="light" />
-        </a>
-        <a class="ac-ft__cta" href="/contact/">Contact Us</a>
-      </div>
+    <div class="ac-ft__main">
+    <div class="ac-ft__top">
+      <a class="ac-ft__brand" href="/">
+        <img src={LOGO_SRC} alt="" width="520" height="490" loading="lazy" />
+        <Wordmark tone="light" />
+      </a>
+      <a class="ac-ft__cta" href="/contact/">Contact Us</a>
+    </div>
+    <div class="ac-ft__mid">
       <div class="ac-ft__cell">
         <h2 class="ac-ft__h">Call us</h2>
         {
@@ -45,11 +44,27 @@ const year = new Date().getFullYear();
         </nav>
       </div>
     </div>
+    </div>
     <div class="ac-ft__legal">
       <p>© {year} The Appliance Connection. All rights reserved.</p>
       <div class="ac-ft__utility">
         {utility.map((u) => <a href={u.href}>{u.label}</a>)}
       </div>
+      <p class="ac-ft__credit">
+        Site by Brown Hat Digital
+        <span class="ac-ft__icons">
+        <a href="https://github.com/CameronMBrown" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/cameronmagyarbrown/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 01.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z" />
+          </svg>
+        </a>
+        </span>
+      </p>
     </div>
   </div>
 </footer>
@@ -68,20 +83,19 @@ const year = new Date().getFullYear();
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
-  .ac-ft__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1px;
-    background: rgba(255, 255, 255, 0.2);
-  }
-  .ac-ft__cell {
-    background: var(--neutral-900);
-    padding: var(--space-2xl) var(--space-lg);
-  }
-  .ac-ft__cell--brand {
+  .ac-ft__top,
+  .ac-ft__mid {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-xl);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xl) var(--space-2xl);
+    padding-block: var(--space-2xl);
+  }
+  .ac-ft__top {
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .ac-ft__mid {
     align-items: flex-start;
   }
   .ac-ft__brand {
@@ -91,6 +105,12 @@ const year = new Date().getFullYear();
     text-decoration: none;
     color: var(--neutral-0);
     font-size: var(--text-md);
+  }
+  .ac-ft__brand :global(.ac-wm) {
+    transition: color var(--dur) var(--ease-standard);
+  }
+  .ac-ft__brand:is(:hover, :focus-visible) :global(.ac-wm--light) {
+    color: var(--color-accent);
   }
   .ac-ft__brand img {
     height: 2.75rem;
@@ -171,36 +191,83 @@ const year = new Date().getFullYear();
   .ac-ft__utility {
     display: flex;
     gap: var(--space-lg);
-    margin-left: auto;
   }
   .ac-ft__utility a {
     color: var(--neutral-400);
     text-decoration: none;
   }
   .ac-ft__utility a:hover {
-    color: var(--neutral-0);
+    color: var(--color-accent);
   }
-  @media (max-width: 900px) {
+  .ac-ft__legal .ac-ft__credit {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--text-xs);
+  }
+  .ac-ft__icons {
+    display: inline-flex; 
+    gap: 6px;
+  }
+  .ac-ft__credit a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 24px;
+    color: var(--neutral-0);
+    transition: color var(--dur) var(--ease-standard);
+  }
+  .ac-ft__credit a:hover {
+    color: var(--color-accent);
+  }
+  @media (min-width: 901px) {
+    .ac-ft__main {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .ac-ft__top {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: var(--space-xl);
+      border-bottom: 0;
+    }
+    .ac-ft__mid {
+      display: contents;
+    }
+    .ac-ft__top,
     .ac-ft__cell {
-      padding: var(--space-xl) var(--space-lg);
+      background: var(--neutral-900);
+      padding: var(--space-2xl) var(--space-lg);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .ac-ft__utility {
+      margin-left: auto;
+    }
+    .ac-ft__legal .ac-ft__credit {
+      margin-left: 0;
+      width: 100%;
     }
   }
   @media (max-width: 600px) {
-    .ac-ft__grid {
-      grid-template-columns: 1fr;
+    .ac-ft__top,
+    .ac-ft__mid {
+      padding-block: var(--space-xl);
     }
-    .ac-ft__cell {
-      padding-inline: 0;
-    }
-    .ac-ft__cell--brand {
-      gap: var(--space-lg);
+    .ac-ft__mid {
+      flex-direction: column;
     }
     .ac-ft__cta {
+      box-sizing: border-box;
       width: 100%;
       justify-content: center;
-    }
-    .ac-ft__utility {
-      margin-left: 0;
     }
   }
 </style>

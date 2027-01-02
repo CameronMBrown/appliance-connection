@@ -71,8 +71,6 @@ test('json-ld: FAQPage with every shown question, and "<" cannot close the scrip
   assert.ok(!jsonLdString(ld).includes('</script>'));
 });
 
-// ---- The real seed data: the guarantees the FAQ plan promises ---------------------
-
 const real = seed.faqs as Faq[];
 const SERVICES = ['appliance-installation', 'gas-piping', 'kitchens', 'laundry-rooms', 'plumbing-fixtures', 'heaters'];
 const REGIONS = ['durham', 'peterborough', 'kawartha-lakes', 'northumberland'];
@@ -96,7 +94,6 @@ test('seed: every region page shows at least 4 and at most 8 FAQs', () => {
   for (const region of REGIONS) {
     const out = selectFaqs(real, {}, { appliances: [], region });
     assert.ok(out.length >= 4 && out.length <= 8, `${region}: ${out.length}`);
-    // Regional questions are the region's own, never another region's.
     for (const x of out) assert.ok(x.regions.length === 0 || x.regions.includes(region), `${region} got ${x.slug}`);
   }
 });

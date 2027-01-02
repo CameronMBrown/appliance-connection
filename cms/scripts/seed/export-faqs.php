@@ -28,7 +28,6 @@ $ac_posts = get_posts(
 
 $ac_out = array();
 foreach ( $ac_posts as $p ) {
-	// Paragraph blocks → plain text, paragraphs separated by a blank line.
 	$answer = str_replace( '</p>', "\n\n", $p->post_content );
 	$answer = trim( html_entity_decode( wp_strip_all_tags( $answer ), ENT_QUOTES, 'UTF-8' ) );
 
@@ -47,7 +46,6 @@ foreach ( $ac_posts as $p ) {
 	);
 }
 
-// Term order is not meaningful: sort so the diff only shows real changes.
 foreach ( $ac_out as &$ac_row ) {
 	sort( $ac_row['topics'] );
 	sort( $ac_row['regions'] );
@@ -55,7 +53,6 @@ foreach ( $ac_out as &$ac_row ) {
 unset( $ac_row );
 
 $json = wp_json_encode( array( 'faqs' => $ac_out ), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
-// PHP indents 4 spaces; the repo (Prettier) uses 2.
 $json = preg_replace_callback( '/^(?: {4})+/m', fn( $m ) => str_repeat( '  ', strlen( $m[0] ) / 4 ), $json );
 
 file_put_contents( __DIR__ . '/faqs.json', $json . "\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents

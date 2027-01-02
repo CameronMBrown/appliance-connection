@@ -7,11 +7,8 @@
 export type RegionSlug = 'durham' | 'peterborough';
 
 export interface Phone {
-  /** Region label, e.g. "Durham Region". */
   name: string;
-  /** Display form, e.g. "905.259.6545". */
   phone: string;
-  /** Dial string for tel: hrefs, e.g. "19052596545". */
   tel: string;
 }
 
@@ -20,7 +17,6 @@ export const PHONES: Record<RegionSlug, Phone> = {
   peterborough: { name: 'Peterborough', phone: '705.742.0306', tel: '17057420306' },
 };
 
-/** Both regions, Durham first — the default when a page has no region. */
 export const ALL_PHONES: Phone[] = [PHONES.durham, PHONES.peterborough];
 
 /**
@@ -40,9 +36,7 @@ export interface NavItem {
   label: string;
   href: string;
   children?: NavItem[];
-  /** Desktop header: clicking the label opens the dropdown instead of navigating. */
   toggleOnly?: boolean;
-  /** Service icon URL — filled in for service links from SERVICE_ICONS / WP `ac_icon`. */
   icon?: string;
 }
 
@@ -60,7 +54,6 @@ export const SERVICE_ICONS: Record<string, string> = {
   '/services/plumbing-fixtures/': '/icons/services/plumbing-fixtures.png',
 };
 
-/** Attach service icons to any nav link that points at a service. */
 export const withIcons = (items: NavItem[], icons: Record<string, string>): NavItem[] =>
   items.map((i) => ({
     ...i,
@@ -87,7 +80,6 @@ export const NAV: NavItem[] = [
     ],
   },
   {
-    // v1 scope: the four service-area hubs. Town pages/links come back later.
     label: 'Service Areas',
     href: '/durham/',
     toggleOnly: true,
@@ -99,7 +91,6 @@ export const NAV: NavItem[] = [
     ],
   },
   { label: 'About', href: '/about/' },
-  // No "Contact" item here — the header CTA ("Contact Us") already covers it.
 ];
 
 export const FOOTER_LINKS: NavItem[] = [
@@ -109,11 +100,9 @@ export const FOOTER_LINKS: NavItem[] = [
 ];
 
 export const LEGAL_LINKS: NavItem[] = [
-  { label: 'Privacy', href: '/privacy/' },
-  { label: 'Legal', href: '/legal/' },
+  { label: 'Privacy Policy', href: '/privacy/' },
 ];
 
-/** Normalise a path to the nav's trailing-slash form, for aria-current. */
 export function navPath(pathname: string): string {
   return pathname.endsWith('/') ? pathname : `${pathname}/`;
 }

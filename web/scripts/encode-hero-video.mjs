@@ -35,7 +35,6 @@ import { mkdirSync, statSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Known tiers keep their hand-tuned settings; any other width is interpolated.
 const PRESETS = {
   640: { maxrate: 600, crf: 36 },
   960: { maxrate: 1100, crf: 34 },
@@ -43,11 +42,10 @@ const PRESETS = {
 };
 const tierSettings = (width) =>
   PRESETS[width] ?? {
-    // H.264 maxrate scales with pixel count (~0.0012 kbps per px); VP9 CRF eases off as frames get smaller.
     maxrate: Math.round(width * width * 0.0012),
     crf: width <= 640 ? 36 : width <= 960 ? 34 : 33,
   };
-const KEYFRAME_SECONDS = 2; // short GOP = fast loop restart and seeking
+const KEYFRAME_SECONDS = 2;
 
 const argv = process.argv.slice(2);
 const flags = {};
@@ -97,7 +95,6 @@ for (const { width, maxrate, crf } of TIERS) {
     '-i', input, '-an', '-vf', scale(width),
     '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '23',
     '-maxrate', `${maxrate}k`, '-bufsize', `${maxrate * 2}k`, ...gop,
-    // faststart puts the moov atom first so playback starts before the file finishes downloading.
     '-movflags', '+faststart', mp4,
   ]);
 

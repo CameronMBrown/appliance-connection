@@ -23,12 +23,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Term slug → display name ("kitchen-range" → "Kitchen Range"). */
 function ac_seed_term_name( string $slug ): string {
 	return ucwords( str_replace( '-', ' ', $slug ) );
 }
 
-/** Slugs → term IDs for $taxonomy, creating missing terms. */
 function ac_seed_term_ids( array $slugs, string $taxonomy ): array {
 	$ids = array();
 	foreach ( $slugs as $slug ) {
@@ -49,7 +47,6 @@ function ac_seed_term_ids( array $slugs, string $taxonomy ): array {
 	return $ids;
 }
 
-/** Plain quote text → paragraph block markup, as the editor would save it. */
 function ac_seed_quote_markup( string $quote ): string {
 	$paras = preg_split( '/\n{2,}/', trim( $quote ) );
 	$out   = array();
@@ -106,7 +103,6 @@ function ac_seed_testimonials( bool $force ): void {
 			continue;
 		}
 
-		// Optional meta: empty values are removed, so edits in WP stay clean.
 		$meta = array(
 			'ac_town'        => $t['town'] ?? '',
 			'ac_source'      => $t['source'] ?? '',
@@ -130,7 +126,6 @@ function ac_seed_testimonials( bool $force ): void {
 	}
 }
 
-// Admin user, so kses treats the markup like an admin's own save (as seed.php does).
 $ac_t_admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
 if ( $ac_t_admins ) {
 	wp_set_current_user( (int) $ac_t_admins[0] );

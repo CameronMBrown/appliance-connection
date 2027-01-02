@@ -16,7 +16,6 @@ export default function Edit( { attributes, setAttributes } ) {
 	const { heading, mode, limit, pinned, filterRegion, filterAppliance, isDark } = attributes;
 	const blockProps = useBlockProps( { className: 'ac-edit ac-edit--testimonials' } );
 
-	// Published + draft, so a pinned draft is still visible in the picker.
 	const posts = useSelect(
 		( select ) =>
 			select( coreStore ).getEntityRecords( 'postType', 'ac_testimonial', {

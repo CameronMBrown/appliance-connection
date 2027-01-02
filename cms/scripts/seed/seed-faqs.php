@@ -26,7 +26,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Names for the "Pages & services" terms (slug => label). Anything else is title-cased from its slug. */
 function ac_seed_faq_topic_names(): array {
 	return array(
 		'global'                 => 'Global (every page)',
@@ -41,7 +40,6 @@ function ac_seed_faq_topic_names(): array {
 	);
 }
 
-/** Slugs → term IDs for $taxonomy, creating missing terms. */
 function ac_seed_faq_term_ids( array $slugs, string $taxonomy ): array {
 	$names = 'ac_faq_topic' === $taxonomy ? ac_seed_faq_topic_names() : array();
 	$ids   = array();
@@ -64,7 +62,6 @@ function ac_seed_faq_term_ids( array $slugs, string $taxonomy ): array {
 	return $ids;
 }
 
-/** Plain answer text → paragraph block markup, as the editor would save it. Empty answer = empty content. */
 function ac_seed_faq_answer_markup( string $answer ): string {
 	$answer = trim( $answer );
 	if ( '' === $answer ) {
@@ -84,7 +81,6 @@ function ac_seed_faqs( bool $force ): void {
 		WP_CLI::error( 'faqs.json missing or invalid.' );
 	}
 
-	// The fixed topic set exists up front, so the editor's checkbox list is complete even before any FAQ uses a term.
 	ac_seed_faq_term_ids( array_keys( ac_seed_faq_topic_names() ), 'ac_faq_topic' );
 
 	WP_CLI::log( 'FAQs:' );
@@ -129,7 +125,6 @@ function ac_seed_faqs( bool $force ): void {
 			continue;
 		}
 
-		// Optional meta: empty values are removed, so edits in WP stay clean.
 		foreach ( array(
 			'ac_faq_group' => (string) ( $f['group'] ?? '' ),
 			'ac_faq_note'  => (string) ( $f['note'] ?? '' ),
@@ -151,7 +146,6 @@ function ac_seed_faqs( bool $force ): void {
 	WP_CLI::log( sprintf( '  %d written, %d already existed (left as-is)', $created, $skipped ) );
 }
 
-// Admin user, so kses treats the markup like an admin's own save (as seed.php does).
 $ac_f_admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
 if ( $ac_f_admins ) {
 	wp_set_current_user( (int) $ac_f_admins[0] );

@@ -19,7 +19,6 @@ const toSource = ( m ) => ( {
 	width: Number( m.width ) || widthFromUrl( m.url ),
 } );
 
-// Poster srcset from the WP-generated sizes of the same square image.
 function posterAttributes( m ) {
 	const full = m.sizes?.full ?? { url: m.url, width: m.width, height: m.height };
 	const ratio = full.width / full.height;

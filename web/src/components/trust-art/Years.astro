@@ -6,7 +6,6 @@
 // like the other pictures), so the SVG is labelled for screen readers instead of
 // hidden: the cell's title then reads "years experience".
 interface Props {
-  /** No rotation: for small uses (the stat row) where motion would only distract. */
   static?: boolean;
 }
 const { static: isStatic = false } = Astro.props;
@@ -37,7 +36,6 @@ const plus = [
     display: block;
     overflow: visible;
   }
-  /* The outline's rotation is driven by the script below (see there). */
   .years {
     pointer-events: auto;
   }
@@ -72,8 +70,8 @@ const plus = [
   // the outline slows, reverses and speeds up smoothly instead of jumping when the
   // pointer enters or leaves (two CSS animations couldn't hand over like that).
   // Runs only while the badge is on screen, and not at all under reduced motion.
-  const HOVER_SPEED = 20; // degrees per second, clockwise (18s a turn)
-  const IDLE_SPEED = -HOVER_SPEED / 3; // anti-clockwise, a third as fast
+  const HOVER_SPEED = 20;
+  const IDLE_SPEED = -HOVER_SPEED / 3;
   const EASE_SECONDS = 0.4;
 
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
