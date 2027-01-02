@@ -35,6 +35,7 @@ Everything else derives from it. Staging: also `SITE_URL=<staging url>` and `PUB
 - **Recipient** (`wp-config.php`): `AC_LEAD_EMAIL`, else the WP admin email. One inbox: no region routing is needed
   (the old site emailed Craig directly, plus a text message; the new site emails only). The code still accepts
   `AC_LEAD_EMAIL_DURHAM` / `AC_LEAD_EMAIL_PETERBOROUGH` and a `?region=` hint if that ever changes.
+- **Blind copy** (optional): `AC_LEAD_BCC` gets a hidden copy of every lead email. Set it in the host's `wp-config.php`.
 - Spam: honeypot field, minimum fill time (2s), 5 per IP per 10 min, length caps. No CAPTCHA. If spam gets through,
   add Cloudflare Turnstile.
 - Failure keeps what the visitor typed and shows both phone numbers. CORS allows only `AC_FRONTEND_URL`.
@@ -52,7 +53,7 @@ Launch blockers:
 3. **Rebuild webhook** (WP publish → host build hook). Until it exists, edits in WP do not reach the site.
 
 Done: no Legal page (a brochure/lead site doesn't need terms of use; the privacy policy is the one that matters); privacy policy (`/privacy/`, written against how the site really behaves); 301s from the old URLs
-(`web/public/_redirects`, list in `docs/old-site-urls.txt`, checked by the preflight). **When Google Analytics goes in,**
+(`web/public/.htaccess`, list in `docs/old-site-urls.txt`, checked by the preflight). **When Google Analytics goes in,**
 check the policy's "Website analytics" section still describes it (it says "may use" today) and keep Google's
 advertising features and Signals off. Old image URLs (`/wp-content/uploads/2019/…`) stop resolving once the old site
 is replaced; harmless except for image search.
@@ -61,6 +62,15 @@ Before/at launch: 1200×630 social share image (the og:image is the 520×490 tru
 `WP_ENVIRONMENT_TYPE=production`; WP admin 2FA; `wp search-replace http://localhost:10018 https://<cms host>` on the
 imported database (editor previews); `Accept-Ranges` + long cache on `wp-content/uploads` (hero video); run
 Lighthouse on the live URL; set `<title>` of long region titles (66–67 chars) if search results truncate them.
+
+## Go-live on Plesk (started 2027-01-02)
+
+- [ ] **SSL for `cms.`:** install the Let's Encrypt certificate (domain name only, HTTP validation) once
+  `primarydns.nexicom.net` resolves the subdomain. Until then, don't retry: failures are rate-limited.
+- [ ] **SSL on the main domain:** Plesk says "Security can be improved". Check it, and turn on the HTTPS redirect.
+- **One database for both sites.** The plan allows no new database, so the new WordPress shares the old
+  site's database under its own table prefix. Never drop that database, and never "Remove" either install in WP Toolkit.
+- **`staging.` serves the live folder.** Don't deploy to it or remove it.
 
 ## Post-launch checks
 

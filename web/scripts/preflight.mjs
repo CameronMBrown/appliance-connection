@@ -161,18 +161,18 @@ if (existsSync(contact)) {
 } else err('/contact/', 'page missing');
 
 const oldList = fileURLToPath(new URL('../../docs/old-site-urls.txt', import.meta.url));
-const redirectsFile = fileURLToPath(new URL('../public/_redirects', import.meta.url));
+const htaccessFile = fileURLToPath(new URL('../public/.htaccess', import.meta.url));
 if (existsSync(oldList)) {
-  const redirected = new Set(
-    existsSync(redirectsFile)
-      ? text(redirectsFile).split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/)[0])
-      : [],
-  );
+  const rules = existsSync(htaccessFile)
+    ? [...text(htaccessFile).matchAll(/^RewriteRule\s+(\S+)\s+\S+\s+\[[^\]]*R=301/gm)].map((m) => new RegExp(m[1]))
+    : [];
   for (const line of text(oldList).split('\n')) {
     const path = line.trim();
     if (!path || path.startsWith('#')) continue;
-    if (!resolvesLocally(path, join(dist, 'x')) && !redirected.has(path)) err(path, 'old-site URL has no page and no 301 in web/public/_redirects');
-    if (redirected.has(path) && resolvesLocally(path, join(dist, 'x'))) warn(path, 'has a redirect AND a page; the redirect hides the page on some hosts');
+    // Per-directory rules match the path without its leading slash.
+    const redirected = path !== '/' && rules.some((r) => r.source !== '^(.*)$' && r.test(path.slice(1)));
+    if (!resolvesLocally(path, join(dist, 'x')) && !redirected) err(path, 'old-site URL has no page and no 301 in web/public/.htaccess');
+    if (redirected && resolvesLocally(path, join(dist, 'x'))) warn(path, 'has a redirect AND a page; the redirect hides the page');
   }
 }
 

@@ -1,5 +1,5 @@
 # Every URL in the OLD live site's sitemap (theapplianceconnection.ca, last modified 2019-2020).
-# web/scripts/preflight.mjs fails if one of these neither exists in the new build nor has a 301 in web/public/_redirects.
+# web/scripts/preflight.mjs fails if one of these neither exists in the new build nor has a 301 in web/public/.htaccess.
 /
 /services/
 /contact-us/
@@ -10,3 +10,8 @@
 /services/shop-heaters-garage-heaters/
 /services/plumbing-fixtures/
 /services/appliance-installation/
+# Legacy redirects from the old .htaccess and Redirection plugin (2026-09 to 2026-12, still being hit).
+/contact.htm
+/about.htm
+/links.htm
+/about-us/
