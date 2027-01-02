@@ -1,5 +1,0 @@
-# 301s from the old site's URLs to their new homes (Netlify and Cloudflare Pages read this file).
-# Old URL list: docs/old-site-urls.txt. Paths that did not change need no rule.
-/contact-us/                          /contact/                   301
-/about-the-appliance-connection/      /about/                     301
-/services/shop-heaters-garage-heaters/ /services/heaters/         301

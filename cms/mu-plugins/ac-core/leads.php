@@ -15,6 +15,8 @@
  *   define( 'AC_LEAD_EMAIL_PETERBOROUGH', 'peterborough@…' );
  *   define( 'AC_LEAD_EMAIL',              'office@…' );   // default / other regions
  * Falls back to the site admin email. `ac_core_lead_recipient` filters the result.
+ * Optional blind copy of every lead email (one address):
+ *   define( 'AC_LEAD_BCC',                'copy@…' );
  *
  * Spam defence (no CAPTCHA, so no third party sees the visitor):
  *  - honeypot field `website`: humans never see it, bots fill it. Silently "succeeds".
@@ -272,15 +274,15 @@ function ac_core_handle_quote( WP_REST_Request $request ): WP_REST_Response {
 			'Reply to this email to answer ' . $name . ' directly.',
 		)
 	);
-	$sent    = wp_mail(
-		$to,
-		$subject,
-		$text,
-		array(
-			'Content-Type: text/plain; charset=UTF-8',
-			sprintf( 'Reply-To: %s <%s>', str_replace( array( "\r", "\n", ',', '<', '>' ), '', $name ), $email ),
-		)
+	$headers = array(
+		'Content-Type: text/plain; charset=UTF-8',
+		sprintf( 'Reply-To: %s <%s>', str_replace( array( "\r", "\n", ',', '<', '>' ), '', $name ), $email ),
 	);
+	$bcc     = defined( 'AC_LEAD_BCC' ) ? (string) AC_LEAD_BCC : '';
+	if ( is_email( $bcc ) ) {
+		$headers[] = 'Bcc: ' . $bcc;
+	}
+	$sent    = wp_mail( $to, $subject, $text, $headers );
 	update_post_meta( $lead_id, 'ac_lead_sent_to', $to );
 	update_post_meta( $lead_id, 'ac_lead_mail_status', $sent ? 'sent' : 'FAILED: check the host mail setup' );
 	if ( ! $sent ) {
